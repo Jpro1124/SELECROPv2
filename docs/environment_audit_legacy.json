@@ -1,0 +1,843 @@
+{
+  "environment_release": "environment-83c0304ed2f48f5b",
+  "audit": {
+    "id": "environment-83c0304ed2f48f5b",
+    "package_id": "selecrop-environment-integration-2026-10-08",
+    "manifest_sha256": "dfbb41f9da9fc477814ac06ef33c16d34e666fa831b46205915c52075b45cf02",
+    "hash_checks": [
+      {
+        "file": "READ_FIRST_AI_PROMPT.md",
+        "match": true
+      },
+      {
+        "file": "alternatives/Mati_Slope_Degrees_FABDEM_30m_UTM52N.tif",
+        "match": true
+      },
+      {
+        "file": "boundaries/Mati_Barangay_List.csv",
+        "match": true
+      },
+      {
+        "file": "boundaries/Mati_Boundaries.gpkg",
+        "match": true
+      },
+      {
+        "file": "criteria/README_Attach_Your_Draft.md",
+        "match": true
+      },
+      {
+        "file": "documentation/Packaging_Checks.json",
+        "match": true
+      },
+      {
+        "file": "documentation/README_Methods_2001-2020.md",
+        "match": true
+      },
+      {
+        "file": "documentation/Temperature_Validation_2001-2020.json",
+        "match": true
+      },
+      {
+        "file": "documentation/climate_completeness_2001-2020.csv",
+        "match": true
+      },
+      {
+        "file": "documentation/climate_source_metadata_2001-2020.json",
+        "match": true
+      },
+      {
+        "file": "documentation/raster_validation_2001-2020.csv",
+        "match": true
+      },
+      {
+        "file": "layer_registry.json",
+        "match": true
+      },
+      {
+        "file": "legends/drainage_legend.csv",
+        "match": true
+      },
+      {
+        "file": "legends/texture_legend.csv",
+        "match": true
+      },
+      {
+        "file": "rasters/Mati_Elevation_FABDEM_30m_UTM52N.tif",
+        "match": true
+      },
+      {
+        "file": "rasters/Mati_Mean_Annual_Rainfall_2001-2020_mm.tif",
+        "match": true
+      },
+      {
+        "file": "rasters/Mati_Mean_Annual_Temperature_2001-2020_C.tif",
+        "match": true
+      },
+      {
+        "file": "rasters/Mati_Slope_Percent_FABDEM_30m_UTM52N.tif",
+        "match": true
+      },
+      {
+        "file": "rasters/Mati_Soil_Drainage_HWSD2.tif",
+        "match": true
+      },
+      {
+        "file": "rasters/Mati_Soil_Texture_HWSD2_D1_0-20cm.tif",
+        "match": true
+      },
+      {
+        "file": "rasters/Mati_pH_H2O_0-30cm_SoilGrids250m.tif",
+        "match": true
+      }
+    ],
+    "boundary": {
+      "label": "Mati administrative boundaries",
+      "source": "HDX Philippines administrative boundaries v03, records valid_on 2025-02-13",
+      "crs": "EPSG:4326",
+      "type": "boundary",
+      "city_features": 1,
+      "barangays": 26,
+      "barangay_name_field": "adm4_name",
+      "barangay_code_field": "adm4_pcode",
+      "union_difference_degrees2": 0.0,
+      "area_km2": 708.800045609487
+    },
+    "alternative_slope": {
+      "status": "validated",
+      "units": "degrees",
+      "use": "alternative only, not an eighth factor",
+      "checksum": "fd7bf446a108c4cdaac2ab245e88ed2cae0bc9bfbe4e9386a4cfb5a1a005a130",
+      "crs": "EPSG:32652",
+      "dimensions": {
+        "width": 994,
+        "height": 3090
+      },
+      "nodata": -9999.0,
+      "minimum": 0.0,
+      "maximum": 60.605377197265625
+    },
+    "layer_status": {
+      "boundary": "validated",
+      "rainfall": "validated",
+      "temperature": "validated",
+      "elevation": "validated",
+      "slope": "validated",
+      "ph": "validated",
+      "texture": "validated",
+      "drainage": "validated"
+    },
+    "criteria": null,
+    "purpose": "environmental integration, not production model activation"
+  },
+  "layers": [
+    {
+      "key": "rainfall",
+      "label": "Annual rainfall",
+      "available": true,
+      "reason": null,
+      "version": "4898db55c492ae4fbd8b8e0dd9d7a021f56a66ae2362b27afdbf8a7db4b38e72",
+      "type": "continuous",
+      "unit": "mm/year",
+      "source": "PAGASA CliMap v2.0-derived period preparation",
+      "period": {
+        "start_year": 2001,
+        "end_year": 2020
+      },
+      "depth": null,
+      "resolution": {
+        "x": 0.01,
+        "y": 0.01,
+        "units": "degrees"
+      },
+      "crs": "EPSG:4326",
+      "nodata": -9999.0,
+      "counts": {
+        "valid_cells": 578,
+        "city_cell_centres": 578,
+        "missing_inside_city": 0,
+        "valid_outside_city": 0
+      },
+      "minimum": 1771.1824951171875,
+      "maximum": 2230.673095703125,
+      "categories": null,
+      "legend": [
+        {
+          "label": "1771.18 \u2013 1863.08",
+          "color": "#edf8fb"
+        },
+        {
+          "label": "1863.08 \u2013 1954.98",
+          "color": "#b2e2e2"
+        },
+        {
+          "label": "1954.98 \u2013 2046.88",
+          "color": "#66c2a4"
+        },
+        {
+          "label": "2046.88 \u2013 2138.77",
+          "color": "#2ca25f"
+        },
+        {
+          "label": "2138.77 \u2013 2230.67",
+          "color": "#006d2c"
+        },
+        {
+          "label": "No Data / unavailable",
+          "color": "#a0a0a0"
+        }
+      ],
+      "display_breaks": [
+        1771.1824951171875,
+        1863.080615234375,
+        1954.9787353515626,
+        2046.87685546875,
+        2138.7749755859377,
+        2230.673095703125
+      ],
+      "breaks_method": "five equal-width display intervals over valid source values; not crop criteria",
+      "resampling": "bilinear; nearest validity mask",
+      "style_version": "eb5b3126bfb247b6",
+      "bounds": [
+        [
+          6.269284704000086,
+          126.1062542210002
+        ],
+        [
+          7.1072390000001056,
+          126.37553437200017
+        ]
+      ],
+      "image_url": "/api/overlays/rainfall.png?release_id=environment-83c0304ed2f48f5b"
+    },
+    {
+      "key": "temperature",
+      "label": "Mean annual air temperature",
+      "available": true,
+      "reason": null,
+      "version": "02bbe1e6b3ea3e0600a612f77e4ad8da2874a943a50a60fa90202b326ace861d",
+      "type": "continuous",
+      "unit": "degrees Celsius",
+      "source": "PAGASA CliMap v2.0-derived period preparation",
+      "period": {
+        "start_year": 2001,
+        "end_year": 2020
+      },
+      "depth": null,
+      "resolution": {
+        "x": 0.01,
+        "y": 0.01,
+        "units": "degrees"
+      },
+      "crs": "EPSG:4326",
+      "nodata": -9999.0,
+      "counts": {
+        "valid_cells": 578,
+        "city_cell_centres": 578,
+        "missing_inside_city": 0,
+        "valid_outside_city": 0
+      },
+      "minimum": 24.18326759338379,
+      "maximum": 28.011367797851562,
+      "categories": null,
+      "legend": [
+        {
+          "label": "24.18 \u2013 24.95",
+          "color": "#edf8fb"
+        },
+        {
+          "label": "24.95 \u2013 25.71",
+          "color": "#b2e2e2"
+        },
+        {
+          "label": "25.71 \u2013 26.48",
+          "color": "#66c2a4"
+        },
+        {
+          "label": "26.48 \u2013 27.25",
+          "color": "#2ca25f"
+        },
+        {
+          "label": "27.25 \u2013 28.01",
+          "color": "#006d2c"
+        },
+        {
+          "label": "No Data / unavailable",
+          "color": "#a0a0a0"
+        }
+      ],
+      "display_breaks": [
+        24.18326759338379,
+        24.948887634277344,
+        25.7145076751709,
+        26.48012771606445,
+        27.245747756958007,
+        28.011367797851562
+      ],
+      "breaks_method": "five equal-width display intervals over valid source values; not crop criteria",
+      "resampling": "bilinear; nearest validity mask",
+      "style_version": "e123ce298b154b6c",
+      "bounds": [
+        [
+          6.269284704000086,
+          126.1062542210002
+        ],
+        [
+          7.1072390000001056,
+          126.37553437200017
+        ]
+      ],
+      "image_url": "/api/overlays/temperature.png?release_id=environment-83c0304ed2f48f5b"
+    },
+    {
+      "key": "elevation",
+      "label": "Elevation",
+      "available": true,
+      "reason": null,
+      "version": "1b3ee06a4f87cd82322a74c26aadb694e79c3c95161b7fa32c50c850d6dbc093",
+      "type": "continuous",
+      "unit": "metres above sea level",
+      "source": "FABDEM v1-2-derived preparation",
+      "period": null,
+      "depth": null,
+      "resolution": {
+        "x": 30.0,
+        "y": 30.0,
+        "units": "metres"
+      },
+      "crs": "EPSG:32652",
+      "nodata": -9999.0,
+      "counts": {
+        "valid_cells": 787530,
+        "city_cell_centres": 787530,
+        "missing_inside_city": 0,
+        "valid_outside_city": 0
+      },
+      "minimum": 0.0,
+      "maximum": 1501.9320068359375,
+      "categories": null,
+      "legend": [
+        {
+          "label": "0.00 \u2013 300.39",
+          "color": "#edf8fb"
+        },
+        {
+          "label": "300.39 \u2013 600.77",
+          "color": "#b2e2e2"
+        },
+        {
+          "label": "600.77 \u2013 901.16",
+          "color": "#66c2a4"
+        },
+        {
+          "label": "901.16 \u2013 1201.55",
+          "color": "#2ca25f"
+        },
+        {
+          "label": "1201.55 \u2013 1501.93",
+          "color": "#006d2c"
+        },
+        {
+          "label": "No Data / unavailable",
+          "color": "#a0a0a0"
+        }
+      ],
+      "display_breaks": [
+        0.0,
+        300.3864013671875,
+        600.772802734375,
+        901.1592041015624,
+        1201.54560546875,
+        1501.9320068359375
+      ],
+      "breaks_method": "five equal-width display intervals over valid source values; not crop criteria",
+      "resampling": "bilinear; nearest validity mask",
+      "style_version": "e086987a454521ac",
+      "bounds": [
+        [
+          6.269284704000086,
+          126.1062542210002
+        ],
+        [
+          7.1072390000001056,
+          126.37553437200017
+        ]
+      ],
+      "image_url": "/api/overlays/elevation.png?release_id=environment-83c0304ed2f48f5b"
+    },
+    {
+      "key": "slope",
+      "label": "Slope",
+      "available": true,
+      "reason": null,
+      "version": "050d30b3337f3318f5ec1a5b480e8d4c541bea97ed7d92f87fe13a41da2f5d98",
+      "type": "continuous",
+      "unit": "percent",
+      "source": "FABDEM-derived Horn slope",
+      "period": null,
+      "depth": null,
+      "resolution": {
+        "x": 30.0,
+        "y": 30.0,
+        "units": "metres"
+      },
+      "crs": "EPSG:32652",
+      "nodata": -9999.0,
+      "counts": {
+        "valid_cells": 787530,
+        "city_cell_centres": 787530,
+        "missing_inside_city": 0,
+        "valid_outside_city": 0
+      },
+      "minimum": 0.0,
+      "maximum": 177.51036071777344,
+      "categories": null,
+      "legend": [
+        {
+          "label": "0.00 \u2013 35.50",
+          "color": "#edf8fb"
+        },
+        {
+          "label": "35.50 \u2013 71.00",
+          "color": "#b2e2e2"
+        },
+        {
+          "label": "71.00 \u2013 106.51",
+          "color": "#66c2a4"
+        },
+        {
+          "label": "106.51 \u2013 142.01",
+          "color": "#2ca25f"
+        },
+        {
+          "label": "142.01 \u2013 177.51",
+          "color": "#006d2c"
+        },
+        {
+          "label": "No Data / unavailable",
+          "color": "#a0a0a0"
+        }
+      ],
+      "display_breaks": [
+        0.0,
+        35.502072143554685,
+        71.00414428710937,
+        106.50621643066405,
+        142.00828857421874,
+        177.51036071777344
+      ],
+      "breaks_method": "five equal-width display intervals over valid source values; not crop criteria",
+      "resampling": "bilinear; nearest validity mask",
+      "style_version": "da77241e96168721",
+      "bounds": [
+        [
+          6.269284704000086,
+          126.1062542210002
+        ],
+        [
+          7.1072390000001056,
+          126.37553437200017
+        ]
+      ],
+      "image_url": "/api/overlays/slope.png?release_id=environment-83c0304ed2f48f5b"
+    },
+    {
+      "key": "ph",
+      "label": "Soil pH",
+      "available": true,
+      "reason": null,
+      "version": "d65e3c12a81aea0a6f724ef3e71f39f4ab7f4f4fd590ff0812d497dfc1c63fae",
+      "type": "continuous",
+      "unit": "pH",
+      "source": "SoilGrids mean prediction, decoded and thickness weighted",
+      "period": null,
+      "depth": "0-30 cm",
+      "resolution": {
+        "x": 250.0,
+        "y": 250.0,
+        "units": "metres"
+      },
+      "crs": "PROJCS[\"Interrupted_Goode_Homolosine\",GEOGCS[\"GCS_unnamed_ellipse\",DATUM[\"unknown\",SPHEROID[\"Unknown\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Interrupted_Goode_Homolosine\"],PARAMETER[\"central_meridian\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+      "nodata": -9999.0,
+      "counts": {
+        "valid_cells": 10629,
+        "city_cell_centres": 11381,
+        "missing_inside_city": 752,
+        "valid_outside_city": 0
+      },
+      "minimum": 4.849999904632568,
+      "maximum": 5.800000190734863,
+      "categories": null,
+      "legend": [
+        {
+          "label": "4.85 \u2013 5.04",
+          "color": "#edf8fb"
+        },
+        {
+          "label": "5.04 \u2013 5.23",
+          "color": "#b2e2e2"
+        },
+        {
+          "label": "5.23 \u2013 5.42",
+          "color": "#66c2a4"
+        },
+        {
+          "label": "5.42 \u2013 5.61",
+          "color": "#2ca25f"
+        },
+        {
+          "label": "5.61 \u2013 5.80",
+          "color": "#006d2c"
+        },
+        {
+          "label": "No Data / unavailable",
+          "color": "#a0a0a0"
+        }
+      ],
+      "display_breaks": [
+        4.849999904632568,
+        5.039999961853027,
+        5.230000019073486,
+        5.420000076293945,
+        5.610000133514404,
+        5.800000190734863
+      ],
+      "breaks_method": "five equal-width display intervals over valid source values; not crop criteria",
+      "resampling": "bilinear; nearest validity mask",
+      "style_version": "5ccc2bd1fb30f970",
+      "bounds": [
+        [
+          6.269284704000086,
+          126.1062542210002
+        ],
+        [
+          7.1072390000001056,
+          126.37553437200017
+        ]
+      ],
+      "image_url": "/api/overlays/ph.png?release_id=environment-83c0304ed2f48f5b"
+    },
+    {
+      "key": "texture",
+      "label": "Soil texture",
+      "available": true,
+      "reason": null,
+      "version": "594cd3aa5825ca3133d8e19cf33039d2d77c2a23eefae891128e0eb369281802",
+      "type": "categorical",
+      "unit": "categorical code",
+      "source": "HWSD v2.0 dominant component",
+      "period": null,
+      "depth": "D1, 0-20 cm",
+      "resolution": {
+        "x": 0.00833333333333333,
+        "y": 0.00833333333333333,
+        "units": "degrees"
+      },
+      "crs": "EPSG:4326",
+      "nodata": 0.0,
+      "counts": {
+        "valid_cells": 838,
+        "city_cell_centres": 839,
+        "missing_inside_city": 1,
+        "valid_outside_city": 0
+      },
+      "minimum": 5.0,
+      "maximum": 10.0,
+      "categories": {
+        "1": "Clay (heavy)",
+        "2": "Silty clay",
+        "3": "Clay (light)",
+        "4": "Silty clay loam",
+        "5": "Clay loam",
+        "6": "Silt",
+        "7": "Silt loam",
+        "8": "Sandy clay",
+        "9": "Loam",
+        "10": "Sandy clay loam",
+        "11": "Sandy loam",
+        "12": "Loamy sand",
+        "13": "Sand"
+      },
+      "legend": [
+        {
+          "code": 5,
+          "label": "Clay loam",
+          "color": "#edf8fb"
+        },
+        {
+          "code": 9,
+          "label": "Loam",
+          "color": "#b2e2e2"
+        },
+        {
+          "code": 10,
+          "label": "Sandy clay loam",
+          "color": "#66c2a4"
+        },
+        {
+          "label": "No Data / unavailable",
+          "color": "#a0a0a0"
+        }
+      ],
+      "display_breaks": null,
+      "breaks_method": null,
+      "resampling": "nearest",
+      "style_version": "0c9b541d4a482e65",
+      "bounds": [
+        [
+          6.269284704000086,
+          126.1062542210002
+        ],
+        [
+          7.1072390000001056,
+          126.37553437200017
+        ]
+      ],
+      "image_url": "/api/overlays/texture.png?release_id=environment-83c0304ed2f48f5b"
+    },
+    {
+      "key": "drainage",
+      "label": "Soil drainage",
+      "available": true,
+      "reason": null,
+      "version": "34b0218630b488b080e2121da945cd9f17dfe3a6597fc86e0e75b44d069c83d4",
+      "type": "categorical",
+      "unit": "categorical code",
+      "source": "HWSD v2.0 dominant-component drainage property",
+      "period": null,
+      "depth": null,
+      "resolution": {
+        "x": 0.00833333333333333,
+        "y": 0.00833333333333333,
+        "units": "degrees"
+      },
+      "crs": "EPSG:4326",
+      "nodata": 0.0,
+      "counts": {
+        "valid_cells": 838,
+        "city_cell_centres": 839,
+        "missing_inside_city": 1,
+        "valid_outside_city": 0
+      },
+      "minimum": 4.0,
+      "maximum": 6.0,
+      "categories": {
+        "1": "Excessively drained",
+        "2": "Somewhat excessively drained",
+        "3": "Well drained",
+        "4": "Moderately well drained",
+        "5": "Imperfectly drained",
+        "6": "Poorly drained",
+        "7": "Very poorly drained"
+      },
+      "legend": [
+        {
+          "code": 4,
+          "label": "Moderately well drained",
+          "color": "#edf8fb"
+        },
+        {
+          "code": 6,
+          "label": "Poorly drained",
+          "color": "#b2e2e2"
+        },
+        {
+          "label": "No Data / unavailable",
+          "color": "#a0a0a0"
+        }
+      ],
+      "display_breaks": null,
+      "breaks_method": null,
+      "resampling": "nearest",
+      "style_version": "bba16d3650a5ce19",
+      "bounds": [
+        [
+          6.269284704000086,
+          126.1062542210002
+        ],
+        [
+          7.1072390000001056,
+          126.37553437200017
+        ]
+      ],
+      "image_url": "/api/overlays/drainage.png?release_id=environment-83c0304ed2f48f5b"
+    }
+  ],
+  "display_products": [
+    {
+      "key": "rainfall",
+      "checksum": "6b28d55fa73cf6078762e454c0828bd9e3acb0de379df1a6c01ce9576e40e414",
+      "style_version": "eb5b3126bfb247b6",
+      "bounds": [
+        [
+          6.269284704000086,
+          126.1062542210002
+        ],
+        [
+          7.1072390000001056,
+          126.37553437200017
+        ]
+      ],
+      "projected_bounds": [
+        14038084.005728848,
+        699290.3710639051,
+        14068060.1350189,
+        793211.045052375
+      ],
+      "width": 654,
+      "height": 2048,
+      "display_crs": "EPSG:3857",
+      "resampling": "bilinear; nearest validity mask"
+    },
+    {
+      "key": "temperature",
+      "checksum": "b48d7927148833ae8adada74ea66ff2439adf111101d14a3d24ee234eee1fdf6",
+      "style_version": "e123ce298b154b6c",
+      "bounds": [
+        [
+          6.269284704000086,
+          126.1062542210002
+        ],
+        [
+          7.1072390000001056,
+          126.37553437200017
+        ]
+      ],
+      "projected_bounds": [
+        14038084.005728848,
+        699290.3710639051,
+        14068060.1350189,
+        793211.045052375
+      ],
+      "width": 654,
+      "height": 2048,
+      "display_crs": "EPSG:3857",
+      "resampling": "bilinear; nearest validity mask"
+    },
+    {
+      "key": "elevation",
+      "checksum": "c5052b1234fb7449b21f82abaceb1514edc66579f9c5913db9f6928e23977c2e",
+      "style_version": "e086987a454521ac",
+      "bounds": [
+        [
+          6.269284704000086,
+          126.1062542210002
+        ],
+        [
+          7.1072390000001056,
+          126.37553437200017
+        ]
+      ],
+      "projected_bounds": [
+        14038084.005728848,
+        699290.3710639051,
+        14068060.1350189,
+        793211.045052375
+      ],
+      "width": 654,
+      "height": 2048,
+      "display_crs": "EPSG:3857",
+      "resampling": "bilinear; nearest validity mask"
+    },
+    {
+      "key": "slope",
+      "checksum": "15edb2fbee857a954b2384b529d721c7a069d72ac7ae1341ebca29bde1e5c234",
+      "style_version": "da77241e96168721",
+      "bounds": [
+        [
+          6.269284704000086,
+          126.1062542210002
+        ],
+        [
+          7.1072390000001056,
+          126.37553437200017
+        ]
+      ],
+      "projected_bounds": [
+        14038084.005728848,
+        699290.3710639051,
+        14068060.1350189,
+        793211.045052375
+      ],
+      "width": 654,
+      "height": 2048,
+      "display_crs": "EPSG:3857",
+      "resampling": "bilinear; nearest validity mask"
+    },
+    {
+      "key": "ph",
+      "checksum": "3e1f6c3fe620d4169d1928dae977af31ad48f90a85e0488ce4c1121d1953e1b9",
+      "style_version": "5ccc2bd1fb30f970",
+      "bounds": [
+        [
+          6.269284704000086,
+          126.1062542210002
+        ],
+        [
+          7.1072390000001056,
+          126.37553437200017
+        ]
+      ],
+      "projected_bounds": [
+        14038084.005728848,
+        699290.3710639051,
+        14068060.1350189,
+        793211.045052375
+      ],
+      "width": 654,
+      "height": 2048,
+      "display_crs": "EPSG:3857",
+      "resampling": "bilinear; nearest validity mask"
+    },
+    {
+      "key": "texture",
+      "checksum": "259cdab065cf6e22810441fbc7684f7c930992f4187bb8d2b74acc22173e3100",
+      "style_version": "0c9b541d4a482e65",
+      "bounds": [
+        [
+          6.269284704000086,
+          126.1062542210002
+        ],
+        [
+          7.1072390000001056,
+          126.37553437200017
+        ]
+      ],
+      "projected_bounds": [
+        14038084.005728848,
+        699290.3710639051,
+        14068060.1350189,
+        793211.045052375
+      ],
+      "width": 654,
+      "height": 2048,
+      "display_crs": "EPSG:3857",
+      "resampling": "nearest"
+    },
+    {
+      "key": "drainage",
+      "checksum": "f208fda6f979e7140607562b0d33e698f519e65e5957780d02d4b4e6813ab9af",
+      "style_version": "bba16d3650a5ce19",
+      "bounds": [
+        [
+          6.269284704000086,
+          126.1062542210002
+        ],
+        [
+          7.1072390000001056,
+          126.37553437200017
+        ]
+      ],
+      "projected_bounds": [
+        14038084.005728848,
+        699290.3710639051,
+        14068060.1350189,
+        793211.045052375
+      ],
+      "width": 654,
+      "height": 2048,
+      "display_crs": "EPSG:3857",
+      "resampling": "nearest"
+    }
+  ],
+  "reference_method": "Independent raw rasterio.sample, with supplied pH worked reference; no QGIS verification claimed."
+}

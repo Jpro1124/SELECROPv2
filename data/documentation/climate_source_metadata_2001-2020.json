@@ -1,0 +1,562 @@
+[
+  {
+    "file_name": "rr_2001_nc.zip",
+    "drive_id": "1iUfpf7rR6_So2wlbg63kLajh03oR7VBN",
+    "variable": "precip",
+    "units": "mm",
+    "dates": 365,
+    "first_date": "2001-01-01",
+    "last_date": "2001-12-31",
+    "grid_degrees": 0.01,
+    "cache_note": "Daily timestep count, unique dates, calendar year and units checked before cached aggregation"
+  },
+  {
+    "file_name": "rr_2002_nc.zip",
+    "drive_id": "1hV3AWI3QHtZuvM5eR6fgbiZOs2kpmP1T",
+    "variable": "precip",
+    "units": "mm",
+    "dates": 365,
+    "first_date": "2002-01-01",
+    "last_date": "2002-12-31",
+    "grid_degrees": 0.01,
+    "cache_note": "Daily timestep count, unique dates, calendar year and units checked before cached aggregation"
+  },
+  {
+    "file_name": "rr_2003_nc.zip",
+    "drive_id": "10XOAcMB5-6vaQdpt-kLifKonN6TppQlU",
+    "variable": "precip",
+    "units": "mm",
+    "dates": 365,
+    "first_date": "2003-01-01",
+    "last_date": "2003-12-31",
+    "grid_degrees": 0.01,
+    "cache_note": "Daily timestep count, unique dates, calendar year and units checked before cached aggregation"
+  },
+  {
+    "file_name": "rr_2004_nc.zip",
+    "drive_id": "1PgTRaMqNka4puFY2q6QryVetJiFKRsND",
+    "variable": "precip",
+    "units": "mm",
+    "dates": 366,
+    "first_date": "2004-01-01",
+    "last_date": "2004-12-31",
+    "grid_degrees": 0.01,
+    "cache_note": "Daily timestep count, unique dates, calendar year and units checked before cached aggregation"
+  },
+  {
+    "file_name": "rr_2005_nc.zip",
+    "drive_id": "1YZuA1n_W-v8BR_fzdKyu8e74JmWdh4lq",
+    "variable": "precip",
+    "units": "mm",
+    "dates": 365,
+    "first_date": "2005-01-01",
+    "last_date": "2005-12-31",
+    "grid_degrees": 0.01,
+    "cache_note": "Daily timestep count, unique dates, calendar year and units checked before cached aggregation"
+  },
+  {
+    "file_name": "rr_2006_nc.zip",
+    "drive_id": "1TuP7bPGv01zaQM8vxUp3Y2IWjHy8JAmb",
+    "variable": "precip",
+    "units": "mm",
+    "dates": 365,
+    "first_date": "2006-01-01",
+    "last_date": "2006-12-31",
+    "grid_degrees": 0.01,
+    "cache_note": "Daily timestep count, unique dates, calendar year and units checked before cached aggregation"
+  },
+  {
+    "file_name": "rr_2007_nc.zip",
+    "drive_id": "1PWvVWGFMIdmNhxydy3F9mchz7n2wxQF-",
+    "variable": "precip",
+    "units": "mm",
+    "dates": 365,
+    "first_date": "2007-01-01",
+    "last_date": "2007-12-31",
+    "grid_degrees": 0.01,
+    "cache_note": "Daily timestep count, unique dates, calendar year and units checked before cached aggregation"
+  },
+  {
+    "file_name": "rr_2008_nc.zip",
+    "drive_id": "1tvO6guRhi1Y1fHsleS3O0ePZbQHd61mh",
+    "variable": "precip",
+    "units": "mm",
+    "dates": 366,
+    "first_date": "2008-01-01",
+    "last_date": "2008-12-31",
+    "grid_degrees": 0.01,
+    "cache_note": "Daily timestep count, unique dates, calendar year and units checked before cached aggregation"
+  },
+  {
+    "file_name": "rr_2009_nc.zip",
+    "drive_id": "1XSqC0vHF9izT6nBLgKqYHOdGD0u9mF_W",
+    "variable": "precip",
+    "units": "mm",
+    "dates": 365,
+    "first_date": "2009-01-01",
+    "last_date": "2009-12-31",
+    "grid_degrees": 0.01,
+    "cache_note": "Daily timestep count, unique dates, calendar year and units checked before cached aggregation"
+  },
+  {
+    "file_name": "rr_2010_nc.zip",
+    "drive_id": "1xXlFxCNQDpQlkn3_kYbpqG1nUqV_m896",
+    "variable": "precip",
+    "units": "mm",
+    "dates": 365,
+    "first_date": "2010-01-01",
+    "last_date": "2010-12-31",
+    "grid_degrees": 0.01,
+    "cache_note": "Daily timestep count, unique dates, calendar year and units checked before cached aggregation"
+  },
+  {
+    "file_name": "rr_2011_nc.zip",
+    "drive_id": "1cj7ZP8XuBhhtDt3-XaA2-2V4xvpkPvWy",
+    "variable": "precip",
+    "units": "mm",
+    "dates": 365,
+    "first_date": "2011-01-01",
+    "last_date": "2011-12-31",
+    "grid_degrees": 0.01,
+    "cache_note": "Daily timestep count, unique dates, calendar year and units checked before cached aggregation"
+  },
+  {
+    "file_name": "rr_2012_nc.zip",
+    "drive_id": "1O2Ul_VPsqjSaeTH4OLslncd_ZPlkUQ6M",
+    "variable": "precip",
+    "units": "mm",
+    "dates": 366,
+    "first_date": "2012-01-01",
+    "last_date": "2012-12-31",
+    "grid_degrees": 0.01,
+    "cache_note": "Daily timestep count, unique dates, calendar year and units checked before cached aggregation"
+  },
+  {
+    "file_name": "rr_2013_nc.zip",
+    "drive_id": "1j7dS1pI2Oyr0kuMl9ZcPKfBaoJRDS0Y2",
+    "variable": "precip",
+    "units": "mm",
+    "dates": 365,
+    "first_date": "2013-01-01",
+    "last_date": "2013-12-31",
+    "grid_degrees": 0.01,
+    "cache_note": "Daily timestep count, unique dates, calendar year and units checked before cached aggregation"
+  },
+  {
+    "file_name": "rr_2014_nc.zip",
+    "drive_id": "1__Nm55JZ5nvOELRFtniyawM_QhagZc78",
+    "variable": "precip",
+    "units": "mm",
+    "dates": 365,
+    "first_date": "2014-01-01",
+    "last_date": "2014-12-31",
+    "grid_degrees": 0.01,
+    "cache_note": "Daily timestep count, unique dates, calendar year and units checked before cached aggregation"
+  },
+  {
+    "file_name": "rr_2015_nc.zip",
+    "drive_id": "1g5ysG8LVTCYHum1tynNPbZWyPvFknhKY",
+    "variable": "precip",
+    "units": "mm",
+    "dates": 365,
+    "first_date": "2015-01-01",
+    "last_date": "2015-12-31",
+    "grid_degrees": 0.01,
+    "cache_note": "Daily timestep count, unique dates, calendar year and units checked before cached aggregation"
+  },
+  {
+    "file_name": "rr_2016_nc.zip",
+    "drive_id": "1_9tSq_5GtbPQS9dkaxSTTuQdnLg6vP6b",
+    "variable": "precip",
+    "units": "mm",
+    "dates": 366,
+    "first_date": "2016-01-01",
+    "last_date": "2016-12-31",
+    "grid_degrees": 0.01,
+    "cache_note": "Daily timestep count, unique dates, calendar year and units checked before cached aggregation"
+  },
+  {
+    "file_name": "rr_2017_nc.zip",
+    "drive_id": "1Kb2QgttrLQ0N0aL_Oy2jB-a4IXJwCy8I",
+    "variable": "precip",
+    "units": "mm",
+    "dates": 365,
+    "first_date": "2017-01-01",
+    "last_date": "2017-12-31",
+    "grid_degrees": 0.01,
+    "cache_note": "Daily timestep count, unique dates, calendar year and units checked before cached aggregation"
+  },
+  {
+    "file_name": "rr_2018_nc.zip",
+    "drive_id": "1CA21yjjaJAzKIQM_FMxZDgBc1CypVfOh",
+    "variable": "precip",
+    "units": "mm",
+    "dates": 365,
+    "first_date": "2018-01-01",
+    "last_date": "2018-12-31",
+    "grid_degrees": 0.01,
+    "cache_note": "Daily timestep count, unique dates, calendar year and units checked before cached aggregation"
+  },
+  {
+    "file_name": "rr_2019_nc.zip",
+    "drive_id": "1c26BJW3gbPZrGhAJ8fTVnb8GgUHW4Dtr",
+    "variable": "precip",
+    "units": "mm",
+    "dates": 365,
+    "first_date": "2019-01-01",
+    "last_date": "2019-12-31",
+    "grid_degrees": 0.01,
+    "cache_note": "Daily timestep count, unique dates, calendar year and units checked before cached aggregation"
+  },
+  {
+    "file_name": "rr_2020_nc (1).zip",
+    "drive_id": "14O9S2ZYtsul8r5SXC40VZRjc8bL-43Lo",
+    "variable": "precip",
+    "units": "mm",
+    "dates": 366,
+    "first_date": "2020-01-01",
+    "last_date": "2020-12-31",
+    "grid_degrees": 0.01,
+    "cache_note": "Daily timestep count, unique dates, calendar year and units checked before cached aggregation"
+  },
+  {
+    "file_name": "tm_2001_nc.zip",
+    "drive_id": "1W1h1Cfjf1IKFCWonReD7ybB6Cb9guTyX",
+    "variable": "tmean",
+    "units": "degC",
+    "dates": 365,
+    "first_date": "2001-01-01 00:00:00",
+    "last_date": "2001-12-31 00:00:00",
+    "grid_degrees": 0.01,
+    "global_attributes": {
+      "CDI": "Climate Data Interface version 2.4.0 (https://mpimet.mpg.de/cdi)",
+      "Conventions": "CF-1.4",
+      "created_by": "R, packages ncdf4 and raster (version 3.6-23)",
+      "date": "2024-03-05 19:41:42",
+      "CDO": "Climate Data Operators version 2.4.0 (https://mpimet.mpg.de/cdo)"
+    }
+  },
+  {
+    "file_name": "tm_2002_nc.zip",
+    "drive_id": "199VjCR5YSHrQE8VdxCWBTC2YAeqwulbF",
+    "variable": "tmean",
+    "units": "degC",
+    "dates": 365,
+    "first_date": "2002-01-01 00:00:00",
+    "last_date": "2002-12-31 00:00:00",
+    "grid_degrees": 0.01,
+    "global_attributes": {
+      "CDI": "Climate Data Interface version 2.4.0 (https://mpimet.mpg.de/cdi)",
+      "Conventions": "CF-1.4",
+      "created_by": "R, packages ncdf4 and raster (version 3.6-23)",
+      "date": "2024-03-05 20:18:45",
+      "CDO": "Climate Data Operators version 2.4.0 (https://mpimet.mpg.de/cdo)"
+    }
+  },
+  {
+    "file_name": "tm_2003_nc.zip",
+    "drive_id": "1XY9xiIBUDj9v-LyZJrWKSdl2wgqSWY8H",
+    "variable": "tmean",
+    "units": "degC",
+    "dates": 365,
+    "first_date": "2003-01-01 00:00:00",
+    "last_date": "2003-12-31 00:00:00",
+    "grid_degrees": 0.01,
+    "global_attributes": {
+      "CDI": "Climate Data Interface version 2.4.0 (https://mpimet.mpg.de/cdi)",
+      "Conventions": "CF-1.4",
+      "created_by": "R, packages ncdf4 and raster (version 3.6-23)",
+      "date": "2024-03-05 20:56:32",
+      "CDO": "Climate Data Operators version 2.4.0 (https://mpimet.mpg.de/cdo)"
+    }
+  },
+  {
+    "file_name": "tm_2004_nc.zip",
+    "drive_id": "11IVIBfY8paMCEAiuzU1hPAlVFEOL7Xgw",
+    "variable": "tmean",
+    "units": "degC",
+    "dates": 366,
+    "first_date": "2004-01-01 00:00:00",
+    "last_date": "2004-12-31 00:00:00",
+    "grid_degrees": 0.01,
+    "global_attributes": {
+      "CDI": "Climate Data Interface version 2.4.0 (https://mpimet.mpg.de/cdi)",
+      "Conventions": "CF-1.4",
+      "created_by": "R, packages ncdf4 and raster (version 3.6-23)",
+      "date": "2024-03-05 20:57:09",
+      "CDO": "Climate Data Operators version 2.4.0 (https://mpimet.mpg.de/cdo)"
+    }
+  },
+  {
+    "file_name": "tm_2005_nc.zip",
+    "drive_id": "1zKDJcMXI0YBp0PtaMQsyGHQtWejGMcPX",
+    "variable": "tmean",
+    "units": "degC",
+    "dates": 365,
+    "first_date": "2005-01-01 00:00:00",
+    "last_date": "2005-12-31 00:00:00",
+    "grid_degrees": 0.01,
+    "global_attributes": {
+      "CDI": "Climate Data Interface version 2.4.0 (https://mpimet.mpg.de/cdi)",
+      "Conventions": "CF-1.4",
+      "created_by": "R, packages ncdf4 and raster (version 3.6-23)",
+      "date": "2024-03-05 22:01:19",
+      "CDO": "Climate Data Operators version 2.4.0 (https://mpimet.mpg.de/cdo)"
+    }
+  },
+  {
+    "file_name": "tm_2006_nc.zip",
+    "drive_id": "10tm5Sl_2ObLMPUzg1DtrLfiRwa2aNNN4",
+    "variable": "tmean",
+    "units": "degC",
+    "dates": 365,
+    "first_date": "2006-01-01 00:00:00",
+    "last_date": "2006-12-31 00:00:00",
+    "grid_degrees": 0.01,
+    "global_attributes": {
+      "CDI": "Climate Data Interface version 2.4.0 (https://mpimet.mpg.de/cdi)",
+      "Conventions": "CF-1.4",
+      "created_by": "R, packages ncdf4 and raster (version 3.6-23)",
+      "date": "2024-03-05 21:29:23",
+      "CDO": "Climate Data Operators version 2.4.0 (https://mpimet.mpg.de/cdo)"
+    }
+  },
+  {
+    "file_name": "tm_2007_nc.zip",
+    "drive_id": "1n1YJJ71bIaqbM8CgUJ0NhakST6sBN-fo",
+    "variable": "tmean",
+    "units": "degC",
+    "dates": 365,
+    "first_date": "2007-01-01 00:00:00",
+    "last_date": "2007-12-31 00:00:00",
+    "grid_degrees": 0.01,
+    "global_attributes": {
+      "CDI": "Climate Data Interface version 2.4.0 (https://mpimet.mpg.de/cdi)",
+      "Conventions": "CF-1.4",
+      "created_by": "R, packages ncdf4 and raster (version 3.6-23)",
+      "date": "2024-03-05 22:40:59",
+      "CDO": "Climate Data Operators version 2.4.0 (https://mpimet.mpg.de/cdo)"
+    }
+  },
+  {
+    "file_name": "tm_2008_nc.zip",
+    "drive_id": "1hy4M0IUuzDPOJozwqlspNEKW3a84Ori2",
+    "variable": "tmean",
+    "units": "degC",
+    "dates": 366,
+    "first_date": "2008-01-01 00:00:00",
+    "last_date": "2008-12-31 00:00:00",
+    "grid_degrees": 0.01,
+    "global_attributes": {
+      "CDI": "Climate Data Interface version 2.4.0 (https://mpimet.mpg.de/cdi)",
+      "Conventions": "CF-1.4",
+      "created_by": "R, packages ncdf4 and raster (version 3.6-23)",
+      "date": "2024-03-05 23:19:20",
+      "CDO": "Climate Data Operators version 2.4.0 (https://mpimet.mpg.de/cdo)"
+    }
+  },
+  {
+    "file_name": "tm_2009_nc.zip",
+    "drive_id": "1-NOjof7qF7L2EfDLvKHUiFEnlMBSb9Hp",
+    "variable": "tmean",
+    "units": "degC",
+    "dates": 365,
+    "first_date": "2009-01-01 00:00:00",
+    "last_date": "2009-12-31 00:00:00",
+    "grid_degrees": 0.01,
+    "global_attributes": {
+      "CDI": "Climate Data Interface version 2.4.0 (https://mpimet.mpg.de/cdi)",
+      "Conventions": "CF-1.4",
+      "created_by": "R, packages ncdf4 and raster (version 3.6-23)",
+      "date": "2024-03-05 23:07:14",
+      "CDO": "Climate Data Operators version 2.4.0 (https://mpimet.mpg.de/cdo)"
+    }
+  },
+  {
+    "file_name": "tm_2010_nc.zip",
+    "drive_id": "1uTOuDAdi3vtuMp5GblmUrmrnQTvy3tFq",
+    "variable": "tmean",
+    "units": "degC",
+    "dates": 365,
+    "first_date": "2010-01-01 00:00:00",
+    "last_date": "2010-12-31 00:00:00",
+    "grid_degrees": 0.01,
+    "global_attributes": {
+      "CDI": "Climate Data Interface version 2.4.0 (https://mpimet.mpg.de/cdi)",
+      "Conventions": "CF-1.4",
+      "created_by": "R, packages ncdf4 and raster (version 3.6-23)",
+      "date": "2024-03-06 00:33:56",
+      "CDO": "Climate Data Operators version 2.4.0 (https://mpimet.mpg.de/cdo)"
+    }
+  },
+  {
+    "file_name": "tm_2011_nc.zip",
+    "drive_id": "1lbBY8dXPxI0tZt03_a1wrtq_YmMLu7ZH",
+    "variable": "tmean",
+    "units": "degC",
+    "dates": 365,
+    "first_date": "2011-01-01 00:00:00",
+    "last_date": "2011-12-31 00:00:00",
+    "grid_degrees": 0.01,
+    "global_attributes": {
+      "CDI": "Climate Data Interface version 2.4.0 (https://mpimet.mpg.de/cdi)",
+      "Conventions": "CF-1.4",
+      "created_by": "R, packages ncdf4 and raster (version 3.6-23)",
+      "date": "2024-03-06 00:34:36",
+      "CDO": "Climate Data Operators version 2.4.0 (https://mpimet.mpg.de/cdo)"
+    }
+  },
+  {
+    "file_name": "tm_2012_nc.zip",
+    "drive_id": "1xEVndiiyca6e52q1cucZaSOvVzCQ9jHV",
+    "variable": "tmean",
+    "units": "degC",
+    "dates": 366,
+    "first_date": "2012-01-01 00:00:00",
+    "last_date": "2012-12-31 00:00:00",
+    "grid_degrees": 0.01,
+    "global_attributes": {
+      "CDI": "Climate Data Interface version 2.4.0 (https://mpimet.mpg.de/cdi)",
+      "Conventions": "CF-1.4",
+      "created_by": "R, packages ncdf4 and raster (version 3.6-23)",
+      "date": "2024-03-06 00:11:06",
+      "CDO": "Climate Data Operators version 2.4.0 (https://mpimet.mpg.de/cdo)"
+    }
+  },
+  {
+    "file_name": "tm_2013_nc.zip",
+    "drive_id": "1Ry2r7GkYUJBNz6zEWA82OEqTg6qj_Pld",
+    "variable": "tmean",
+    "units": "degC",
+    "dates": 365,
+    "first_date": "2013-01-01 00:00:00",
+    "last_date": "2013-12-31 00:00:00",
+    "grid_degrees": 0.01,
+    "global_attributes": {
+      "CDI": "Climate Data Interface version 2.4.0 (https://mpimet.mpg.de/cdi)",
+      "Conventions": "CF-1.4",
+      "created_by": "R, packages ncdf4 and raster (version 3.6-23)",
+      "date": "2024-03-06 00:19:15",
+      "CDO": "Climate Data Operators version 2.4.0 (https://mpimet.mpg.de/cdo)"
+    }
+  },
+  {
+    "file_name": "tm_2014_nc.zip",
+    "drive_id": "1SJarQ4Xtycq3K9E-vKpdyjjtz1Rw7Byf",
+    "variable": "tmean",
+    "units": "degC",
+    "dates": 365,
+    "first_date": "2014-01-01 00:00:00",
+    "last_date": "2014-12-31 00:00:00",
+    "grid_degrees": 0.01,
+    "global_attributes": {
+      "CDI": "Climate Data Interface version 2.4.0 (https://mpimet.mpg.de/cdi)",
+      "Conventions": "CF-1.4",
+      "created_by": "R, packages ncdf4 and raster (version 3.6-23)",
+      "date": "2024-03-06 02:47:23",
+      "CDO": "Climate Data Operators version 2.4.0 (https://mpimet.mpg.de/cdo)"
+    }
+  },
+  {
+    "file_name": "tm_2015_nc.zip",
+    "drive_id": "12TKi73BPP-j-kXxcC7Md1qFAOpxC6hB8",
+    "variable": "tmean",
+    "units": "degC",
+    "dates": 365,
+    "first_date": "2015-01-01 00:00:00",
+    "last_date": "2015-12-31 00:00:00",
+    "grid_degrees": 0.01,
+    "global_attributes": {
+      "CDI": "Climate Data Interface version 2.4.0 (https://mpimet.mpg.de/cdi)",
+      "Conventions": "CF-1.4",
+      "created_by": "R, packages ncdf4 and raster (version 3.6-23)",
+      "date": "2024-03-06 02:54:19",
+      "CDO": "Climate Data Operators version 2.4.0 (https://mpimet.mpg.de/cdo)"
+    }
+  },
+  {
+    "file_name": "tm_2016_nc.zip",
+    "drive_id": "1lqblql6-AINe-1ZzLNMUQVd2xfjv4CGy",
+    "variable": "tmean",
+    "units": "degC",
+    "dates": 366,
+    "first_date": "2016-01-01 00:00:00",
+    "last_date": "2016-12-31 00:00:00",
+    "grid_degrees": 0.01,
+    "global_attributes": {
+      "CDI": "Climate Data Interface version 2.4.0 (https://mpimet.mpg.de/cdi)",
+      "Conventions": "CF-1.4",
+      "created_by": "R, packages ncdf4 and raster (version 3.6-23)",
+      "date": "2024-03-06 02:23:38",
+      "CDO": "Climate Data Operators version 2.4.0 (https://mpimet.mpg.de/cdo)"
+    }
+  },
+  {
+    "file_name": "tm_2017_nc.zip",
+    "drive_id": "184wRCwSUZaXBKdWflhr420H2IP6lVKNM",
+    "variable": "tmean",
+    "units": "degC",
+    "dates": 365,
+    "first_date": "2017-01-01 00:00:00",
+    "last_date": "2017-12-31 00:00:00",
+    "grid_degrees": 0.01,
+    "global_attributes": {
+      "CDI": "Climate Data Interface version 2.4.0 (https://mpimet.mpg.de/cdi)",
+      "Conventions": "CF-1.4",
+      "created_by": "R, packages ncdf4 and raster (version 3.6-23)",
+      "date": "2024-03-06 03:27:49",
+      "CDO": "Climate Data Operators version 2.4.0 (https://mpimet.mpg.de/cdo)"
+    }
+  },
+  {
+    "file_name": "tm_2018_nc.zip",
+    "drive_id": "1qiRq2PzxM5yr8vQdS4RfZPTIh_KRsCoJ",
+    "variable": "tmean",
+    "units": "degC",
+    "dates": 365,
+    "first_date": "2018-01-01 00:00:00",
+    "last_date": "2018-12-31 00:00:00",
+    "grid_degrees": 0.01,
+    "global_attributes": {
+      "CDI": "Climate Data Interface version 2.4.0 (https://mpimet.mpg.de/cdi)",
+      "Conventions": "CF-1.4",
+      "created_by": "R, packages ncdf4 and raster (version 3.6-23)",
+      "date": "2024-03-06 03:01:41",
+      "CDO": "Climate Data Operators version 2.4.0 (https://mpimet.mpg.de/cdo)"
+    }
+  },
+  {
+    "file_name": "tm_2019_nc.zip",
+    "drive_id": "1bmTrOJ0Y5ieOCdvq7unqRJ1VosfvpgWr",
+    "variable": "tmean",
+    "units": "degC",
+    "dates": 365,
+    "first_date": "2019-01-01 00:00:00",
+    "last_date": "2019-12-31 00:00:00",
+    "grid_degrees": 0.01,
+    "global_attributes": {
+      "CDI": "Climate Data Interface version 2.4.0 (https://mpimet.mpg.de/cdi)",
+      "Conventions": "CF-1.4",
+      "created_by": "R, packages ncdf4 and raster (version 3.6-23)",
+      "date": "2024-03-06 03:09:19",
+      "CDO": "Climate Data Operators version 2.4.0 (https://mpimet.mpg.de/cdo)"
+    }
+  },
+  {
+    "file_name": "tm_2020_nc.zip",
+    "drive_id": "148zpEFxTEZMJZ_H-kXawWbSGzHjvVZ8i",
+    "variable": "tmean",
+    "units": "degC",
+    "dates": 366,
+    "first_date": "2020-01-01 00:00:00",
+    "last_date": "2020-12-31 00:00:00",
+    "grid_degrees": 0.01,
+    "global_attributes": {
+      "CDI": "Climate Data Interface version 2.4.0 (https://mpimet.mpg.de/cdi)",
+      "Conventions": "CF-1.4",
+      "created_by": "R, packages ncdf4 and raster (version 3.6-23)",
+      "date": "2024-03-06 04:17:58",
+      "CDO": "Climate Data Operators version 2.4.0 (https://mpimet.mpg.de/cdo)"
+    }
+  }
+]

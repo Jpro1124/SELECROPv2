@@ -1,0 +1,24 @@
+12  
+requirement. Locations lacking one or more required environmental values are assigned 
+an “Insufficient Data” status and are excluded from the supervised machine -learning 
+training dataset. 
+The generated reference dataset is subsequently used in machine -learning 
+development. Random Forest, Support Vector Machine, and Gradient Boosting are 
+trained and evaluated to determine which model most accurately reproduces the rule -
+generated crop labels.  Spatially separated training and testing locations are used to 
+reduce the possibility that neighboring observations with similar environmental conditions 
+appear in both datasets. The selected model is then integrated into SELECROP to support 
+the automated classification of the three crops. The machine -learning output represents 
+agreement with the adopted crop criteria and is not treated as independent proof of actual 
+crop performance. 
+During system operation, the user selects a location on the GIS map. SELECROP 
+retrieves the available environmental values at that location and processes them using 
+the adopted crop criteria and the selected machine -learning model. Direct criteria 
+comparison is also used to identify which environmental factors meet or fail the 
+requirements and to prevent the system from issuing a recommendation when required 
+data are unavailable. 
+The outputs consist of the environmental profile of the selected location, the criteria 
+result for each crop, the crop options that meet all adopted criteria, and a summary of the 
+factors that do not meet the requirements. More than one crop may be recomme nded 
+when several crops satisfy all criteria, and the system will not force a ranking among them. 
+If none of the crops meet all requirements, the system will present the limiting factors 

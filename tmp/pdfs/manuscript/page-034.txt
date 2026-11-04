@@ -1,0 +1,23 @@
+30  
+Robusta coffee, and ube, rule -generated reference labels, spatially validated machine 
+learning, and side-by-side crop recommendations. 
+SELECROP is positioned at this unresolved connection among the reviewed 
+works. It will allow farmers and landowners to select a location, obtain its available 
+environmental profile, compare the three crops, identify unmet criteria, and receive every 
+crop r ecommendation that meets the adopted requirements. The result will serve as 
+preliminary environmental decision support and will remain subject to field inspection, 
+laboratory soil analysis, farm -management assessment, and consultation with qualified 
+agricultural personnel. 
+2.3. Synthesis 
+The reviewed literature establishes that environmental crop assessment requires 
+crop-specific comparison of climatic, terrain, and soil conditions rather than reliance on a 
+single general factor. The seven variables adopted by SELECROP —annual rainfall, 
+annual mean temperature, elevation, slope, soil pH, soil texture, and soil drainage —are 
+supported by land -evaluation, crop -production, and GIS studies, while research 
+conducted in Mati City and Davao Oriental confirms local variation in these environmental 
+conditions (Akpoti et al., 2019; Regino et al., 2012; Ramos & Cabrera, 2026). 
+The literature also supports the local relevance of the three selected crops. Cacao 
+rehabilitation activities have been conducted in Mati City through a DOST -PCAARRD-
+supported project, ube has been evaluated through field research in Mati, and coffee 
+remains an established commodity in Davao Oriental (Bayogan & Baldoz, 2002; DOST -
+PCAARRD, 2021; Nemenzo -Calica et al., 2026). Their environmental requirements, 

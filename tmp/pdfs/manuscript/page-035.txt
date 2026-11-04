@@ -1,0 +1,24 @@
+31  
+however, are distributed among BSWM matrices, DOST-PCAARRD/PCARRD materials, 
+Department of Agriculture guides, and supporting studies. 
+GIS can integrate environmental layers for location -specific extraction, while 
+machine-learning algorithms can be compared for automated classification (Fick & 
+Hijmans, 2017; Poggio et al., 2021; Senapaty et al., 2024). Because spatial observations 
+are not independent, geographically separated validation is necessary to avoid overly 
+optimistic performance estimates (Roberts et al., 2017). These findings support the 
+development of SELECROP as a farmer -oriented system that combines GIS -derived 
+environmental information, source-documented crop criteria, rule -generated labels, and 
+spatially validated machine learning for preliminary crop recommendations in Mati City. 
+2.4 Related Systems 
+A Decision Support System for Crop Recommendation Using Machine Learning 
+Classification Algorithms 
+Senapaty et al. (2024) developed a decision support system for crop 
+recommendation that combines machine-learning classification, geographic information, 
+cloud-based crop data, and an Android application. The study used historical agricultural 
+records containing variables such as state, district, year, cultivation area, production, crop, 
+and season and combined these with locally collected agricultural information. The 
+resulting dataset was stored using Firebase, while the Android application allowed the 
+user to specify a location and season and obtain a crop recommendation.  
+The system is also relevant to the machine -learning component of SELECROP 
+because thirteen classification algorithms were evaluated, including Support Vector 
+Classifier, Random Forest, and Gradient Boosting. The study applied SMOTE to address 

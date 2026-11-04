@@ -1,0 +1,24 @@
+26  
+The same GIS layers will be used to prepare spatially distributed reference records 
+for machine -learning development. Each location will supply the seven environmental 
+predictor values, while the adopted crop -requirement rules will generate the 
+corresponding target output for cacao, Robusta coffee, and ube. Once GIS transforms 
+multiple spatial layers into repeated environmental records with documented labels, the 
+discussion reaches the role of machine learning in reproducing those classifications. 
+Building on this, machine learning offers a way to automate these spatial 
+classifications. For example, Suruliandi et al. (2021) used soil and environmental 
+characteristics as predictors in crop classification and examined how feature selection 
+affected th e performance of machine -learning models. Their work demonstrates that 
+climate and soil attributes can be organized into model -ready records, but it also shows 
+that algorithm performance depends on the variables and labels supplied during training. 
+Senapaty et al. (2024) developed a crop -recommendation decision -support 
+system using machine -learning classification algorithms. The study compared several 
+classifiers rather than relying on only one model and transformed environmental and soil 
+values into user-oriented crop recommendations. This supports the comparison of several 
+algorithms in SELECROP. 
+Radočaj et al. (2025) combined biophysical variables from Copernicus data with 
+machine learning for cropland -suitability prediction. Their work extends the relationship 
+between spatial environmental data and predictive classification, showing that GIS -
+derived variables can be used as model inputs after they have been prepared consistently. 
+SELECROP will compare Random Forest, Support Vector Machine, and Gradient 
+Boosting. Random Forest can model nonlinear relationships and interactions among 

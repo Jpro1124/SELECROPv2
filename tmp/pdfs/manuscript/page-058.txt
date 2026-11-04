@@ -1,0 +1,29 @@
+54  
+      5.1 Web hosting ₱1,000 
+6. Documentation and User Materials ₱1,000 
+7. Maintenance and Minor Updates ₱1,000 
+TOTAL COST ₱7,000 
+BENEFITS 
+Time Savings: (10 hours − 2 hours) × 
+(₱23,000 / 22) 
+₱8,363.64 
+Total Benefits (Monthly) ₱8,363.64 
+Net Benefits = Total Benefits − Total Cost ₱1,363.64 
+ROI = (Net Benefits / Total Cost) × 100 19.48% 
+Based on the proposed cost -benefit analysis, SELECROP has an estimated 
+development and implementation cost of ₱7,000.00. Assuming that the current 
+preliminary crop -suitability information -gathering process requires approximately 10 
+hours and that the use o f SELECROP may reduce this to approximately 2 hours, the 
+estimated time-saving benefit is ₱8,363.64, using a monthly salary basis of ₱23,000 
+over 22 working days. This results in an estimated net benefit of ₱1,363.64 and a return 
+on investment of approximately 19.48%. Since the system is still in the proposal stage, 
+these values are planning estimates and should be updated using actual development 
+costs and measured task-completion times during implementation and evaluation. 
+Technical Feasibility 
+Technical feasibility evaluates whether SELECROP can be developed using the 
+hardware, software, technical skills, and data resources available to the researchers. It 
+also considers whether the selected technologies can support the GIS processing, 
+machine-learning development, database management, and web -based functions 
+required by the system. 
+Availability of Hardware and Software.  The researchers will use existing 
+laptop or desktop computers with a 64 -bit processor, sufficient storage, and at least 8 

@@ -1,0 +1,23 @@
+48  
+Figure 9. Machine-Learning Development Flow 
+As shown in Figure 9, the machine -learning development pipeline follows a 
+structured, step-by-step process. This workflow is divided into four main phases: data 
+acquisition, dataset preparation, model implementation, and model evaluation. 
+ 
+ 
+Data Acquisition and Integration  
+The machine -learning pipeline will initiate with the generation of spatially 
+distributed sample locations strictly within the administrative boundary of Mati City. Once 
+these geographic coordinates are established, the system will automatically extract the 
+seven core environmental variables such as annual rainfall, annual mean temperature, 
+elevation, slope, soil pH, soil texture, and soil drainage from the pre -processed GIS 
+raster layers. These extracted numerical and categorical values will form the 
+independent variables (features) of the dataset. To establish the dependent variables 
+(target labels), each spatial record will be evaluated against the expert -validated crop-
+requirement matrices for cacao, Robusta coffee, and ube. A rule -based algorithm will 
+assign one of three target labels to each record: “Meets All Adopted Criteria,” “Fails One 
+or More Adopted Criteria,” or “Insufficient Data”. 
+Dataset Preparation and Exploratory Data Analysis 
+Before model training, the dataset will undergo rigorous preprocessing to ensure 
+data quality and reliability. Records labeled with “Insufficient Data” will be isolated and 
+excluded from the training and testing phases to prevent the models from learning 

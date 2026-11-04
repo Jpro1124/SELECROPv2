@@ -1,0 +1,22 @@
+50  
+Standard random splitting will be avoided, as geographically adjacent coordinates often 
+share near -identical environmental conditions, which could artificially inflate model 
+accuracy. During the modeling phase, three supervised machine-learning algorithms will 
+be implemented independently for each of the three crops: Random Forest, Support 
+Vector Machine (SVM), and Gradient Boosting. 
+● Random Forest will be utilized for its ability to handle non-linear relationships and 
+its robustness against overfitting through ensemble decision trees. 
+● Support Vector Machine (SVM) will be implemented to find the optimal hyperplane 
+that separates the suitability classes in a high-dimensional space. 
+● Gradient Boosting will be applied to sequentially minimize prediction errors by 
+building subsequent trees that correct the mistakes of previous ones. 
+These models will be trained to learn the mapping between the seven extracted 
+environmental features and the rule-generated target labels. 
+Model Evaluation and Selection 
+The trained models will be rigorously evaluated against the spatially separated 
+testing set to determine which algorithm most accurately reproduces the rule -based 
+suitability logic. The performance of Random Forest, SVM, and Gradient Boosting will 
+be compa red using standard classification metrics: accuracy, balanced accuracy, 
+precision, recall, F1 -score, and confusion matrices. Balanced accuracy and F1 -score 
+will be heavily weighted during selection to account for any potential class imbalances 
+in the spatial data. Ultimately, the single most accurate and reliable model for each crop 

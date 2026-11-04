@@ -1,0 +1,18 @@
+37  
+ 
+Figure 6. GIS-Based Crop Recommendation Outputs. (Figure 9,10 and 11). 
+Web-Based Soil Suitability Decision Support System 
+Ogunde and Olanbo (2017) developed a web -based decision support system 
+specifically for evaluating soil suitability for cassava cultivation. Unlike crop -
+recommendation systems that only identify a crop label, this system explicitly returns a 
+suitability cl assification. The researchers obtained soil data from secondary literature 
+sources, converted and preprocessed the dataset in WEKA, used 70% of the data for 
+training and 30% for testing, and applied a J48 decision-tree classifier. The decision tree 
+was sub sequently converted into IF –THEN rules and implemented in the web -based 
+prediction system.  
+The study used four ordered land-suitability classes for cassava. SELECROP will 
+not reproduce these classes because its adopted Philippine matrices do not provide a 
+consistently documented four-class scheme for all three crops, particularly a common Not 
+Suitable class. Instead, SELECROP will report whether a location “Meets All Adopted 
+Criteria,” “Fails One or More Adopted Criteria,” or has “Insufficient Data.” The related 
+system remains useful as an example of translating documented crop requirements into 

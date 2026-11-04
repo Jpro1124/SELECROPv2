@@ -1,0 +1,20 @@
+36  
+Implementation of soil fertility detection and crop recommendation system based 
+on Geographic Information System (GIS) for precision agriculture 
+Fahmi et al. (2025) developed an integrated soil fertility detection and crop 
+recommendation system combining field sensors, geographic positioning, fuzzy inference, 
+and WebGIS visualization. The system measures soil pH, moisture, and temperature 
+using sen sors, obtains geographic coordinates through GPS, and processes the 
+measured conditions through a Fuzzy Mamdani model. The results are transmitted to 
+cloud services and displayed geographically using an interactive GIS -based web 
+interface.  
+The recommendation component uses defined environmental ranges and a 
+scoring procedure to identify an appropriate crop among chili, maize, rice, peanut, and 
+watermelon. Field implementation was conducted at multiple sites, and the resulting 
+recommendations were spatially visualized. In Field 1, peanut represented the dominant 
+recommendation, whereas maize was dominant in Fields 2 and 3. The system is 
+particularly relevant to SELECROP because both combine a geographic component with 
+environmental information  and crop recommendation. However, Fahmi et al. acquire 
+environmental conditions from field sensors and use fuzzy inference, while SELECROP 
+proposes to retrieve environmental attributes from existing GIS datasets and apply 
+supervised machine-learning classification. 

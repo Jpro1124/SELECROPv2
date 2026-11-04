@@ -1,0 +1,9 @@
+34  
+ 
+Figure 4. Cloud-Hosted Crop Recommendation Platform. (Figure 11, Figure 12). 
+IoAT Enabled Smart Farming Urdu Language -Based Solution for Low -Literate 
+Farmers 
+Cheema et al. (2022) developed an Internet of Agricultural Things -based smart 
+farming system designed to provide agricultural information through a bilingual Android 
+application. The system uses sensors to obtain farm conditions including soil moisture, 
+temperature, soil pH, light intensity, and humidity and processes these environmental 

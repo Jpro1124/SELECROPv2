@@ -1,0 +1,23 @@
+68  
+The values will be compared with the finalized crop-requirement matrix, while the selected 
+machine-learning models will support the classification of each crop. 
+The system will provide separate results for cacao, Robusta coffee, and ube and 
+show which environmental factors meet, fail, or lack the adopted requirements. This 
+standardized comparison reduces inconsistent interpretation and allows users to examine 
+all three crops using the same location and environmental information. The criteria, 
+comparison rules, data sources, and supporting citations will also be available to improve 
+the transparency and traceability of each recommendation. 
+SELECROP will improve accessibility by providing its main recommendation 
+functions through a public interface that can be used on desktop and mobile devices. 
+Farmers and landowners can use the results as preliminary guidance before investing in 
+a crop, whi le agricultural personnel can use the environmental profile and criteria 
+explanation as supplementary information during consultation. The administrator will 
+maintain the approved environmental layers, crop -requirement matrix, and machine -
+learning models to keep the system organized and consistent. 
+Through these improvements, SELECROP will reduce delays, repeated work, and 
+dependence on scattered information while providing accessible, consistent, and location-
+specific crop-selection guidance. Its recommendations will remain preliminary and will not 
+replace field inspection, laboratory soil testing, or consultation with qualified agricultural 
+personnel. 
+ 
+ 

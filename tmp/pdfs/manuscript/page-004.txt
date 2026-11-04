@@ -1,0 +1,22 @@
+4 
+ 
+LIST OF FIGURES 
+FIGURES          PAGE 
+Figure 1. Input–Process–Output Conceptual Framework of SELECROP 10 
+Figure 2. SELECROP Literature Map 16 
+Figure 3. Android Crop Recommendation DSS Output 32 
+Figure 4. Cloud-Hosted Crop Recommendation Platform 34 
+Figure 5. Mobile Crop Recommendation Interface of the IoAT -Based Smart Farming 
+System. 35 
+Figure 6. GIS-Based Crop Recommendation Outputs. 37 
+Figure 7. Web-Based Soil Suitability Prediction Output. 38 
+Figure 8. Modified Waterfall Model for the Development of SELECROP 40 
+Figure 9. Machine-Learning Development Flow 48 
+Figure 10. Work Breakdown Structure of SELECROP 58 
+Figure 11. Gannt Chart of SELECROP 59 
+Figure 12. Flowchart of the Current System 62 
+Figure 13. Flowchart of the Proposed System 69 
+Figure 14. Landing Page Mockup 70 
+Figure 15. GIS Location Selection Interface Mockup 71 
+Figure 16. Environmental Profile Interface Mockup 71 
+Figure 17. Crop Suitability Results and Recommendation Interface Mockup 72 

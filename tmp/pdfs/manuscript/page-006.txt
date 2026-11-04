@@ -1,0 +1,24 @@
+2  
+(2025) documented rainfall and temperature variability. Ramos and Cabrera (2026) 
+demonstrated that environmental layers can be integrated through GIS in Mati City. 
+Nevertheless, the reviewed materials did not identify a farmer -oriented system that 
+compares cacao, Robusta coffee, and ube at a selected location in Mati. Available BSWM 
+(2019a, 2019b) matrices address cacao and Robusta coffee, whereas ube requirements 
+are drawn from PCARRD (2009) and Watson (2025). 
+These problems led the researchers to develop SELECROP: A Location -Based 
+Crop Recommendation System Using Environmental GIS and Machine Learning for 
+Cacao, Robusta Coffee, and Ube in Mati City. The system will allow farmers and 
+landowners to select a map l ocation and obtain recommendations by comparing its 
+rainfall, temperature, elevation, slope, soil pH, soil texture, and soil drainage with adopted 
+Philippine crop requirements. It aims to reduce manual information gathering and provide 
+consistent, accessible, and location-specific guidance. Its recommendations will serve as 
+preliminary decision support and will not replace field inspection, laboratory soil testing, 
+or consultation with agricultural personnel. 
+1.2 Purpose and Project Description 
+The purpose of SELECROP is to give farmers and landowners a simple, location-
+based way to compare cacao, Robusta coffee, and ube for selected sites in Mati City. It 
+supports preliminary crop decisions without requiring users to gather and interpret 
+separate climate, terrain, soil, and crop-requirement sources. The system organizes this 
+information and presents understandable results. 
+Using an interactive map, the user will select a location within Mati City. 
+SELECROP will obtain its annual rainfall, annual mean temperature, elevation, slope, soil 

@@ -1,0 +1,23 @@
+41  
+The development of SELECROP will follow the Modified Waterfall Model. This 
+methodology provides an organized sequence of requirements and planning, system 
+analysis, system design, development and implementation, testing and evaluation, and 
+deployment and maintenance. Revisions may be made to an earlier phase when data-
+quality problems, criteria inconsistencies, model-performance issues, or system errors 
+are identified. 
+During Requirements and Planning, the researchers will finalize the three target 
+crops, seven environmental factors, data sources, crop -requirement references, 
+intended users, study period, software resources, and system requirements. The exact 
+version, da te accessed, unit, spatial resolution, depth, and processing procedure of 
+every GIS dataset will be recorded. 
+During System Analysis, the researchers will examine the existing process in 
+which environmental information and crop requirements are obtained from separate 
+sources. The analysis will define the system’s functions, including map -based location 
+selection, automatic environmental-data retrieval, criteria matching, crop comparison, 
+identification of unmet factors, handling of missing data, and presentation of preliminary 
+recommendations. 
+During System Design, the researchers will prepare the system architecture, 
+spatial-data structure, crop -requirement database, machine -learning workflow, data -
+processing pipeline, user roles, database structure, flowcharts, and interface mockups. 
+The design will separate the source-documented crop criteria from the machine-learning 
+models so that the basis of every result remains traceable. 

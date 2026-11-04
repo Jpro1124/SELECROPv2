@@ -1,0 +1,31 @@
+44  
+Calculator according to the following formula: (Hengl et al., 2017) 
+𝑝𝐻0−30=
+(𝑝𝐻0−5×5)+(𝑝𝐻5−15×10)+(𝑝𝐻15−30×15)
+30  
+Development of the Working Crop-Requirement Matrix 
+The working crop -requirement matrix was developed from Philippine 
+government land-suitability matrices, production guides, local research, and supporting 
+crop references. Sources were prioritized in the following order: Philippine government 
+land-suitability matrices, Philippine crop-production guides, local peer-reviewed studies, 
+and international supporting references. BSWM requirements serve as the primary basis 
+for cacao and Robusta coffee, while PCARRD and Watson provide the principal 
+requirements for ube. 
+When sources report different ranges, the values will not automatically be 
+combined into one final range. The locally applicable and crop -specific range will be 
+used as the primary criterion. Alternative values will be documented as sensitivity or 
+advisory ranges and will not be used for target -label generation unless they are 
+accepted during expert review. 
+Table 3. Working Climatic and Topographic Requirements (DA, 2022,2012; BWSM, 2019; 
+PCAARRD, 2009; Watson, 2025). 
+Crop Annual Rainfall 
+(mm) 
+Annual temperature 
+(°C) 
+Slope (%) Elevation 
+(masl) 
+Cacao 2,001–4,500 23–25 <8 <1,000 
+Robusta 2,001–4,500 13–26 <8 <1,000 
+Ube 1,300 20–30 <8 0–1,000 
+The cacao rainfall, slope, and elevation requirements are based primarily on the 
+BSWM cacao matrix, while temperature is supported by the cacao assessment of Sales 

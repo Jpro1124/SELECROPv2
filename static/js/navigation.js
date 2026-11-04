@@ -1,0 +1,41 @@
+(() => {
+  const toggle = document.getElementById('menu-toggle');
+  const collapse = document.getElementById('sidebar-toggle');
+  const sidebar = document.getElementById('sidebar');
+  const backdrop = document.getElementById('menu-backdrop');
+  const media = window.matchMedia('(max-width: 650px)');
+  let collapsed = false;
+  try { collapsed = localStorage.getItem('selecrop.sidebar.collapsed') === 'true'; } catch (_) {}
+  function setCollapsed(value) {
+    collapsed = value;
+    document.body.classList.toggle('sidebar-collapsed', collapsed && !media.matches);
+    collapse.setAttribute('aria-expanded', String(!collapsed));
+    collapse.setAttribute('aria-label', collapsed ? 'Expand sidebar' : 'Collapse sidebar');
+    collapse.title = collapsed ? 'Expand sidebar' : 'Collapse sidebar';
+    try { localStorage.setItem('selecrop.sidebar.collapsed', String(collapsed)); } catch (_) {}
+    window.dispatchEvent(new Event('selecrop:layout'));
+  }
+  function setOpen(open, restoreFocus = false) {
+    sidebar.classList.toggle('open', open);
+    sidebar.inert = media.matches && !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    backdrop.hidden = !open;
+    if (open) sidebar.querySelector('a').focus();
+    else if (restoreFocus) toggle.focus();
+  }
+  collapse.addEventListener('click', () => setCollapsed(!collapsed));
+  toggle.addEventListener('click', () => setOpen(!sidebar.classList.contains('open')));
+  backdrop.addEventListener('click', () => setOpen(false, true));
+  document.addEventListener('keydown', event => {
+    if (!sidebar.classList.contains('open') || !media.matches) return;
+    if (event.key === 'Escape') setOpen(false, true);
+    if (event.key === 'Tab') {
+      const links = [...sidebar.querySelectorAll('a, button:not([disabled])')].filter(node => node.getClientRects().length);
+      if (event.shiftKey && document.activeElement === links[0]) { event.preventDefault(); links.at(-1).focus(); }
+      else if (!event.shiftKey && document.activeElement === links.at(-1)) { event.preventDefault(); links[0].focus(); }
+    }
+  });
+  media.addEventListener('change', () => { setOpen(false); setCollapsed(collapsed); });
+  setOpen(false); setCollapsed(collapsed);
+})();

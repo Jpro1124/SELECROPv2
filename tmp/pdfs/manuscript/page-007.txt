@@ -1,0 +1,24 @@
+3  
+pH, soil texture, and soil drainage. These conditions will be compared with the adopted 
+Philippine requirements for each crop, and the three results will be displayed together. A 
+result will state whether the location meets all adopted criteria, fails one or more criteria, 
+or has insufficient data. It will also identify any unmet factors so users can understand the 
+basis of the assessment. All crops meeting the adopted criteria may be recommended 
+instead of forcing one choice. 
+SELECROP’s practical distinction is its combination of map -based location 
+selection, environmental information, documented crop requirements, and side -by-side 
+comparison in one Mati City focused interface. Information normally found in separate 
+maps, datasets, matrices, and production guides will be brought together for easier use. 
+Machine learning will help the system produce quick and consistent results using 
+examples prepared from the adopted criteria. It will not create crop requirements or 
+replace the documented basis of the recommendations. 
+SELECROP may assist farmers, landowners, and agricultural personnel during 
+initial farm planning and consultation. However, its recommendations will only describe 
+whether the available environmental conditions meet the factors included in the study. 
+The system will not guarantee crop survival, yield, profitability, or freedom from pests and 
+diseases. Field inspection, laboratory soil testing, farm -management assessment, and 
+consultation with agricultural personnel will remain necessary before planting or 
+investment. 
+ 
+ 
+ 

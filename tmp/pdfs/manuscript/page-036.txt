@@ -1,0 +1,12 @@
+32  
+dataset imbalance and compared the classifiers using several performance measures 
+instead of assuming that one algorithm would automatically provide the best result. This 
+supports SELECROP's planned comparison of multiple supervised classifiers, although 
+the prediction basis differs. Senapaty et al. relied mainly on historical crop-production and 
+seasonal data, whereas SELECROP is intended to use crop -specific environmental 
+suitability labels derived from spatial environmental information. 
+In Figure 6 provides an actual screenshot of its mobile system, which the authors 
+describe as an Android application for identifying recommended crops based on user input 
+and data analysis.  
+ 
+Figure 3. Android Crop Recommendation DSS Output. (Figure 6) 

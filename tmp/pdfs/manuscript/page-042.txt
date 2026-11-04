@@ -1,0 +1,36 @@
+38  
+a user-facing decision-support application, but its classes and decision rules will not be 
+transferred directly to SELECROP. 
+ 
+Figure 7. Web-Based Soil Suitability Prediction Output. (Figure 8). 
+Table 1. Comparison Table of Existing Related Systems. Part 1 
+Features 
+Senapaty 
+et al. 
+(2024) 
+Thilakarathne 
+et al. (2022) 
+Cheema 
+et al. 
+(2022) 
+Fahmi 
+et al. 
+(2025) 
+Ogunde 
+& 
+Olanbo 
+(2017) 
+SELECROP 
+1. Provides crop 
+recommendation 
+Yes Yes Yes Yes No Yes 
+2. Provides an explicit crop-
+criteria or recommendation 
+result 
+No No Partial Partial Yes Yes 
+3. Uses environmental or soil-
+related variables 
+Partial Yes Yes Yes Yes Yes 
+4. Uses machine learning for 
+classification/recommendation 
+Yes Yes No No Yes Yes 

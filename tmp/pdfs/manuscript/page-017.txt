@@ -1,0 +1,21 @@
+13  
+instead of recommending an unsuitable option. These outputs provide preliminary 
+decision support and do not replace field inspection, laboratory soil testing, actual 
+production trials, or consultation with agricultural personnel. 
+1.7 Definition of Terms 
+For this study, the following technical terms were used and defined to serve as 
+reference to the readers. 
+Crop Criteria Result Refers to the system output produced for each crop 
+after comparing the environmental profile of a 
+selected location with its adopted requirements. 
+The possible results are “Meets All Adopted 
+Criteria,” “Fails One or More Adopted Criteria,” and 
+“Insufficient Data.” 
+Crop Requirement Criteria Refer to the documented environmental ranges or 
+categories used to assess cacao, Robusta coffee, 
+and ube. In this study, the criteria cover annual 
+rainfall, annual mean temperature, elevation, 
+slope, soil pH, soil texture, and soil drainage. 
+Environmental Criteria Matching Refers to the rule -based comparison of the seven 
+environmental values of a location with the adopted 
+requirements of a particular crop. 

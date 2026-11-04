@@ -1,0 +1,24 @@
+49  
+incomplete patterns. The class distribution of the remaining dataset will then be 
+assessed to identify any heavy imbalances between suitable and unsuitable locations, 
+which will inform the selection of appropriate evaluation metrics like balanced accuracy. 
+A critical step in this preparation phase will be Exploratory Data Analysis (EDA), which 
+will utilize statistical visualizations to uncover underlying structures and redundancies 
+among the seven environmental factors. 
+ 
+● Correlation Heatmap: A correlation heatmap will be generated to measure the 
+linear relationships between the continuous environmental variables. This will be 
+necessary to identify potential multicollinearity for instance, verifying the extent of 
+inverse correlation between elevation and annual mean temperature. Identifying 
+highly correlated variables will help in understanding how features influence each 
+other and will ensure that the classification algorithms are not skewed by 
+redundant data. 
+● Hierarchical Clustering Dendrogram: In parallel, a dendrogram will be utilized to 
+group similar environmental variables and visualize their hierarchical relationships. 
+This clustering will help reveal which environmental factors naturally behave 
+similarly across Mati City's terrain. Integrating these statistical methods will ensure 
+that the dataset's underlying structures are fully understood and validated before 
+feeding the data into the predictive models. 
+Implementation of the Machine Learning Models 
+To ensure robust evaluation and prevent spatial data leakage, the refined 
+dataset will be partitioned into spatially distinct training, validation, and testing sets. 

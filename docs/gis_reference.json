@@ -1,0 +1,237 @@
+{
+  "release": "environment-5ddea3ec11aacd9a",
+  "points": {
+    "worked_ph": {
+      "coordinates": {
+        "latitude": 7.068618391915484,
+        "longitude": 126.28371843512271
+      },
+      "evidence": "Original Methods worked location: (5*49+10*50+15*51)/300 = 5.033333; indices recomputed in the active native grid, raw values independently sampled.",
+      "factors": {
+        "rainfall": {
+          "raw_value": 2015.6964111328125,
+          "row": 4,
+          "column": 18,
+          "checksum": "f83cf377ddfdf804b7ba029ed8124c75bf5189a29efee79d8ce8e68eeba697f2",
+          "unit": "mm/year"
+        },
+        "temperature": {
+          "raw_value": 25.296220779418945,
+          "row": 4,
+          "column": 18,
+          "checksum": "de4ca4d72fd4208d5246453a5f0f7e853d2353d939fc1d163de47ec83a9332da",
+          "unit": "degrees Celsius"
+        },
+        "elevation": {
+          "raw_value": 611.88037109375,
+          "row": 144,
+          "column": 657,
+          "checksum": "f57fd40e60c59b22411e692ea81ef980f27702651ee0b74f550e2f238a163a13",
+          "unit": "metres above sea level"
+        },
+        "slope": {
+          "raw_value": 82.19341278076172,
+          "row": 144,
+          "column": 657,
+          "checksum": "b1caacc9b59f30bcff0e858cb042e6f4d8b9b59caf01a6da64e790a11a8fd98e",
+          "unit": "percent"
+        },
+        "ph": {
+          "raw_value": 5.0333333015441895,
+          "row": 17,
+          "column": 65,
+          "checksum": "616c87625eb39606fe2cf02c31b9abd28ecfc2fa2f78bd762be72c60b9e64969",
+          "unit": "pH"
+        },
+        "texture": {
+          "raw_value": 10.0,
+          "row": 4,
+          "column": 22,
+          "checksum": "4c927792a43373377c3100b218fd2d728aba487d79465d0c400dd8af08fe7232",
+          "unit": "categorical code"
+        },
+        "drainage": {
+          "raw_value": 4.0,
+          "row": 4,
+          "column": 22,
+          "checksum": "1b6060ebe971ad3879f9eae516bcbd1c1826842c1535990784085f036edd0d98",
+          "unit": "categorical code"
+        }
+      }
+    },
+    "zero_elevation": {
+      "coordinates": {
+        "latitude": 6.999988587983611,
+        "longitude": 126.33120800434929
+      },
+      "evidence": "First actual valid zero cell in native grid; no invented value.",
+      "factors": {
+        "rainfall": {
+          "raw_value": 1994.575439453125,
+          "row": 11,
+          "column": 23,
+          "checksum": "f83cf377ddfdf804b7ba029ed8124c75bf5189a29efee79d8ce8e68eeba697f2",
+          "unit": "mm/year"
+        },
+        "temperature": {
+          "raw_value": 26.936893463134766,
+          "row": 11,
+          "column": 23,
+          "checksum": "de4ca4d72fd4208d5246453a5f0f7e853d2353d939fc1d163de47ec83a9332da",
+          "unit": "degrees Celsius"
+        },
+        "elevation": {
+          "raw_value": 0.0,
+          "row": 398,
+          "column": 831,
+          "checksum": "f57fd40e60c59b22411e692ea81ef980f27702651ee0b74f550e2f238a163a13",
+          "unit": "metres above sea level"
+        },
+        "slope": {
+          "raw_value": 3.787904739379883,
+          "row": 398,
+          "column": 831,
+          "checksum": "b1caacc9b59f30bcff0e858cb042e6f4d8b9b59caf01a6da64e790a11a8fd98e",
+          "unit": "percent"
+        },
+        "ph": {
+          "raw_value": null,
+          "row": 48,
+          "column": 92,
+          "checksum": "616c87625eb39606fe2cf02c31b9abd28ecfc2fa2f78bd762be72c60b9e64969",
+          "unit": "pH"
+        },
+        "texture": {
+          "raw_value": null,
+          "row": 13,
+          "column": 27,
+          "checksum": "4c927792a43373377c3100b218fd2d728aba487d79465d0c400dd8af08fe7232",
+          "unit": "categorical code"
+        },
+        "drainage": {
+          "raw_value": null,
+          "row": 13,
+          "column": 27,
+          "checksum": "1b6060ebe971ad3879f9eae516bcbd1c1826842c1535990784085f036edd0d98",
+          "unit": "categorical code"
+        }
+      }
+    },
+    "zero_slope": {
+      "coordinates": {
+        "latitude": 6.95947271378963,
+        "longitude": 126.30946237655424
+      },
+      "evidence": "First actual valid zero cell in native grid; no invented value.",
+      "factors": {
+        "rainfall": {
+          "raw_value": null,
+          "row": 15,
+          "column": 21,
+          "checksum": "f83cf377ddfdf804b7ba029ed8124c75bf5189a29efee79d8ce8e68eeba697f2",
+          "unit": "mm/year"
+        },
+        "temperature": {
+          "raw_value": null,
+          "row": 15,
+          "column": 21,
+          "checksum": "de4ca4d72fd4208d5246453a5f0f7e853d2353d939fc1d163de47ec83a9332da",
+          "unit": "degrees Celsius"
+        },
+        "elevation": {
+          "raw_value": 0.0,
+          "row": 547,
+          "column": 750,
+          "checksum": "f57fd40e60c59b22411e692ea81ef980f27702651ee0b74f550e2f238a163a13",
+          "unit": "metres above sea level"
+        },
+        "slope": {
+          "raw_value": 0.0,
+          "row": 547,
+          "column": 750,
+          "checksum": "b1caacc9b59f30bcff0e858cb042e6f4d8b9b59caf01a6da64e790a11a8fd98e",
+          "unit": "percent"
+        },
+        "ph": {
+          "raw_value": null,
+          "row": 66,
+          "column": 86,
+          "checksum": "616c87625eb39606fe2cf02c31b9abd28ecfc2fa2f78bd762be72c60b9e64969",
+          "unit": "pH"
+        },
+        "texture": {
+          "raw_value": null,
+          "row": 17,
+          "column": 25,
+          "checksum": "4c927792a43373377c3100b218fd2d728aba487d79465d0c400dd8af08fe7232",
+          "unit": "categorical code"
+        },
+        "drainage": {
+          "raw_value": null,
+          "row": 17,
+          "column": 25,
+          "checksum": "1b6060ebe971ad3879f9eae516bcbd1c1826842c1535990784085f036edd0d98",
+          "unit": "categorical code"
+        }
+      }
+    },
+    "missing_ph": {
+      "coordinates": {
+        "latitude": 7.005736322027118,
+        "longitude": 126.33176730815134
+      },
+      "evidence": "Actual pH NoData cell centre inside city, other six raw factors available.",
+      "factors": {
+        "rainfall": {
+          "raw_value": 1999.54345703125,
+          "row": 10,
+          "column": 23,
+          "checksum": "f83cf377ddfdf804b7ba029ed8124c75bf5189a29efee79d8ce8e68eeba697f2",
+          "unit": "mm/year"
+        },
+        "temperature": {
+          "raw_value": 26.5723819732666,
+          "row": 10,
+          "column": 23,
+          "checksum": "de4ca4d72fd4208d5246453a5f0f7e853d2353d939fc1d163de47ec83a9332da",
+          "unit": "degrees Celsius"
+        },
+        "elevation": {
+          "raw_value": 10.151049613952637,
+          "row": 377,
+          "column": 833,
+          "checksum": "f57fd40e60c59b22411e692ea81ef980f27702651ee0b74f550e2f238a163a13",
+          "unit": "metres above sea level"
+        },
+        "slope": {
+          "raw_value": 0.7062810659408569,
+          "row": 377,
+          "column": 833,
+          "checksum": "b1caacc9b59f30bcff0e858cb042e6f4d8b9b59caf01a6da64e790a11a8fd98e",
+          "unit": "percent"
+        },
+        "ph": {
+          "raw_value": null,
+          "row": 45,
+          "column": 92,
+          "checksum": "616c87625eb39606fe2cf02c31b9abd28ecfc2fa2f78bd762be72c60b9e64969",
+          "unit": "pH"
+        },
+        "texture": {
+          "raw_value": 9.0,
+          "row": 12,
+          "column": 27,
+          "checksum": "4c927792a43373377c3100b218fd2d728aba487d79465d0c400dd8af08fe7232",
+          "unit": "categorical code"
+        },
+        "drainage": {
+          "raw_value": 4.0,
+          "row": 12,
+          "column": 27,
+          "checksum": "1b6060ebe971ad3879f9eae516bcbd1c1826842c1535990784085f036edd0d98",
+          "unit": "categorical code"
+        }
+      }
+    }
+  }
+}

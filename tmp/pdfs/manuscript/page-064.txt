@@ -1,0 +1,24 @@
+60  
+3.3. System Analysis  
+The system -analysis stage examines the existing process of obtaining and 
+interpreting environmental and crop -requirement information and translates the 
+identified problems into functional, data, machine-learning, and quality requirements for 
+SELECROP. The analysis focuses on how farmers, landowners, and agricultural 
+personnel currently obtain information from separate sources, how environmental 
+conditions are compared with crop requirements, and how the proposed system can 
+provide a more accessible and cons istent preliminary crop recommendation. It also 
+defines the relationship between the documented crop criteria, reference -dataset 
+generation, machine -learning classification, GIS interface, and user -facing 
+recommendations. 
+Description of the Current System   
+Within the scope of the study, crop selection in Mati City does not depend on a 
+single integrated information system that automatically compares a selected location 
+with the requirements of cacao, Robusta coffee, and ube. Instead, farmers and 
+landowners may rely on previous farming experience, observations of crops grown in 
+nearby areas, production guides, online information, or consultation with agricultural 
+personnel. These sources can provide useful guidance, but the information required for 
+location-specific crop assessment is distributed across different references and 
+environmental datasets. 
+The existing process generally begins when a farmer or landowner identifies a 
+parcel of land and considers one or more crops to plant. The user may ask agricultural 
+personnel for advice or manually search for information about the crop. The location’s 

@@ -1,0 +1,15 @@
+code,class,present_in_Mati_overlap
+0,NoData,True
+1,Clay (heavy),False
+2,Silty clay,False
+3,Clay (light),False
+4,Silty clay loam,False
+5,Clay loam,True
+6,Silt,False
+7,Silt loam,False
+8,Sandy clay,False
+9,Loam,True
+10,Sandy clay loam,True
+11,Sandy loam,False
+12,Loamy sand,False
+13,Sand,False

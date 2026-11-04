@@ -1,0 +1,24 @@
+17  
+Figure 2. SELECROP Literature Map 
+2.2. Related Literature 
+Crop selection involves determining whether the conditions of a particular location 
+correspond with the biological and agronomic requirements of a crop. It cannot be based 
+only on market demand, crop popularity, or the fact that a crop is already grown elsewhere 
+in the locality. Akpoti et al. (2019) explained that agricultural land assessment generally 
+involves matching crop requirements with land characteristics. This matching is necessary 
+because the same environmental condition may be favorable for one crop but limiting for 
+another. 
+The Food and Agriculture Organization (FAO, 1976) established the general 
+principle that land should be evaluated in relation to its intended use. Its framework 
+recognizes that climatic, terrain, and soil characteristics can create different levels of 
+limitation. However, it does not provide universal numerical requirements specifically for 
+cacao, Robusta coffee, and ube. FAO (1976) consequently provides the conceptual 
+explanation for crop–environment matching, while the actual criteria used in the present 
+study must come from Philippine crop matrices, production guides, and supporting 
+studies. 
+This relationship was demonstrated by Sales et al. (2024), who compared cacao 
+requirements with the conditions of existing production areas in Davao City. Their findings 
+showed that slope, soil depth, fertility, and other characteristics created different 
+limitations among locations where cacao was already being cultivated. Existing production 
+consequently establishes the relevance of a crop but does not make all locations 
+environmentally equivalent. The assessment must move from the general need for crop–

@@ -1,0 +1,25 @@
+65  
+● manage the training, evaluation, selection, and updating of the 
+Random Forest, Support Vector Machine, and Gradient Boosting 
+models; 
+● activate and maintain the approved versions of the environmental 
+data, crop-requirement matrix, and selected model for each crop; 
+● monitor system processing, missing-data occurrences, errors, and 
+model results; and 
+● maintain system information, records, backups, and version history. 
+2. Non-Functional Requirements 
+● The system shall return the environmental profile and crop results 
+within five seconds for at least 90 percent of valid requests under 
+the defined testing environment. (Performance Efficiency) 
+● The system shall complete at least 95 percent of valid location 
+requests without processing failure during system testing. 
+(Reliability) 
+● The same location, environmental-data versions, crop-requirement 
+matrix, and model versions shall produce consistent results. 
+(Reliability) 
+● The criteria-based results shall correctly match the approved crop-
+requirement rules in all validation test cases. (Functional Suitability) 
+● Public users shall be able to access the map and obtain 
+recommendations without registering or logging in. The interface 
+shall use clear instructions, readable labels, and understandable 
+result explanations. (Usability) 

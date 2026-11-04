@@ -1,0 +1,23 @@
+5  
+4. Develop and compare Random Forest, Support Vector Machine, and Gradient 
+Boosting classification models for each crop using spatially separated validation; 
+evaluate their agreement with the rule -generated labels through accuracy, 
+balanced accuracy, precision, recall, F1-score, and confusion matrices; and select 
+the best-performing model separately for cacao, Robusta coffee, and ube. 
+5. Design and implement an interactive GIS-based system that allows users to select 
+a location in Mati City, view its environmental profile, compare the results for the 
+three crops, identify unmet criteria, and receive all crop recommendations that 
+meet the adopted requirements. 
+6. Evaluate the completed system through functional testing and intended -user 
+assessment based on the applicable ISO/IEC 25010 characteristics of functional 
+suitability, usability, reliability, and performance efficiency. 
+1.4 Significance of the Study 
+This study is expected to provide practical benefits to the following stakeholders: 
+Farmers and Landowners.  SELECROP may help users compare cacao, 
+Robusta coffee, and ube for a selected location and see which factors meet or fail the 
+requirements. Combining climate, terrain, soil, and crop information in one interface may 
+reduce the effort required for a compar ison before planting. The results will remain 
+preliminary and should be confirmed through field inspection, soil testing, and agricultural 
+consultation. 
+City Agriculture Office and Agricultural Personnel. Agricultural personnel may 
+use SELECROP as a screening and communication tool during consultations. It can 

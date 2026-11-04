@@ -1,0 +1,24 @@
+23  
+crop ranges, yet these two types of information are presently stored in separate datasets, 
+maps, matrices, and publications. 
+The climate information needed for the assessment is available separately from 
+terrain and soil information. WorldClim provides long -term temperature and rainfall 
+surfaces at approximately one -kilometer resolution (Fick & Hijmans, 2017). Elevation is 
+obtained from a digital elevation model, while slope must be calculated from the elevation 
+surface. These layers may use different spatial resolutions and processing methods. 
+SoilGrids 2.0 provides modeled estimates of global soil properties at 
+approximately 250 -meter resolution and at six standard depth intervals. Its available 
+variables include soil pH and the percentages of sand, silt, and clay that may be used to 
+represent soil texture (Poggio et al., 2021). SoilGrids values are estimates with spatial 
+uncertainty and are not equivalent to soil samples collected from the selected property. 
+Soil drainage must also be obtained from another documented soil source because 
+SoilGrids 2.0 does not provide a direct categorical drainage layer. 
+The crop requirements are located in another group of sources. The BSWM 
+matrices present suitability ranges through mapped agronomic tables, while the PCARRD 
+and Department of Agriculture materials present some requirements through production 
+descriptions. Watson (2025) adds a research-based ube matrix, but its ranges come from 
+a different locality. The sources differ in terminology, units, purpose, and degree of local 
+applicability. 
+Before these sources can be used together, their coordinate systems, units, spatial 
+resolutions, soil depths, category definitions, and missing values must be documented. 
+Resampling a coarse climate or soil layer to a finer cell size will not create additional field 

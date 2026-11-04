@@ -1,0 +1,13 @@
+10  
+replace farm inspection, laboratory soil testing, detailed land evaluation, or 
+consultation with qualified agricultural personnel. 
+● The study evaluates requirements at the crop or species level and does not 
+distinguish among specific cultivars, clones, or varieties of cacao, Robusta coffee, 
+and ube. Differences in cultivar -specific environmental requirements and 
+performance are outside the scope of the project. 
+● The system uses long-term annual rainfall and annual mean temperature data. It 
+will not recommend a planting month, evaluate seasonal climate suitability, or 
+predict short-term weather conditions. 
+1.6 Conceptual Framework 
+ 
+Figure 1. Input–Process–Output Conceptual Framework of SELECROP 

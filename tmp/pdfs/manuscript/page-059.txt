@@ -1,0 +1,25 @@
+55  
+GB of memory, although 16 GB is preferable for processing multiple raster layers. Stable 
+internet access will be required to download the source datasets, obtain software 
+dependencies, access the web application, and deploy the system. Specialized 
+equipment such as field sensors, dedicated servers, high -end graphics -processing 
+units, or Internet of Things devices will not be required because the study will use 
+existing environmental GIS datasets and classical machine-learning algorithms. 
+The required software is available through open -source or publicly accessible 
+technologies. QGIS will be used for inspecting, clipping, converting, and preparing the 
+environmental layers. Python will support data preprocessing, target -label generation, 
+and model development. Scikit-learn will be used to implement Random Forest, Support 
+Vector Machine, and Gradient Boosting. Flask will provide the web application backend, 
+Leaflet will support interactive map functions, SQLite or another suitable relational 
+database will store system records, and Visual Studio Code will serve as the 
+development environment. The use of open -source tools reduces the need for 
+commercial software licenses. 
+Compatibility with the Objectives and Researchers’ Skills.  The proposed 
+technologies are compatible with the objectives of SELECROP because each tool 
+supports a required part of the system. QGIS and Python can prepare the climate, 
+terrain, soil, and administrative -boundary datasets and extract environmental value s 
+from selected locations. Python and scikit-learn can generate the crop-specific reference 
+datasets, train the three classifiers, evaluate their performance, and select the best -
+performing model separately for cacao, Robusta coffee, and ube. Flask, Leaflet, and the 
+database can connect the prepared GIS layers and selected models to a user -facing 
+web interface. 

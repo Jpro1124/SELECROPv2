@@ -1,0 +1,10 @@
+62  
+ 
+Figure 12. Flowchart of the Current System 
+As shown in Figure 12, the current process requires users to locate, understand, 
+and combine information from multiple sources before reaching a crop-selection decision. 
+This makes the process time -consuming and may cause delays, particularly when the 
+necessary environmental information is incomplete or difficult to access. The same 
+information-gathering and comparison activities must also be repeated for every crop and 
+location, resulting in redundant work. Differences in the units, spatial resolutions, ti me 
+coverage, terminology, and suitability categories used by the sources may lead to 

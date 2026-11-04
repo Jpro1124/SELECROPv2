@@ -1,0 +1,123 @@
+{
+  "file_name": "Mati_Mean_Annual_Temperature_2001-2020_C.tif",
+  "period": "2001-2020",
+  "years": 20,
+  "units": "degrees Celsius",
+  "minimum": 24.18326759338379,
+  "maximum": 28.011367797851562,
+  "unweighted_mean_of_valid_city_cells": 26.526793842909658,
+  "valid_cells": 578,
+  "nodata_inside_city": 0,
+  "valid_cells_outside_city": 0,
+  "max_float32_rounding_error_C": 9.5367431640625e-07,
+  "crs": "EPSG:4326",
+  "resolution_degrees": [
+    0.01,
+    0.01
+  ],
+  "nodata": -9999,
+  "sha256": "02bbe1e6b3ea3e0600a612f77e4ad8da2874a943a50a60fa90202b326ace861d",
+  "inputs": [
+    {
+      "year": 2001,
+      "file_name": "Mati_Mean_Temperature_C_2001.tif",
+      "sha256": "a6aa4ffdfc5388dde616c8f8c43fa7faac9c8758920865b414175f3132f98e19"
+    },
+    {
+      "year": 2002,
+      "file_name": "Mati_Mean_Temperature_C_2002.tif",
+      "sha256": "093105ec4b8a1d1920090c6886b2da0f2bb954151031f61f7f4527c5d482428e"
+    },
+    {
+      "year": 2003,
+      "file_name": "Mati_Mean_Temperature_C_2003.tif",
+      "sha256": "c9045aeb625cfb71f7ff55ddbd227ec658609a2a6f2defa2ddf4163fdb638273"
+    },
+    {
+      "year": 2004,
+      "file_name": "Mati_Mean_Temperature_C_2004.tif",
+      "sha256": "a07a8bab7be5be86cef7d24431746e8590289a47fa5c3fee5431b32edb74349c"
+    },
+    {
+      "year": 2005,
+      "file_name": "Mati_Mean_Temperature_C_2005.tif",
+      "sha256": "cef7b4eadf61b31f64d9f56ac878762e8a037d5aa2a9bffe3dba31bb20057535"
+    },
+    {
+      "year": 2006,
+      "file_name": "Mati_Mean_Temperature_C_2006.tif",
+      "sha256": "0ba30f7831e220a4b4352150d433230cade66f5d3c8200f6a96aaf8d46cf3605"
+    },
+    {
+      "year": 2007,
+      "file_name": "Mati_Mean_Temperature_C_2007.tif",
+      "sha256": "e286cf0eaedd1537e320f2d79901f9ac649bc836db92cbd4dfd9b81388f15b5e"
+    },
+    {
+      "year": 2008,
+      "file_name": "Mati_Mean_Temperature_C_2008.tif",
+      "sha256": "b7dd2dd4736944aa29f3f327530115d316064c714fcf894fedcba882a16470cb"
+    },
+    {
+      "year": 2009,
+      "file_name": "Mati_Mean_Temperature_C_2009.tif",
+      "sha256": "c6b6e561d4fb45ee4c02849ae15653d6e1942859d3f0bce295595c443770cb8c"
+    },
+    {
+      "year": 2010,
+      "file_name": "Mati_Mean_Temperature_C_2010.tif",
+      "sha256": "c673260ce73c196ed5754018978928251e7ede73bdfb30e9b576196263e1529b"
+    },
+    {
+      "year": 2011,
+      "file_name": "Mati_Mean_Temperature_C_2011.tif",
+      "sha256": "23ab0a43378192cca2f58a8b153cad74d24973b29c5574db88668e2ae7dc5683"
+    },
+    {
+      "year": 2012,
+      "file_name": "Mati_Mean_Temperature_C_2012.tif",
+      "sha256": "995ce1043211118a69a76af5710427b1f82b91f616525a907b3ec21ba5800300"
+    },
+    {
+      "year": 2013,
+      "file_name": "Mati_Mean_Temperature_C_2013.tif",
+      "sha256": "0d1615f816179ab9bdcb09a8d00453cb07db0b45ccdb5798c9dc5795a9449005"
+    },
+    {
+      "year": 2014,
+      "file_name": "Mati_Mean_Temperature_C_2014.tif",
+      "sha256": "fd9c2dba96975eba5a0feae0d865337c412c659827c84c8e07c00ce4a0d46a7e"
+    },
+    {
+      "year": 2015,
+      "file_name": "Mati_Mean_Temperature_C_2015.tif",
+      "sha256": "4622312603098b68286e38beb7ca16edb570950875ff61067f43596b7528498b"
+    },
+    {
+      "year": 2016,
+      "file_name": "Mati_Mean_Temperature_C_2016.tif",
+      "sha256": "a96ef135b2537e07e6bcd0894c845a9ec35db6fad175c312d6f4c1fcc4155eb8"
+    },
+    {
+      "year": 2017,
+      "file_name": "Mati_Mean_Temperature_C_2017.tif",
+      "sha256": "0540e468ed8fa08027a9d9769d9e71fc0f9881cada0a785c311f03df1fc60675"
+    },
+    {
+      "year": 2018,
+      "file_name": "Mati_Mean_Temperature_C_2018.tif",
+      "sha256": "bc051f774d8f8b0496f51490a4b4268dfccf654e373215f1dd10c8ba02a3d71a"
+    },
+    {
+      "year": 2019,
+      "file_name": "Mati_Mean_Temperature_C_2019.tif",
+      "sha256": "a78d3e899c95fa9e046d315977fc635ababd92b638514cf18fcb5c88a8d7d51b"
+    },
+    {
+      "year": 2020,
+      "file_name": "Mati_Mean_Temperature_C_2020.tif",
+      "sha256": "249dc457aaff4f8606e490a499ec0759456df2d9446e77ca879be1875b24ffec"
+    }
+  ],
+  "checks_passed": true
+}

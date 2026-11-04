@@ -1,0 +1,1118 @@
+{
+  "environment_release": "environment-5ddea3ec11aacd9a",
+  "audit": {
+    "id": "environment-5ddea3ec11aacd9a",
+    "package_id": "Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02",
+    "manifest_sha256": "2b6d5246e4b04de56730f9fdc7ec98d378f6f9b59ed89bea7bbe50d7f05131a6",
+    "hash_checks": [
+      {
+        "file": "01_Administrative_Boundary/Mati_Barangays.geojson",
+        "match": true
+      },
+      {
+        "file": "01_Administrative_Boundary/Mati_Boundaries.gpkg",
+        "match": true
+      },
+      {
+        "file": "01_Administrative_Boundary/Mati_City_Boundary.geojson",
+        "match": true
+      },
+      {
+        "file": "02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2001_AllOverlap.tif",
+        "match": true
+      },
+      {
+        "file": "02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2002_AllOverlap.tif",
+        "match": true
+      },
+      {
+        "file": "02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2003_AllOverlap.tif",
+        "match": true
+      },
+      {
+        "file": "02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2004_AllOverlap.tif",
+        "match": true
+      },
+      {
+        "file": "02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2005_AllOverlap.tif",
+        "match": true
+      },
+      {
+        "file": "02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2006_AllOverlap.tif",
+        "match": true
+      },
+      {
+        "file": "02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2007_AllOverlap.tif",
+        "match": true
+      },
+      {
+        "file": "02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2008_AllOverlap.tif",
+        "match": true
+      },
+      {
+        "file": "02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2009_AllOverlap.tif",
+        "match": true
+      },
+      {
+        "file": "02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2010_AllOverlap.tif",
+        "match": true
+      },
+      {
+        "file": "02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2011_AllOverlap.tif",
+        "match": true
+      },
+      {
+        "file": "02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2012_AllOverlap.tif",
+        "match": true
+      },
+      {
+        "file": "02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2013_AllOverlap.tif",
+        "match": true
+      },
+      {
+        "file": "02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2014_AllOverlap.tif",
+        "match": true
+      },
+      {
+        "file": "02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2015_AllOverlap.tif",
+        "match": true
+      },
+      {
+        "file": "02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2016_AllOverlap.tif",
+        "match": true
+      },
+      {
+        "file": "02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2017_AllOverlap.tif",
+        "match": true
+      },
+      {
+        "file": "02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2018_AllOverlap.tif",
+        "match": true
+      },
+      {
+        "file": "02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2019_AllOverlap.tif",
+        "match": true
+      },
+      {
+        "file": "02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2020_AllOverlap.tif",
+        "match": true
+      },
+      {
+        "file": "02_Rainfall/Mati_Mean_Annual_Rainfall_2001-2020_mm_AllOverlap.qml",
+        "match": true
+      },
+      {
+        "file": "02_Rainfall/Mati_Mean_Annual_Rainfall_2001-2020_mm_AllOverlap.tif",
+        "match": true
+      },
+      {
+        "file": "02_Rainfall/Mati_Mean_Annual_Rainfall_2001-2020_mm_AllOverlap_Mati_Coverage_Fraction.tif",
+        "match": true
+      },
+      {
+        "file": "03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2001_AllOverlap.tif",
+        "match": true
+      },
+      {
+        "file": "03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2002_AllOverlap.tif",
+        "match": true
+      },
+      {
+        "file": "03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2003_AllOverlap.tif",
+        "match": true
+      },
+      {
+        "file": "03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2004_AllOverlap.tif",
+        "match": true
+      },
+      {
+        "file": "03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2005_AllOverlap.tif",
+        "match": true
+      },
+      {
+        "file": "03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2006_AllOverlap.tif",
+        "match": true
+      },
+      {
+        "file": "03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2007_AllOverlap.tif",
+        "match": true
+      },
+      {
+        "file": "03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2008_AllOverlap.tif",
+        "match": true
+      },
+      {
+        "file": "03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2009_AllOverlap.tif",
+        "match": true
+      },
+      {
+        "file": "03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2010_AllOverlap.tif",
+        "match": true
+      },
+      {
+        "file": "03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2011_AllOverlap.tif",
+        "match": true
+      },
+      {
+        "file": "03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2012_AllOverlap.tif",
+        "match": true
+      },
+      {
+        "file": "03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2013_AllOverlap.tif",
+        "match": true
+      },
+      {
+        "file": "03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2014_AllOverlap.tif",
+        "match": true
+      },
+      {
+        "file": "03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2015_AllOverlap.tif",
+        "match": true
+      },
+      {
+        "file": "03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2016_AllOverlap.tif",
+        "match": true
+      },
+      {
+        "file": "03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2017_AllOverlap.tif",
+        "match": true
+      },
+      {
+        "file": "03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2018_AllOverlap.tif",
+        "match": true
+      },
+      {
+        "file": "03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2019_AllOverlap.tif",
+        "match": true
+      },
+      {
+        "file": "03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2020_AllOverlap.tif",
+        "match": true
+      },
+      {
+        "file": "03_Temperature/Mati_Mean_Annual_Temperature_2001-2020_C_AllOverlap.qml",
+        "match": true
+      },
+      {
+        "file": "03_Temperature/Mati_Mean_Annual_Temperature_2001-2020_C_AllOverlap.tif",
+        "match": true
+      },
+      {
+        "file": "03_Temperature/Mati_Mean_Annual_Temperature_2001-2020_C_AllOverlap_Mati_Coverage_Fraction.tif",
+        "match": true
+      },
+      {
+        "file": "04_Elevation/Mati_Elevation_FABDEM_30m_UTM52N_AllOverlap.qml",
+        "match": true
+      },
+      {
+        "file": "04_Elevation/Mati_Elevation_FABDEM_30m_UTM52N_AllOverlap.tif",
+        "match": true
+      },
+      {
+        "file": "04_Elevation/Mati_Elevation_FABDEM_30m_UTM52N_AllOverlap_Mati_Coverage_Fraction.tif",
+        "match": true
+      },
+      {
+        "file": "05_Slope/Mati_Slope_Degrees_FABDEM_30m_UTM52N_AllOverlap.qml",
+        "match": true
+      },
+      {
+        "file": "05_Slope/Mati_Slope_Degrees_FABDEM_30m_UTM52N_AllOverlap.tif",
+        "match": true
+      },
+      {
+        "file": "05_Slope/Mati_Slope_Degrees_FABDEM_30m_UTM52N_AllOverlap_Mati_Coverage_Fraction.tif",
+        "match": true
+      },
+      {
+        "file": "05_Slope/Mati_Slope_Percent_FABDEM_30m_UTM52N_AllOverlap.qml",
+        "match": true
+      },
+      {
+        "file": "05_Slope/Mati_Slope_Percent_FABDEM_30m_UTM52N_AllOverlap.tif",
+        "match": true
+      },
+      {
+        "file": "05_Slope/Mati_Slope_Percent_FABDEM_30m_UTM52N_AllOverlap_Mati_Coverage_Fraction.tif",
+        "match": true
+      },
+      {
+        "file": "06_Soil_pH/Mati_pH_H2O_0-30cm_SoilGrids250m_AllOverlap.qml",
+        "match": true
+      },
+      {
+        "file": "06_Soil_pH/Mati_pH_H2O_0-30cm_SoilGrids250m_AllOverlap.tif",
+        "match": true
+      },
+      {
+        "file": "06_Soil_pH/Mati_pH_H2O_0-30cm_SoilGrids250m_AllOverlap_Mati_Coverage_Fraction.tif",
+        "match": true
+      },
+      {
+        "file": "07_Soil_Texture/Mati_Soil_Texture_HWSD2_AllOverlap.qml",
+        "match": true
+      },
+      {
+        "file": "07_Soil_Texture/Mati_Soil_Texture_HWSD2_AllOverlap.tif",
+        "match": true
+      },
+      {
+        "file": "07_Soil_Texture/Mati_Soil_Texture_HWSD2_AllOverlap_Mati_Coverage_Fraction.tif",
+        "match": true
+      },
+      {
+        "file": "07_Soil_Texture/texture_legend.csv",
+        "match": true
+      },
+      {
+        "file": "08_Soil_Drainage/drainage_legend.csv",
+        "match": true
+      },
+      {
+        "file": "08_Soil_Drainage/Mati_Soil_Drainage_HWSD2_AllOverlap.qml",
+        "match": true
+      },
+      {
+        "file": "08_Soil_Drainage/Mati_Soil_Drainage_HWSD2_AllOverlap.tif",
+        "match": true
+      },
+      {
+        "file": "08_Soil_Drainage/Mati_Soil_Drainage_HWSD2_AllOverlap_Mati_Coverage_Fraction.tif",
+        "match": true
+      },
+      {
+        "file": "09_Documentation/climate_completeness.csv",
+        "match": true
+      },
+      {
+        "file": "09_Documentation/Mati_Updated_Rasters_Overview_2026-11-02.png",
+        "match": true
+      },
+      {
+        "file": "09_Documentation/Previous_Release_Documentation_2026-10-15.zip",
+        "match": true
+      },
+      {
+        "file": "09_Documentation/Raster_Inventory_and_Coverage_2026-11-02.csv",
+        "match": true
+      },
+      {
+        "file": "09_Documentation/Release_Validation_2026-11-02.json",
+        "match": true
+      },
+      {
+        "file": "09_Documentation/requirements_processing.txt",
+        "match": true
+      },
+      {
+        "file": "09_Documentation/source_drive_inventory.json",
+        "match": true
+      },
+      {
+        "file": "09_Documentation/source_provenance.json",
+        "match": true
+      },
+      {
+        "file": "09_Documentation/Temperature_Raw_Source_Verification_2026-11-02.json",
+        "match": true
+      },
+      {
+        "file": "10_Exact_Boundary_Vectors/Mati_Exact_Boundary_Cell_Intersections.gpkg",
+        "match": true
+      },
+      {
+        "file": "layer_registry.json",
+        "match": true
+      },
+      {
+        "file": "README_Methods_AllOverlap.md",
+        "match": true
+      }
+    ],
+    "boundary": {
+      "label": "Mati administrative boundaries",
+      "source": "Supplied HDX v03 Mati boundary, PH1102509; 26 barangays",
+      "crs": "EPSG:4326",
+      "type": "boundary",
+      "city_features": 1,
+      "barangays": 26,
+      "barangay_name_field": "adm4_name",
+      "barangay_code_field": "adm4_pcode",
+      "union_difference_degrees2": 0.0,
+      "area_km2": 708.800045609487
+    },
+    "alternative_slope": {
+      "status": "validated",
+      "units": "degrees",
+      "use": "alternative only, not an eighth factor",
+      "checksum": "301e0cc2b9aa652fb554567c49bfddf0fdf9a8b01cc2a0e040ce5f9347b16524",
+      "crs": "EPSG:32652",
+      "dimensions": {
+        "width": 995,
+        "height": 3092
+      },
+      "nodata": -9999.0,
+      "minimum": 0.0,
+      "maximum": 60.605377197265625
+    },
+    "layer_status": {
+      "boundary": "validated",
+      "rainfall": "validated",
+      "temperature": "validated",
+      "elevation": "validated",
+      "slope": "validated",
+      "ph": "validated",
+      "texture": "validated",
+      "drainage": "validated"
+    },
+    "criteria": null,
+    "purpose": "environmental integration, not production model activation"
+  },
+  "layers": [
+    {
+      "key": "rainfall",
+      "label": "Annual rainfall",
+      "available": true,
+      "reason": null,
+      "version": "f83cf377ddfdf804b7ba029ed8124c75bf5189a29efee79d8ce8e68eeba697f2",
+      "type": "continuous",
+      "unit": "mm/year",
+      "source": "Raw user-supplied DOST-PAGASA daily NetCDF archives, 2001-2020",
+      "period": {
+        "start_year": 2001,
+        "end_year": 2020
+      },
+      "depth": null,
+      "resolution": {
+        "x": 0.01,
+        "y": 0.01,
+        "unit": "degrees"
+      },
+      "crs": "EPSG:4326",
+      "nodata": -9999.0,
+      "counts": {
+        "valid_cells": 651,
+        "city_cell_centres": 578,
+        "missing_inside_city": 0,
+        "valid_outside_city": 73,
+        "overlapping_cells": 755,
+        "source_nodata_within_overlap": 104,
+        "valid_outside_overlap": 0
+      },
+      "minimum": 1769.6661376953125,
+      "maximum": 2230.673095703125,
+      "mask_policy": "positive_area_overlap",
+      "coverage_note": "Whole native cells may cross the outline; sample points must be inside Mati. Genuine source gaps retained.",
+      "categories": null,
+      "legend": [
+        {
+          "label": "1769.67 \u2013 1861.87",
+          "color": "#edf8fb"
+        },
+        {
+          "label": "1861.87 \u2013 1954.07",
+          "color": "#b2e2e2"
+        },
+        {
+          "label": "1954.07 \u2013 2046.27",
+          "color": "#66c2a4"
+        },
+        {
+          "label": "2046.27 \u2013 2138.47",
+          "color": "#2ca25f"
+        },
+        {
+          "label": "2138.47 \u2013 2230.67",
+          "color": "#006d2c"
+        },
+        {
+          "label": "No Data / unavailable",
+          "color": "#a0a0a0"
+        }
+      ],
+      "display_breaks": [
+        1769.6661376953125,
+        1861.867529296875,
+        1954.0689208984375,
+        2046.2703125,
+        2138.4717041015624,
+        2230.673095703125
+      ],
+      "breaks_method": "five equal-width display intervals over valid source values; not crop criteria",
+      "resampling": "bilinear; nearest validity mask",
+      "style_version": "336b0560295d8a86",
+      "bounds": [
+        [
+          6.269284704000086,
+          126.1062542210002
+        ],
+        [
+          7.1072390000001056,
+          126.37553437200017
+        ]
+      ],
+      "image_url": "/api/overlays/rainfall.png?release_id=environment-5ddea3ec11aacd9a"
+    },
+    {
+      "key": "temperature",
+      "label": "Mean annual air temperature",
+      "available": true,
+      "reason": null,
+      "version": "de4ca4d72fd4208d5246453a5f0f7e853d2353d939fc1d163de47ec83a9332da",
+      "type": "continuous",
+      "unit": "degrees Celsius",
+      "source": "Raw user-supplied DOST-PAGASA daily NetCDF archives, 2001-2020",
+      "period": {
+        "start_year": 2001,
+        "end_year": 2020
+      },
+      "depth": null,
+      "resolution": {
+        "x": 0.01,
+        "y": 0.01,
+        "unit": "degrees"
+      },
+      "crs": "EPSG:4326",
+      "nodata": -9999.0,
+      "counts": {
+        "valid_cells": 651,
+        "city_cell_centres": 578,
+        "missing_inside_city": 0,
+        "valid_outside_city": 73,
+        "overlapping_cells": 755,
+        "source_nodata_within_overlap": 104,
+        "valid_outside_overlap": 0
+      },
+      "minimum": 23.184701919555664,
+      "maximum": 28.011367797851562,
+      "mask_policy": "positive_area_overlap",
+      "coverage_note": "Whole native cells may cross the outline; sample points must be inside Mati. Genuine source gaps retained.",
+      "categories": null,
+      "legend": [
+        {
+          "label": "23.18 \u2013 24.15",
+          "color": "#edf8fb"
+        },
+        {
+          "label": "24.15 \u2013 25.12",
+          "color": "#b2e2e2"
+        },
+        {
+          "label": "25.12 \u2013 26.08",
+          "color": "#66c2a4"
+        },
+        {
+          "label": "26.08 \u2013 27.05",
+          "color": "#2ca25f"
+        },
+        {
+          "label": "27.05 \u2013 28.01",
+          "color": "#006d2c"
+        },
+        {
+          "label": "No Data / unavailable",
+          "color": "#a0a0a0"
+        }
+      ],
+      "display_breaks": [
+        23.184701919555664,
+        24.150035095214843,
+        25.115368270874022,
+        26.080701446533205,
+        27.046034622192384,
+        28.011367797851562
+      ],
+      "breaks_method": "five equal-width display intervals over valid source values; not crop criteria",
+      "resampling": "bilinear; nearest validity mask",
+      "style_version": "260cb928600fb14a",
+      "bounds": [
+        [
+          6.269284704000086,
+          126.1062542210002
+        ],
+        [
+          7.1072390000001056,
+          126.37553437200017
+        ]
+      ],
+      "image_url": "/api/overlays/temperature.png?release_id=environment-5ddea3ec11aacd9a"
+    },
+    {
+      "key": "elevation",
+      "label": "Elevation",
+      "available": true,
+      "reason": null,
+      "version": "f57fd40e60c59b22411e692ea81ef980f27702651ee0b74f550e2f238a163a13",
+      "type": "continuous",
+      "unit": "metres above sea level",
+      "source": "FABDEM v1-2 N06E126 and N07E126, projected to 30 m UTM52N",
+      "period": null,
+      "depth": null,
+      "resolution": {
+        "x": 30.0,
+        "y": 30.0,
+        "unit": "metres"
+      },
+      "crs": "EPSG:32652",
+      "nodata": -9999.0,
+      "counts": {
+        "valid_cells": 794818,
+        "city_cell_centres": 787530,
+        "missing_inside_city": 0,
+        "valid_outside_city": 7288,
+        "overlapping_cells": 794818,
+        "source_nodata_within_overlap": 0,
+        "valid_outside_overlap": 0
+      },
+      "minimum": 0.0,
+      "maximum": 1501.9320068359375,
+      "mask_policy": "positive_area_overlap",
+      "coverage_note": "Whole native cells may cross the outline; sample points must be inside Mati. Genuine source gaps retained.",
+      "categories": null,
+      "legend": [
+        {
+          "label": "0.00 \u2013 300.39",
+          "color": "#edf8fb"
+        },
+        {
+          "label": "300.39 \u2013 600.77",
+          "color": "#b2e2e2"
+        },
+        {
+          "label": "600.77 \u2013 901.16",
+          "color": "#66c2a4"
+        },
+        {
+          "label": "901.16 \u2013 1201.55",
+          "color": "#2ca25f"
+        },
+        {
+          "label": "1201.55 \u2013 1501.93",
+          "color": "#006d2c"
+        },
+        {
+          "label": "No Data / unavailable",
+          "color": "#a0a0a0"
+        }
+      ],
+      "display_breaks": [
+        0.0,
+        300.3864013671875,
+        600.772802734375,
+        901.1592041015624,
+        1201.54560546875,
+        1501.9320068359375
+      ],
+      "breaks_method": "five equal-width display intervals over valid source values; not crop criteria",
+      "resampling": "bilinear; nearest validity mask",
+      "style_version": "e086987a454521ac",
+      "bounds": [
+        [
+          6.269284704000086,
+          126.1062542210002
+        ],
+        [
+          7.1072390000001056,
+          126.37553437200017
+        ]
+      ],
+      "image_url": "/api/overlays/elevation.png?release_id=environment-5ddea3ec11aacd9a"
+    },
+    {
+      "key": "slope",
+      "label": "Slope (percent)",
+      "available": true,
+      "reason": null,
+      "version": "b1caacc9b59f30bcff0e858cb042e6f4d8b9b59caf01a6da64e790a11a8fd98e",
+      "type": "continuous",
+      "unit": "percent",
+      "source": "FABDEM v1-2 N06E126 and N07E126, projected to 30 m UTM52N",
+      "period": null,
+      "depth": null,
+      "resolution": {
+        "x": 30.0,
+        "y": 30.0,
+        "unit": "metres"
+      },
+      "crs": "EPSG:32652",
+      "nodata": -9999.0,
+      "counts": {
+        "valid_cells": 794818,
+        "city_cell_centres": 787530,
+        "missing_inside_city": 0,
+        "valid_outside_city": 7288,
+        "overlapping_cells": 794818,
+        "source_nodata_within_overlap": 0,
+        "valid_outside_overlap": 0
+      },
+      "minimum": 0.0,
+      "maximum": 177.51036071777344,
+      "mask_policy": "positive_area_overlap",
+      "coverage_note": "Whole native cells may cross the outline; sample points must be inside Mati. Genuine source gaps retained.",
+      "categories": null,
+      "legend": [
+        {
+          "label": "0.00 \u2013 35.50",
+          "color": "#edf8fb"
+        },
+        {
+          "label": "35.50 \u2013 71.00",
+          "color": "#b2e2e2"
+        },
+        {
+          "label": "71.00 \u2013 106.51",
+          "color": "#66c2a4"
+        },
+        {
+          "label": "106.51 \u2013 142.01",
+          "color": "#2ca25f"
+        },
+        {
+          "label": "142.01 \u2013 177.51",
+          "color": "#006d2c"
+        },
+        {
+          "label": "No Data / unavailable",
+          "color": "#a0a0a0"
+        }
+      ],
+      "display_breaks": [
+        0.0,
+        35.502072143554685,
+        71.00414428710937,
+        106.50621643066405,
+        142.00828857421874,
+        177.51036071777344
+      ],
+      "breaks_method": "five equal-width display intervals over valid source values; not crop criteria",
+      "resampling": "bilinear; nearest validity mask",
+      "style_version": "da77241e96168721",
+      "bounds": [
+        [
+          6.269284704000086,
+          126.1062542210002
+        ],
+        [
+          7.1072390000001056,
+          126.37553437200017
+        ]
+      ],
+      "image_url": "/api/overlays/slope.png?release_id=environment-5ddea3ec11aacd9a"
+    },
+    {
+      "key": "ph",
+      "label": "Soil pH",
+      "available": true,
+      "reason": null,
+      "version": "616c87625eb39606fe2cf02c31b9abd28ecfc2fa2f78bd762be72c60b9e64969",
+      "type": "continuous",
+      "unit": "pH",
+      "source": "SoilGrids raw mean predictions at three depths",
+      "period": null,
+      "depth": "0\u201330 cm",
+      "resolution": {
+        "x": 250.0,
+        "y": 250.0,
+        "unit": "metres"
+      },
+      "crs": "PROJCS[\"Interrupted_Goode_Homolosine\",GEOGCS[\"GCS_unnamed_ellipse\",DATUM[\"unknown\",SPHEROID[\"Unknown\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Interrupted_Goode_Homolosine\"],PARAMETER[\"central_meridian\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+      "nodata": -9999.0,
+      "counts": {
+        "valid_cells": 10983,
+        "city_cell_centres": 11381,
+        "missing_inside_city": 752,
+        "valid_outside_city": 354,
+        "overlapping_cells": 12254,
+        "source_nodata_within_overlap": 1271,
+        "valid_outside_overlap": 0
+      },
+      "minimum": 4.849999904632568,
+      "maximum": 5.800000190734863,
+      "mask_policy": "positive_area_overlap",
+      "coverage_note": "Whole native cells may cross the outline; sample points must be inside Mati. Genuine source gaps retained.",
+      "categories": null,
+      "legend": [
+        {
+          "label": "4.85 \u2013 5.04",
+          "color": "#edf8fb"
+        },
+        {
+          "label": "5.04 \u2013 5.23",
+          "color": "#b2e2e2"
+        },
+        {
+          "label": "5.23 \u2013 5.42",
+          "color": "#66c2a4"
+        },
+        {
+          "label": "5.42 \u2013 5.61",
+          "color": "#2ca25f"
+        },
+        {
+          "label": "5.61 \u2013 5.80",
+          "color": "#006d2c"
+        },
+        {
+          "label": "No Data / unavailable",
+          "color": "#a0a0a0"
+        }
+      ],
+      "display_breaks": [
+        4.849999904632568,
+        5.039999961853027,
+        5.230000019073486,
+        5.420000076293945,
+        5.610000133514404,
+        5.800000190734863
+      ],
+      "breaks_method": "five equal-width display intervals over valid source values; not crop criteria",
+      "resampling": "bilinear; nearest validity mask",
+      "style_version": "5ccc2bd1fb30f970",
+      "bounds": [
+        [
+          6.269284704000086,
+          126.1062542210002
+        ],
+        [
+          7.1072390000001056,
+          126.37553437200017
+        ]
+      ],
+      "image_url": "/api/overlays/ph.png?release_id=environment-5ddea3ec11aacd9a"
+    },
+    {
+      "key": "texture",
+      "label": "Soil texture",
+      "available": true,
+      "reason": null,
+      "version": "4c927792a43373377c3100b218fd2d728aba487d79465d0c400dd8af08fe7232",
+      "type": "categorical",
+      "unit": "categorical code",
+      "source": "User-supplied HWSD v2.0 raster and database",
+      "period": null,
+      "depth": "0\u201320 cm",
+      "resolution": {
+        "x": 0.00833333333333333,
+        "y": 0.00833333333333333,
+        "unit": "degrees"
+      },
+      "crs": "EPSG:4326",
+      "nodata": 0.0,
+      "counts": {
+        "valid_cells": 928,
+        "city_cell_centres": 839,
+        "missing_inside_city": 1,
+        "valid_outside_city": 90,
+        "overlapping_cells": 1042,
+        "source_nodata_within_overlap": 114,
+        "valid_outside_overlap": 0
+      },
+      "minimum": 5.0,
+      "maximum": 10.0,
+      "mask_policy": "positive_area_overlap",
+      "coverage_note": "Whole native cells may cross the outline; sample points must be inside Mati. Genuine source gaps retained.",
+      "categories": {
+        "1": "Clay (heavy)",
+        "2": "Silty clay",
+        "3": "Clay (light)",
+        "4": "Silty clay loam",
+        "5": "Clay loam",
+        "6": "Silt",
+        "7": "Silt loam",
+        "8": "Sandy clay",
+        "9": "Loam",
+        "10": "Sandy clay loam",
+        "11": "Sandy loam",
+        "12": "Loamy sand",
+        "13": "Sand"
+      },
+      "legend": [
+        {
+          "code": 5,
+          "label": "Clay loam",
+          "color": "#edf8fb"
+        },
+        {
+          "code": 9,
+          "label": "Loam",
+          "color": "#b2e2e2"
+        },
+        {
+          "code": 10,
+          "label": "Sandy clay loam",
+          "color": "#66c2a4"
+        },
+        {
+          "label": "No Data / unavailable",
+          "color": "#a0a0a0"
+        }
+      ],
+      "display_breaks": null,
+      "breaks_method": null,
+      "resampling": "nearest",
+      "style_version": "0c9b541d4a482e65",
+      "bounds": [
+        [
+          6.269284704000086,
+          126.1062542210002
+        ],
+        [
+          7.1072390000001056,
+          126.37553437200017
+        ]
+      ],
+      "image_url": "/api/overlays/texture.png?release_id=environment-5ddea3ec11aacd9a"
+    },
+    {
+      "key": "drainage",
+      "label": "Soil drainage",
+      "available": true,
+      "reason": null,
+      "version": "1b6060ebe971ad3879f9eae516bcbd1c1826842c1535990784085f036edd0d98",
+      "type": "categorical",
+      "unit": "categorical code",
+      "source": "User-supplied HWSD v2.0 raster and database",
+      "period": null,
+      "depth": null,
+      "resolution": {
+        "x": 0.00833333333333333,
+        "y": 0.00833333333333333,
+        "unit": "degrees"
+      },
+      "crs": "EPSG:4326",
+      "nodata": 0.0,
+      "counts": {
+        "valid_cells": 928,
+        "city_cell_centres": 839,
+        "missing_inside_city": 1,
+        "valid_outside_city": 90,
+        "overlapping_cells": 1042,
+        "source_nodata_within_overlap": 114,
+        "valid_outside_overlap": 0
+      },
+      "minimum": 4.0,
+      "maximum": 6.0,
+      "mask_policy": "positive_area_overlap",
+      "coverage_note": "Whole native cells may cross the outline; sample points must be inside Mati. Genuine source gaps retained.",
+      "categories": {
+        "1": "Excessively drained",
+        "2": "Somewhat excessively drained",
+        "3": "Well drained",
+        "4": "Moderately well drained",
+        "5": "Imperfectly drained",
+        "6": "Poorly drained",
+        "7": "Very poorly drained"
+      },
+      "legend": [
+        {
+          "code": 4,
+          "label": "Moderately well drained",
+          "color": "#edf8fb"
+        },
+        {
+          "code": 6,
+          "label": "Poorly drained",
+          "color": "#b2e2e2"
+        },
+        {
+          "label": "No Data / unavailable",
+          "color": "#a0a0a0"
+        }
+      ],
+      "display_breaks": null,
+      "breaks_method": null,
+      "resampling": "nearest",
+      "style_version": "bba16d3650a5ce19",
+      "bounds": [
+        [
+          6.269284704000086,
+          126.1062542210002
+        ],
+        [
+          7.1072390000001056,
+          126.37553437200017
+        ]
+      ],
+      "image_url": "/api/overlays/drainage.png?release_id=environment-5ddea3ec11aacd9a"
+    }
+  ],
+  "display_products": [
+    {
+      "key": "rainfall",
+      "checksum": "6dd47a998430053d1104d3d010ab9f005e063b71d02bd7fc3911a10563e488a2",
+      "style_version": "336b0560295d8a86",
+      "bounds": [
+        [
+          6.269284704000086,
+          126.1062542210002
+        ],
+        [
+          7.1072390000001056,
+          126.37553437200017
+        ]
+      ],
+      "projected_bounds": [
+        14038084.005728848,
+        699290.3710639051,
+        14068060.1350189,
+        793211.045052375
+      ],
+      "width": 654,
+      "height": 2048,
+      "display_crs": "EPSG:3857",
+      "resampling": "bilinear; nearest validity mask"
+    },
+    {
+      "key": "temperature",
+      "checksum": "8fc0f31721e5be39336600c21fb46257a00f91516bd2e5e4354cc10bc6f76acb",
+      "style_version": "260cb928600fb14a",
+      "bounds": [
+        [
+          6.269284704000086,
+          126.1062542210002
+        ],
+        [
+          7.1072390000001056,
+          126.37553437200017
+        ]
+      ],
+      "projected_bounds": [
+        14038084.005728848,
+        699290.3710639051,
+        14068060.1350189,
+        793211.045052375
+      ],
+      "width": 654,
+      "height": 2048,
+      "display_crs": "EPSG:3857",
+      "resampling": "bilinear; nearest validity mask"
+    },
+    {
+      "key": "elevation",
+      "checksum": "5b2716b553a20b5e4862e5af3dd0fdf7c2c809bbf24ead9ba998747cb1d7af12",
+      "style_version": "e086987a454521ac",
+      "bounds": [
+        [
+          6.269284704000086,
+          126.1062542210002
+        ],
+        [
+          7.1072390000001056,
+          126.37553437200017
+        ]
+      ],
+      "projected_bounds": [
+        14038084.005728848,
+        699290.3710639051,
+        14068060.1350189,
+        793211.045052375
+      ],
+      "width": 654,
+      "height": 2048,
+      "display_crs": "EPSG:3857",
+      "resampling": "bilinear; nearest validity mask"
+    },
+    {
+      "key": "slope",
+      "checksum": "16b692b15198102d73a729d7f25fa8a72ee8d91cf321dc87e7592f03a4a00a1a",
+      "style_version": "da77241e96168721",
+      "bounds": [
+        [
+          6.269284704000086,
+          126.1062542210002
+        ],
+        [
+          7.1072390000001056,
+          126.37553437200017
+        ]
+      ],
+      "projected_bounds": [
+        14038084.005728848,
+        699290.3710639051,
+        14068060.1350189,
+        793211.045052375
+      ],
+      "width": 654,
+      "height": 2048,
+      "display_crs": "EPSG:3857",
+      "resampling": "bilinear; nearest validity mask"
+    },
+    {
+      "key": "ph",
+      "checksum": "00f41d8155fc2f6a34f9c3e331c6218bf8347f7161b452cbd471e215cc021e4f",
+      "style_version": "5ccc2bd1fb30f970",
+      "bounds": [
+        [
+          6.269284704000086,
+          126.1062542210002
+        ],
+        [
+          7.1072390000001056,
+          126.37553437200017
+        ]
+      ],
+      "projected_bounds": [
+        14038084.005728848,
+        699290.3710639051,
+        14068060.1350189,
+        793211.045052375
+      ],
+      "width": 654,
+      "height": 2048,
+      "display_crs": "EPSG:3857",
+      "resampling": "bilinear; nearest validity mask"
+    },
+    {
+      "key": "texture",
+      "checksum": "741ebc8ef924db6d67f67f3f7db14b6ff5c7f53172a6554af28d7ef9e3d2f87f",
+      "style_version": "0c9b541d4a482e65",
+      "bounds": [
+        [
+          6.269284704000086,
+          126.1062542210002
+        ],
+        [
+          7.1072390000001056,
+          126.37553437200017
+        ]
+      ],
+      "projected_bounds": [
+        14038084.005728848,
+        699290.3710639051,
+        14068060.1350189,
+        793211.045052375
+      ],
+      "width": 654,
+      "height": 2048,
+      "display_crs": "EPSG:3857",
+      "resampling": "nearest"
+    },
+    {
+      "key": "drainage",
+      "checksum": "6b33f33a0c9e6c63afb2399ad99bf84699753e90e4ad7e967d893932d0c41ff7",
+      "style_version": "bba16d3650a5ce19",
+      "bounds": [
+        [
+          6.269284704000086,
+          126.1062542210002
+        ],
+        [
+          7.1072390000001056,
+          126.37553437200017
+        ]
+      ],
+      "projected_bounds": [
+        14038084.005728848,
+        699290.3710639051,
+        14068060.1350189,
+        793211.045052375
+      ],
+      "width": 654,
+      "height": 2048,
+      "display_crs": "EPSG:3857",
+      "resampling": "nearest"
+    }
+  ],
+  "reference_method": "Independent raw rasterio.sample, with supplied pH worked reference; no QGIS verification claimed."
+}

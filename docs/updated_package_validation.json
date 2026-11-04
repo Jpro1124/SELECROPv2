@@ -1,0 +1,416 @@
+{
+  "verification_date": "2026-11-04",
+  "source_zip": "Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02-20261103T184721Z-1-001.zip",
+  "source_zip_sha256": "1c77e30efcbe4b37d1334bc30edcccb855e7dbd042085671018e5e2c81b893f8",
+  "verified_hashes": 81,
+  "opened_tiffs": 56,
+  "rasters": [
+    {
+      "file": "02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2001_AllOverlap.tif",
+      "width": 29,
+      "height": 86,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2002_AllOverlap.tif",
+      "width": 29,
+      "height": 86,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2003_AllOverlap.tif",
+      "width": 29,
+      "height": 86,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2004_AllOverlap.tif",
+      "width": 29,
+      "height": 86,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2005_AllOverlap.tif",
+      "width": 29,
+      "height": 86,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2006_AllOverlap.tif",
+      "width": 29,
+      "height": 86,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2007_AllOverlap.tif",
+      "width": 29,
+      "height": 86,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2008_AllOverlap.tif",
+      "width": 29,
+      "height": 86,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2009_AllOverlap.tif",
+      "width": 29,
+      "height": 86,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2010_AllOverlap.tif",
+      "width": 29,
+      "height": 86,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2011_AllOverlap.tif",
+      "width": 29,
+      "height": 86,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2012_AllOverlap.tif",
+      "width": 29,
+      "height": 86,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2013_AllOverlap.tif",
+      "width": 29,
+      "height": 86,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2014_AllOverlap.tif",
+      "width": 29,
+      "height": 86,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2015_AllOverlap.tif",
+      "width": 29,
+      "height": 86,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2016_AllOverlap.tif",
+      "width": 29,
+      "height": 86,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2017_AllOverlap.tif",
+      "width": 29,
+      "height": 86,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2018_AllOverlap.tif",
+      "width": 29,
+      "height": 86,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2019_AllOverlap.tif",
+      "width": 29,
+      "height": 86,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2020_AllOverlap.tif",
+      "width": 29,
+      "height": 86,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "02_Rainfall/Mati_Mean_Annual_Rainfall_2001-2020_mm_AllOverlap.tif",
+      "width": 29,
+      "height": 86,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "02_Rainfall/Mati_Mean_Annual_Rainfall_2001-2020_mm_AllOverlap_Mati_Coverage_Fraction.tif",
+      "width": 29,
+      "height": 86,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2001_AllOverlap.tif",
+      "width": 29,
+      "height": 86,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2002_AllOverlap.tif",
+      "width": 29,
+      "height": 86,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2003_AllOverlap.tif",
+      "width": 29,
+      "height": 86,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2004_AllOverlap.tif",
+      "width": 29,
+      "height": 86,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2005_AllOverlap.tif",
+      "width": 29,
+      "height": 86,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2006_AllOverlap.tif",
+      "width": 29,
+      "height": 86,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2007_AllOverlap.tif",
+      "width": 29,
+      "height": 86,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2008_AllOverlap.tif",
+      "width": 29,
+      "height": 86,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2009_AllOverlap.tif",
+      "width": 29,
+      "height": 86,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2010_AllOverlap.tif",
+      "width": 29,
+      "height": 86,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2011_AllOverlap.tif",
+      "width": 29,
+      "height": 86,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2012_AllOverlap.tif",
+      "width": 29,
+      "height": 86,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2013_AllOverlap.tif",
+      "width": 29,
+      "height": 86,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2014_AllOverlap.tif",
+      "width": 29,
+      "height": 86,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2015_AllOverlap.tif",
+      "width": 29,
+      "height": 86,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2016_AllOverlap.tif",
+      "width": 29,
+      "height": 86,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2017_AllOverlap.tif",
+      "width": 29,
+      "height": 86,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2018_AllOverlap.tif",
+      "width": 29,
+      "height": 86,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2019_AllOverlap.tif",
+      "width": 29,
+      "height": 86,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2020_AllOverlap.tif",
+      "width": 29,
+      "height": 86,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "03_Temperature/Mati_Mean_Annual_Temperature_2001-2020_C_AllOverlap.tif",
+      "width": 29,
+      "height": 86,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "03_Temperature/Mati_Mean_Annual_Temperature_2001-2020_C_AllOverlap_Mati_Coverage_Fraction.tif",
+      "width": 29,
+      "height": 86,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "04_Elevation/Mati_Elevation_FABDEM_30m_UTM52N_AllOverlap.tif",
+      "width": 995,
+      "height": 3092,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "04_Elevation/Mati_Elevation_FABDEM_30m_UTM52N_AllOverlap_Mati_Coverage_Fraction.tif",
+      "width": 995,
+      "height": 3092,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "05_Slope/Mati_Slope_Degrees_FABDEM_30m_UTM52N_AllOverlap.tif",
+      "width": 995,
+      "height": 3092,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "05_Slope/Mati_Slope_Degrees_FABDEM_30m_UTM52N_AllOverlap_Mati_Coverage_Fraction.tif",
+      "width": 995,
+      "height": 3092,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "05_Slope/Mati_Slope_Percent_FABDEM_30m_UTM52N_AllOverlap.tif",
+      "width": 995,
+      "height": 3092,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "05_Slope/Mati_Slope_Percent_FABDEM_30m_UTM52N_AllOverlap_Mati_Coverage_Fraction.tif",
+      "width": 995,
+      "height": 3092,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "06_Soil_pH/Mati_pH_H2O_0-30cm_SoilGrids250m_AllOverlap.tif",
+      "width": 120,
+      "height": 374,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "06_Soil_pH/Mati_pH_H2O_0-30cm_SoilGrids250m_AllOverlap_Mati_Coverage_Fraction.tif",
+      "width": 120,
+      "height": 374,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "07_Soil_Texture/Mati_Soil_Texture_HWSD2_AllOverlap.tif",
+      "width": 34,
+      "height": 101,
+      "dtype": "uint8",
+      "readable": true
+    },
+    {
+      "file": "07_Soil_Texture/Mati_Soil_Texture_HWSD2_AllOverlap_Mati_Coverage_Fraction.tif",
+      "width": 34,
+      "height": 101,
+      "dtype": "float32",
+      "readable": true
+    },
+    {
+      "file": "08_Soil_Drainage/Mati_Soil_Drainage_HWSD2_AllOverlap.tif",
+      "width": 34,
+      "height": 101,
+      "dtype": "uint8",
+      "readable": true
+    },
+    {
+      "file": "08_Soil_Drainage/Mati_Soil_Drainage_HWSD2_AllOverlap_Mati_Coverage_Fraction.tif",
+      "width": 34,
+      "height": 101,
+      "dtype": "float32",
+      "readable": true
+    }
+  ],
+  "climate_consistency": [
+    {
+      "factor": "02_Rainfall",
+      "annuals": 20,
+      "same_native_grid_and_masks": true,
+      "maximum_difference_from_20_year_mean": 0.00015869140634094947
+    },
+    {
+      "factor": "03_Temperature",
+      "annuals": 20,
+      "same_native_grid_and_masks": true,
+      "maximum_difference_from_20_year_mean": 1.1444091789769573e-06
+    }
+  ],
+  "filename_repairs": "Two byte-identical .geojson.json files copied to checksum-listed .geojson names; originals and ZIP preserved."
+}

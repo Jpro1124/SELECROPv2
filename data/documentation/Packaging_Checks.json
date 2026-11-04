@@ -1,0 +1,11 @@
+{
+  "sha256_copy_comparison": "all copied files matched their source bytes",
+  "tiff_header_readability": "seven primary TIFF headers opened using Pillow; GIS sampling/reprojection must be checked by the receiving agent",
+  "gpkg_sqlite_integrity": "ok",
+  "boundary_table_counts": {
+    "city_boundary": 1,
+    "barangays": 26
+  },
+  "full_geospatial_reaudit_performed_for_packaging": false,
+  "reference": "Previously audited data and updated methods included in documentation/"
+}

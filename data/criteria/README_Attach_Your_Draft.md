@@ -1,0 +1,1 @@
+Attach your current draft crop requirements and references here. No numerical crop thresholds or approved agricultural crosswalks are supplied by this starter kit. See READ_FIRST_AI_PROMPT.md for the required fields.

@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+instance/
+desktop.ini
+node_modules/
+SELECROP_Environmental_Starter_Kit.zip
+data/rasters/
+data/alternatives/
+data/boundaries/*.gpkg

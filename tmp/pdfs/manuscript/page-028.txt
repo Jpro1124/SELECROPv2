@@ -1,0 +1,24 @@
+24  
+accuracy. The need to locate, process, and reconcile these separate sources creates the 
+manual burden experienced when environmental crop assessment is conducted without 
+an integrated location-based system. 
+Highlighting this manual difficulty, Adornado and Yoshida (2008) demonstrated 
+that crop assessment involves combining agro-environmental variables, soil information, 
+crop requirements, and geographic processing. Without an integrated platform, a user 
+would first have to determine a location’s coordinates and then inspect several 
+environmental layers to obtain the corresponding rainfall, temperature, elevation, slope, 
+pH, texture, and drainage values. 
+The user would next need to convert those values into the units and categories 
+used by the crop references. The procedure would then have to be repeated separately 
+for cacao, Robusta coffee, and ube. Differences among the BSWM matrices, production 
+guides, and supporting studies would have to be interpreted before a result could be 
+produced. 
+This process becomes more difficult in Mati City because Regino et al. (2012) 
+identified substantial variation in soil and topographic conditions among villages. A 
+general statement that coffee, cacao, and root crops are grown in the city does not reveal 
+the conditions of a selected property. In the same manner, provincial production figures 
+cannot indicate whether a particular coordinate meets the requirements of one crop. 
+Akpoti et al. (2019) described agricultural land assessment as the comparison of 
+crop requirements with land characteristics, but performing that comparison manually 
+requires technical access to GIS datasets and agronomic references. The difficulty is not 
+caused by a complete absence of information; it results from the information being 

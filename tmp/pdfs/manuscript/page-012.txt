@@ -1,0 +1,24 @@
+8  
+● The system’s core features include an interactive map for selecting a location, 
+retrieval and display of its environmental profile, crop -specific criteria matching, 
+identification of unmet factors, side -by-side comparison of the three crops, and 
+presentation of all crops that meet the adopted requirements. 
+● Each crop result will be presented as “Meets All Adopted Criteria” or “Fails One or 
+More Adopted Criteria.” When one or more required environmental values are 
+unavailable, the system will display “Insufficient Data” instead of producing a 
+potentially misleading recommendation. 
+● The completed system will undergo functional testing and intended-user evaluation 
+based on the applicable ISO/IEC 25010 characteristics of functional suitability, 
+usability, reliability, and performance efficiency. 
+Limitations 
+The following constraints are outside the researchers’ direct control and may affect the 
+coverage, accuracy, or performance of the project: 
+● The accuracy and spatial detail of the recommendations depend on the quality, 
+resolution, completeness, date, and methodology of the external environmental 
+datasets. Aligning or resampling the layers will not increase the original accuracy 
+of lower-resolution data. 
+● Climate information represents long -term average conditions and does not 
+represent current weather, seasonal forecasts, extreme events, or conditions 
+during a particular planting period. 
+● Soil pH, texture, and drainage values represent the estimates or classifications 
+contained in the adopted spatial datasets. They are not equivalent to field 

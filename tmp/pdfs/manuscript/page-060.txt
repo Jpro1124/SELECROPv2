@@ -1,0 +1,25 @@
+56  
+These technologies are also appropriate for a student development team 
+because they have extensive documentation, commonly used programming libraries, 
+and accessible learning resources. Nevertheless, the researchers will need sufficient 
+knowledge of GIS pr eprocessing, Python programming, machine -learning evaluation, 
+database management, and web development. Any AI-assisted development tools used 
+for coding, documentation, or debugging will serve only as supplementary resources. 
+All generated code and output s will still be reviewed, tested, and verified by the 
+researchers. 
+Capability to Handle System Complexity and Requirements.  The selected 
+tools can support the main requirements of SELECROP, including processing seven 
+environmental factors, validating coordinates within Mati City, deriving slope from 
+elevation, calculating depth -weighted soil pH, translating soil -texture and dr ainage 
+categories, generating crop -criteria labels, training separate crop models, identifying 
+unmet criteria, and presenting recommendations through an interactive GIS interface. 
+Because the spatial datasets will be clipped to Mati City before model development and 
+deployment, the amount of data to be processed is expected to remain manageable on 
+the researchers’ available computers. 
+The primary technical challenges include differences in spatial resolution, 
+coordinate-reference systems, units, time coverage, soil -depth intervals, file formats, 
+missing values, and categorical definitions among the datasets. These challenges will 
+be addressed through a documented preprocessing procedure, appropriate resampling 
+methods, standardized units and coordinate systems, data -quality checking, and 
+approved categorical crosswalks. Unmapped or missing environmental values will be 
+treated as insuffic ient data rather than automatically classified as failed crop criteria. 

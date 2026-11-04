@@ -1,0 +1,465 @@
+{
+  "schema_version": "1.0.0",
+  "package_id": "selecrop-environment-integration-2026-10-08",
+  "purpose": "Environmental map/profile integration; not an approved crop-criteria/model release",
+  "path_base": "directory containing this JSON",
+  "validation_note": "Supplied numerical summaries reference the previous dataset audit. Receiving application must inspect actual metadata and confirm sampling/display compatibility. Copy/ZIP checks are recorded separately.",
+  "boundary": {
+    "path": "boundaries/Mati_Boundaries.gpkg",
+    "sha256": "3986c7dfb73f0e922c57c8cf0c16a7c98ab10d36de18b402962efad69fc27279",
+    "source": "HDX Philippines administrative boundaries v03, records valid_on 2025-02-13",
+    "crs": "EPSG:4326",
+    "city_layer": "city_boundary",
+    "barangay_layer": "barangays",
+    "barangay_name_field": "adm4_name",
+    "barangay_code_field": "adm4_pcode",
+    "city_feature_count": 1,
+    "barangay_feature_count": 26
+  },
+  "primary_layers": [
+    {
+      "id": "annual_rainfall",
+      "name": "Annual rainfall",
+      "type": "continuous",
+      "path": "rasters/Mati_Mean_Annual_Rainfall_2001-2020_mm.tif",
+      "band": 1,
+      "units": "mm/year",
+      "source_description": "PAGASA CliMap v2.0-derived period preparation",
+      "period": {
+        "start_year": 2001,
+        "end_year": 2020
+      },
+      "depth_description": null,
+      "crs_reference_from_validation": "EPSG:4326",
+      "native_resolution": {
+        "x": 0.01,
+        "y": 0.01,
+        "units": "degrees"
+      },
+      "data_type_reference": "float32",
+      "nodata_reference": -9999.0,
+      "dimensions": {
+        "width": 29,
+        "height": 86
+      },
+      "sha256": "4898db55c492ae4fbd8b8e0dd9d7a021f56a66ae2362b27afdbf8a7db4b38e72",
+      "size_bytes": 4870,
+      "value_conversion": {
+        "scale": 1,
+        "offset": 0
+      },
+      "reference_validation": {
+        "record_source": "documentation/raster_validation_2001-2020.csv",
+        "valid_pixels": 578,
+        "missing_cell_centres_inside_city": 0
+      },
+      "legend": {
+        "type": "numeric_range",
+        "interpretation": "environmental values, not crop suitability",
+        "include_nodata": true,
+        "reference_minimum": 1771.1824951171875,
+        "reference_maximum": 2230.673095703125,
+        "breaks_policy": "derive documented display breaks from verified valid data; not crop thresholds"
+      }
+    },
+    {
+      "id": "mean_annual_air_temperature",
+      "name": "Mean annual air temperature",
+      "type": "continuous",
+      "path": "rasters/Mati_Mean_Annual_Temperature_2001-2020_C.tif",
+      "band": 1,
+      "units": "degrees Celsius",
+      "source_description": "PAGASA CliMap v2.0-derived period preparation",
+      "period": {
+        "start_year": 2001,
+        "end_year": 2020
+      },
+      "depth_description": null,
+      "crs_reference_from_validation": "EPSG:4326",
+      "native_resolution": {
+        "x": 0.01,
+        "y": 0.01,
+        "units": "degrees"
+      },
+      "data_type_reference": "float32",
+      "nodata_reference": -9999.0,
+      "dimensions": {
+        "width": 29,
+        "height": 86
+      },
+      "sha256": "02bbe1e6b3ea3e0600a612f77e4ad8da2874a943a50a60fa90202b326ace861d",
+      "size_bytes": 5145,
+      "value_conversion": {
+        "scale": 1,
+        "offset": 0
+      },
+      "reference_validation": {
+        "record_source": "documentation/raster_validation_2001-2020.csv",
+        "valid_pixels": 578,
+        "missing_cell_centres_inside_city": 0
+      },
+      "legend": {
+        "type": "numeric_range",
+        "interpretation": "environmental values, not crop suitability",
+        "include_nodata": true,
+        "reference_minimum": 24.18326759338379,
+        "reference_maximum": 28.011367797851562,
+        "breaks_policy": "derive documented display breaks from verified valid data; not crop thresholds"
+      }
+    },
+    {
+      "id": "elevation",
+      "name": "Elevation",
+      "type": "continuous",
+      "path": "rasters/Mati_Elevation_FABDEM_30m_UTM52N.tif",
+      "band": 1,
+      "units": "metres above sea level",
+      "source_description": "FABDEM v1-2-derived preparation",
+      "period": null,
+      "depth_description": null,
+      "crs_reference_from_validation": "EPSG:32652",
+      "native_resolution": {
+        "x": 30.0,
+        "y": 30.0,
+        "units": "metres"
+      },
+      "data_type_reference": "float32",
+      "nodata_reference": -9999.0,
+      "dimensions": {
+        "width": 994,
+        "height": 3090
+      },
+      "sha256": "1b3ee06a4f87cd82322a74c26aadb694e79c3c95161b7fa32c50c850d6dbc093",
+      "size_bytes": 2382243,
+      "value_conversion": {
+        "scale": 1,
+        "offset": 0
+      },
+      "reference_validation": {
+        "record_source": "documentation/raster_validation_2001-2020.csv",
+        "valid_pixels": 787530,
+        "missing_cell_centres_inside_city": 0
+      },
+      "legend": {
+        "type": "numeric_range",
+        "interpretation": "environmental values, not crop suitability",
+        "include_nodata": true,
+        "reference_minimum": 0.0,
+        "reference_maximum": 1501.9320068359375,
+        "breaks_policy": "derive documented display breaks from verified valid data; not crop thresholds"
+      }
+    },
+    {
+      "id": "slope",
+      "name": "Slope",
+      "type": "continuous",
+      "path": "rasters/Mati_Slope_Percent_FABDEM_30m_UTM52N.tif",
+      "band": 1,
+      "units": "percent",
+      "source_description": "FABDEM-derived Horn slope",
+      "period": null,
+      "depth_description": null,
+      "crs_reference_from_validation": "EPSG:32652",
+      "native_resolution": {
+        "x": 30.0,
+        "y": 30.0,
+        "units": "metres"
+      },
+      "data_type_reference": "float32",
+      "nodata_reference": -9999.0,
+      "dimensions": {
+        "width": 994,
+        "height": 3090
+      },
+      "sha256": "050d30b3337f3318f5ec1a5b480e8d4c541bea97ed7d92f87fe13a41da2f5d98",
+      "size_bytes": 2874993,
+      "value_conversion": {
+        "scale": 1,
+        "offset": 0
+      },
+      "reference_validation": {
+        "record_source": "documentation/raster_validation_2001-2020.csv",
+        "valid_pixels": 787530,
+        "missing_cell_centres_inside_city": 0
+      },
+      "legend": {
+        "type": "numeric_range",
+        "interpretation": "environmental values, not crop suitability",
+        "include_nodata": true,
+        "reference_minimum": 0.0,
+        "reference_maximum": 177.51036071777344,
+        "breaks_policy": "derive documented display breaks from verified valid data; not crop thresholds"
+      }
+    },
+    {
+      "id": "soil_ph",
+      "name": "Soil pH",
+      "type": "continuous",
+      "path": "rasters/Mati_pH_H2O_0-30cm_SoilGrids250m.tif",
+      "band": 1,
+      "units": "pH",
+      "source_description": "SoilGrids mean prediction, decoded and thickness weighted",
+      "period": null,
+      "depth_description": "0-30 cm",
+      "crs_reference_from_validation": "PROJCS[\"Interrupted_Goode_Homolosine\",GEOGCS[\"GCS_unnamed_ellipse\",DATUM[\"unknown\",SPHEROID[\"Unknown\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Interrupted_Goode_Homolosine\"],PARAMETER[\"central_meridian\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+      "native_resolution": {
+        "x": 250.0,
+        "y": 250.0,
+        "units": "metres"
+      },
+      "data_type_reference": "float32",
+      "nodata_reference": -9999.0,
+      "dimensions": {
+        "width": 120,
+        "height": 374
+      },
+      "sha256": "d65e3c12a81aea0a6f724ef3e71f39f4ab7f4f4fd590ff0812d497dfc1c63fae",
+      "size_bytes": 29740,
+      "value_conversion": {
+        "scale": 1,
+        "offset": 0
+      },
+      "reference_validation": {
+        "record_source": "documentation/raster_validation_2001-2020.csv",
+        "valid_pixels": 10629,
+        "missing_cell_centres_inside_city": 752
+      },
+      "legend": {
+        "type": "numeric_range",
+        "interpretation": "environmental values, not crop suitability",
+        "include_nodata": true,
+        "reference_minimum": 4.849999904632568,
+        "reference_maximum": 5.800000190734863,
+        "breaks_policy": "derive documented display breaks from verified valid data; not crop thresholds"
+      }
+    },
+    {
+      "id": "soil_texture",
+      "name": "Soil texture",
+      "type": "categorical",
+      "path": "rasters/Mati_Soil_Texture_HWSD2_D1_0-20cm.tif",
+      "band": 1,
+      "units": "categorical code",
+      "source_description": "HWSD v2.0 dominant component",
+      "period": null,
+      "depth_description": "D1, 0-20 cm",
+      "crs_reference_from_validation": "EPSG:4326",
+      "native_resolution": {
+        "x": 0.00833333333333333,
+        "y": 0.00833333333333333,
+        "units": "degrees"
+      },
+      "data_type_reference": "uint8",
+      "nodata_reference": 0.0,
+      "dimensions": {
+        "width": 34,
+        "height": 101
+      },
+      "sha256": "594cd3aa5825ca3133d8e19cf33039d2d77c2a23eefae891128e0eb369281802",
+      "size_bytes": 2268,
+      "value_conversion": {
+        "scale": 1,
+        "offset": 0
+      },
+      "reference_validation": {
+        "record_source": "documentation/raster_validation_2001-2020.csv",
+        "valid_pixels": 838,
+        "missing_cell_centres_inside_city": 1
+      },
+      "legend": {
+        "type": "categories",
+        "interpretation": "environmental values, not crop suitability",
+        "include_nodata": true,
+        "source_file": "legends/texture_legend.csv",
+        "categories": [
+          {
+            "code": 0,
+            "label": "NoData",
+            "present_in_Mati_reference": true,
+            "is_nodata": true
+          },
+          {
+            "code": 1,
+            "label": "Clay (heavy)",
+            "present_in_Mati_reference": false,
+            "is_nodata": false
+          },
+          {
+            "code": 2,
+            "label": "Silty clay",
+            "present_in_Mati_reference": false,
+            "is_nodata": false
+          },
+          {
+            "code": 3,
+            "label": "Clay (light)",
+            "present_in_Mati_reference": false,
+            "is_nodata": false
+          },
+          {
+            "code": 4,
+            "label": "Silty clay loam",
+            "present_in_Mati_reference": false,
+            "is_nodata": false
+          },
+          {
+            "code": 5,
+            "label": "Clay loam",
+            "present_in_Mati_reference": true,
+            "is_nodata": false
+          },
+          {
+            "code": 6,
+            "label": "Silt",
+            "present_in_Mati_reference": false,
+            "is_nodata": false
+          },
+          {
+            "code": 7,
+            "label": "Silt loam",
+            "present_in_Mati_reference": false,
+            "is_nodata": false
+          },
+          {
+            "code": 8,
+            "label": "Sandy clay",
+            "present_in_Mati_reference": false,
+            "is_nodata": false
+          },
+          {
+            "code": 9,
+            "label": "Loam",
+            "present_in_Mati_reference": true,
+            "is_nodata": false
+          },
+          {
+            "code": 10,
+            "label": "Sandy clay loam",
+            "present_in_Mati_reference": true,
+            "is_nodata": false
+          },
+          {
+            "code": 11,
+            "label": "Sandy loam",
+            "present_in_Mati_reference": false,
+            "is_nodata": false
+          },
+          {
+            "code": 12,
+            "label": "Loamy sand",
+            "present_in_Mati_reference": false,
+            "is_nodata": false
+          },
+          {
+            "code": 13,
+            "label": "Sand",
+            "present_in_Mati_reference": false,
+            "is_nodata": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "soil_drainage",
+      "name": "Soil drainage",
+      "type": "categorical",
+      "path": "rasters/Mati_Soil_Drainage_HWSD2.tif",
+      "band": 1,
+      "units": "categorical code",
+      "source_description": "HWSD v2.0 dominant-component drainage property",
+      "period": null,
+      "depth_description": null,
+      "crs_reference_from_validation": "EPSG:4326",
+      "native_resolution": {
+        "x": 0.00833333333333333,
+        "y": 0.00833333333333333,
+        "units": "degrees"
+      },
+      "data_type_reference": "uint8",
+      "nodata_reference": 0.0,
+      "dimensions": {
+        "width": 34,
+        "height": 101
+      },
+      "sha256": "34b0218630b488b080e2121da945cd9f17dfe3a6597fc86e0e75b44d069c83d4",
+      "size_bytes": 1942,
+      "value_conversion": {
+        "scale": 1,
+        "offset": 0
+      },
+      "reference_validation": {
+        "record_source": "documentation/raster_validation_2001-2020.csv",
+        "valid_pixels": 838,
+        "missing_cell_centres_inside_city": 1
+      },
+      "legend": {
+        "type": "categories",
+        "interpretation": "environmental values, not crop suitability",
+        "include_nodata": true,
+        "source_file": "legends/drainage_legend.csv",
+        "categories": [
+          {
+            "code": 0,
+            "label": "NoData",
+            "present_in_Mati_reference": true,
+            "is_nodata": true
+          },
+          {
+            "code": 1,
+            "label": "Excessively drained",
+            "present_in_Mati_reference": false,
+            "is_nodata": false
+          },
+          {
+            "code": 2,
+            "label": "Somewhat excessively drained",
+            "present_in_Mati_reference": false,
+            "is_nodata": false
+          },
+          {
+            "code": 3,
+            "label": "Well drained",
+            "present_in_Mati_reference": false,
+            "is_nodata": false
+          },
+          {
+            "code": 4,
+            "label": "Moderately well drained",
+            "present_in_Mati_reference": true,
+            "is_nodata": false
+          },
+          {
+            "code": 5,
+            "label": "Imperfectly drained",
+            "present_in_Mati_reference": false,
+            "is_nodata": false
+          },
+          {
+            "code": 6,
+            "label": "Poorly drained",
+            "present_in_Mati_reference": true,
+            "is_nodata": false
+          },
+          {
+            "code": 7,
+            "label": "Very poorly drained",
+            "present_in_Mati_reference": false,
+            "is_nodata": false
+          }
+        ]
+      }
+    }
+  ],
+  "alternative_slope": {
+    "path": "alternatives/Mati_Slope_Degrees_FABDEM_30m_UTM52N.tif",
+    "units": "degrees",
+    "use": "alternative to slope percent, not an extra model factor"
+  },
+  "crop_criteria": {
+    "status": "not supplied in this kit; attach current draft separately",
+    "agricultural_review": "pending; no claim of approval"
+  },
+  "trained_models": {
+    "status": "not supplied"
+  }
+}

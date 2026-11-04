@@ -1,0 +1,18 @@
+33  
+A Cloud Enabled Crop Recommendation Platform for Machine Learning -Driven 
+Precision Farming 
+Thilakarathne et al. (2022) developed a cloud -enabled crop recommendation 
+platform that uses soil and climatic variables to provide crop recommendations through a 
+web application. The dataset contained nitrogen, phosphorus, potassium, temperature, 
+humidity, soil pH, rainfall, and crop labels, with a total of 2,200 records. The researchers 
+compared K-Nearest Neighbors, Decision Tree, Random Forest, XGBoost, and Support 
+Vector Machine before deploying the selected model through a Flask -based application 
+on Google Cloud.  
+The system is relevant to SELECROP in two respects. First, it demonstrates that 
+multiple machine-learning algorithms can be trained and evaluated before one model is 
+selected for deployment. Second, it shows how a trained agricultural recommendation 
+model can be made accessible through a user-facing web platform rather than remaining 
+only as an experimental machine -learning model. The main difference is in data 
+acquisition: users of the cloud platform supply environmental and soil -related values to 
+the syst em, whereas SELECROP is intended to obtain available environmental 
+information from prepared GIS layers based on a selected geographic location. 
