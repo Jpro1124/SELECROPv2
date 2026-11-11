@@ -1,5 +1,19 @@
 ﻿# API 1.1 — environmental integration
 
+## Filter search extension - multiple legend bins and custom ranges
+
+POST /api/filter-search now also accepts numeric conditions such as {"bins":[0,2],"ranges":[{"min":5.3,"max":5.35},{"min":5.5,"max":5.5}]}. Bin indices are zero-based in the pinned layer's display_breaks; the associated labels are in /api/layers. At least one bin or nonempty custom range is required; up to 32 custom ranges are allowed. Unavailable/invalid registered breaks fail explicitly. Numeric bin bounds are lower-inclusive/upper-exclusive, with the final upper bound included, matching the existing display renderer. Custom bounds remain inclusive, accept a single open side and retain zero.
+
+Bins and custom ranges within a numeric factor combine by OR. Category arrays such as {"codes":[4,6]} also combine by OR. Different factors combine by AND. Disjoint choices do not fill their intervening gaps. Normalized bins/ranges and source versions are returned. The older {"min":...,"max":...} single-range condition remains supported; it cannot be mixed with bins/ranges in the same condition. Categorical conditions still accept registered integer codes only; the UI displays observed legend codes rather than the full category dictionary. Sampling, missing-data exclusion, pinned releases, no persistence and model isolation are unchanged.
+
+## POST /api/filter-search - environmental map matches
+
+Draft real-data mode only. JSON body: {"release_id":"<pinned registered ID>","filters":{"rainfall":{"min":1800,"max":2100},"ph":{"min":5},"texture":{"codes":[10]},"drainage":{"codes":[4]}}. Examples are arbitrary user search conditions, not adopted crop criteria. At least one of rainfall, temperature, elevation, slope, ph, texture or drainage is required. Numeric min/max are inclusive finite numbers, with either side optional; zero is retained. Categories must use registered integer codes. Omitted factors are unrestricted; selected conditions combine with AND. No provider/scenario or arbitrary layer/path is accepted.
+
+Returns release_id, normalized filters, selected source checksum versions, Leaflet bounds, projected bounds/CRS, grid width/height, matched_pixels, evaluated_pixels, excluded_missing_pixels, color, method, note and an inline PNG image_data_url. Empty results return 200 with matched_pixels=0 and a transparent image. Cache-Control is no-store. No results, filter records, points, criteria, labels or models are persisted. Invalid input:400; unavailable/purged release:409; unavailable/changed assets or disabled prototype/production mode:503. Request size remains capped at 16KiB.
+
+Highlights sample native containing-cell values without interpolation at a fixed EPSG:3857 display grid's centers, clipped to validated city geometry. Source NoData, masks, nonfinite values and unmapped category codes are unavailable; missing selected factors do not match. Counts are map pixels, not native cell counts, hectares, exact farm boundaries or crop recommendations. Source periods are unchanged and available in /api/layers. Existing point extraction remains authoritative for a selected coordinate.
+
 Public requests are read-only or calculate responses without persisting points. No upload/activation/training routes exist.
 
 | Method / path | Contract |

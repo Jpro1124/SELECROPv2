@@ -1,5 +1,67 @@
 # Progress — 2026-10-08
 
+## 2026-11-04 - Header date added
+
+Added a visible calendar date and renamed the badge Date & time. Desktop uses one row; phone styles stack date/time. All 35 frontend checks pass, including the extended clock check for Philippine-date rollover at midnight, per-second ticking and visibility catch-up. live-clock.js syntax, whitespace and fresh Flask page/asset checks pass. No new visual/device pass or backend rerun is claimed. Restart Flask and hard-refresh for the updated header template.
+
+## 2026-11-04 - Coordinates moved from Filter search to the main search bar
+
+Removed the separate coordinate form and every corresponding JavaScript field/listener/reset reference. The main search bar accepts (latitude, longitude) and plain comma-separated decimals, validates ranges and selects/centers locally. Added explicit malformed-pair errors and cancellation of stale place suggestions. Updated Help, accessible labels and map-library fallback guidance.
+
+All 35 frontend tests pass, including three new coordinate format/order/zero/privacy/stale-request tests. Existing point workflows now exercise search-bar coordinates, with removed coordinate IDs returning null in the DOM fixture to catch dangling references. JavaScript syntax and whitespace checks pass. Fresh Flask pages/assets return 200, IDs are unique and the old coordinate fields/form are absent. No new browser visual pass or backend/GIS rerun was needed for this client/template revision. Restart Flask and hard-refresh to remove the cached old form.
+
+## 2026-11-04 - Multi-choice filters and editable custom ranges completed
+
+Replaced single-category selects and numeric spinner controls with checkbox dropdowns built from the available legends. Drainage/texture accept multiple choices. Each numeric factor supports several legend bands and several custom ranges, including exact values via equal limits. Added per-factor Any, row add/remove, summary counts, Escape handling and full Clear reset. Backend validates canonical bin indices/custom limits and applies OR within factors, AND across factors, without filling gaps.
+
+Passed all 32 frontend tests and all 10 targeted backend filter tests, JavaScript syntax, whitespace checks and updated page/static responses. New tests cover multi-drainage and legend selections, retained custom text input/zero, add/remove/reset, exact legend boundaries, disjoint unions and category/range intersection. A real-raster query combining three pH bins, one custom pH range and both observed drainage categories returned 115394 matching map pixels. This is a display-grid result, not land area or a crop/model metric. No new visual/device review or full unrelated backend rerun is claimed. Restart Flask and hard-refresh for the updated backend/controls.
+
+## 2026-11-04 - Filter search implemented and tested
+
+Added real raster range/category filters after Select coordinates and renamed the tool panel and Help references to Filter search. Added POST /api/filter-search with pinned-release validation, native-cell sampling onto the map grid, city clipping, transparent nonmatches, source checksums and explicit missing-data exclusion. Frontend highlights matches in a separate pink pane/legend, handles empty/invalid/error/timeout states, and cancels stale work on edits, Clear and data-mode changes.
+
+All 50 backend tests and 30 frontend tests pass. New tests exercise inclusive zero/single-sided ranges, categorical AND logic, source NoData/masks/unmapped codes, transparent empty results, malformed inputs, unavailable/changed assets, release pinning, mode isolation, no research/model writes and independent real-GIS native-sample comparisons. Frontend checks cover request payloads, layers/panes, cancellation, image failure, release mismatch and timeout recovery. Fresh page/static checks return 200 with unique IDs and no nested forms; a real seven-factor query succeeded. One two-factor local query took about 1.1 seconds; this is an observation, not a production benchmark.
+
+Computer Use stopped while opening the fresh local review URL because it could not confidently verify the Windows browser URL. No new visual/mobile pass is claimed. Normal Flask needs a restart to load the new route/template, followed by a hard refresh. The temporary review server is stopped after checks. No commit, push, merge, publication, criteria approval or model/data-release activation was performed.
+
+## 2026-11-04 - Soil card aligned with Climate and Terrain
+
+Placed Soil texture to the right of Soil pH and drainage underneath across the full row. Desktop profile cards now stretch equally, with aligned source disclosures and readable categorical text. Passed assessment.js syntax, all 25 frontend regressions, whitespace checks and Flask page/asset responses. No new browser/device visual pass or backend/GIS rerun is claimed for this presentation-only revision. Hard-refresh after loading the updated assets.
+
+## 2026-11-04 - Mobile/tablet selected card lowered
+
+Corrected the excessive 164px bottom clearance shown in the user's screenshot. The card now uses an 82px offset and reserves a right-side control lane; the open legend clearance follows the lower placement. Passed all 25 existing frontend interaction tests, git diff --check and Flask static stylesheet response verification. No new browser/device visual pass is claimed; no backend/GIS changes or full backend rerun were needed. Hard-refresh to load the CSS.
+
+## 2026-11-04 - Compact modal revision completed
+
+Made profile groups and crop cards three-column desktop grids, widened the dialogs, reduced spacing and combined profile badges. Removed duplicate recommendation-summary disclaimers while retaining the main warning, crop explanations, seven factor values/units/missing reasons and all source/version disclosures. Narrow screens retain accessible scrolling.
+
+Passed 25 frontend tests, assessment.js syntax, 10 public/mock application tests, updated template/static HTTP 200 checks, unique IDs and git diff --check. Existing unrelated line-ending warnings remain. Chrome screenshots showed the entire default profile and Recommend Crops action without scrolling in narrow and maximized desktop windows. The recommendation visual pass was interrupted by user input and DevTools use; no further browser input was sent. The full GIS suite was not repeated for this presentation-only change. The temporary review server is stopped after checks; the normal Flask process must restart to refresh cached templates.
+
+## 2026-11-04 - Requested map controls and dialogs implemented
+
+Replaced the numbered right panel with independent Environmental Profile and Crop Recommendations dialogs. Anchored the white legend toggle at bottom left, removed the bottom overlay notice, made My Location icon-only, and stacked it with zoom at bottom right. GPS selections use verified place labels with coordinates/accuracy. Replaced the header status badge with a Philippine-time clock that ticks each second.
+
+Validation: 25 frontend interaction tests and all 42 backend tests pass; assessment.js and live-clock.js syntax pass. A fresh Flask client serves the page and changed assets with HTTP 200, unique IDs and both dialogs. Chrome visually showed the new clock, removed notice, white open legend and selected card in a narrow desktop window. That inspection exposed target/zoom placement requiring an explicit flex stack and additional card clearance; the CSS was corrected. Computer Use subsequently stopped because its Windows browser URL could not be determined confidently, so final CSS spacing, rendered open dialogs and physical mobile/GPS remain unverified visually. Automated fixtures cover dialog routing/cancellation/focus and GPS resolution; they do not establish device accuracy or native browser focus trapping.
+
+No model, criteria approval, new release, publication, commit or staging changes were made. Restart the normal Flask process and hard-refresh the browser to load templates/styles. The separate review server is stopped after checks.
+
+## 2026-11-04 - Selected Location centered and resized
+
+Moved Selected Location out of the legend stack into a compact horizontal bottom-center card. Added a dedicated floating-layout stylesheet, a natural-flow search/notification/legend column, selection clearance and compact coordinate presentation. The card retains profile, Recommend Crops and cancellation actions. Legend visibility still defaults enabled and remains independent of its overlay.
+
+All 21 existing frontend regressions pass and assessment.js syntax passes. A fresh Flask test client rendered Assess and served the new stylesheet with HTTP 200; floating control IDs remain unique. Chrome now exposed its local page successfully: visual review confirmed the card, notification and open legend are separated in maximized and narrower desktop layouts. The initial narrow review also revealed location controls behind the new card; their selection clearance was added before final review. The normal server had a cached template, so the layout review used a separate fresh local server. The temporary review server was stopped after verification. Restart the normal Flask process to load the new template.
+
+No browser phone/emulation or open-panel visual pass is claimed. No new agricultural criteria, model, data release, Git commit, push, merge or publication was introduced.
+
+## 2026-11-04 - Develop-while-deployed workflow prepared
+
+Added render.yaml, .python-version, requirements-render.txt, GitHub Actions checks and scripts/check_deployment.py. Added DEVELOP_AND_DEPLOY.md with first-commit staging cleanup, private GitHub publishing, Render creation, development/main branch use, tests, pull requests, deployment verification, data-release updates and recovery. No hosted service or remote repository has been created.
+
+Verified all 81 checksums (82 required files, 19.87 MiB). A working-files preview with deployment exclusions was about 20.8 MiB. Full local backend run: 40 passed; subsequent deployment preflight suite: 6 passed including 2 added index cases, for 42 current backend cases covered. Frontend: 21 passed and both syntax checks passed. Compact checkout: 25 passed, 15 optional historical-source cases skipped, 0 failures, plus all 21 frontend tests. Linux/Gunicorn and actual Render provisioning/memory/browser behavior await the first published CI/deployment run.
+
+Read-only Git inspection found main has no commits/remote and 96 newly ignored files are already staged. New deployment files are not staged yet. The preflight correctly rejects that incomplete index; the guide explains refreshing staging before the first commit. The user's index and original files are preserved. No scientific release, model or threshold was changed.
+
 ## 2026-11-04 - Manuscript compared with implementation
 
 Completed the manuscript-to-code/database review and recorded a page-referenced gap analysis in MANUSCRIPT_GAP_ANALYSIS.md. Read-only registry evidence: active environment environment-5ddea3ec11aacd9a; zero model records, criteria versions and crop-criteria rows. The seven-factor GIS foundation and public selection/profile flow remain implemented. The scientific research/model pipeline, full results/explanations, authenticated admin, operational monitoring/backup workflow and acceptance/deployment evidence remain incomplete.

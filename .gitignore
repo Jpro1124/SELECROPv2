@@ -9,3 +9,14 @@ SELECROP_Environmental_Starter_Kit.zip
 data/rasters/
 data/alternatives/
 data/boundaries/*.gpkg
+
+# Local research/reference files and generated review output.
+/tmp/
+/output/
+/SELECROP Manuscript.pdf
+/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02-20261103T184721Z-1-001.zip
+
+# Unlisted duplicate files only. Keep every file listed in SHA256SUMS.txt,
+# including the previous-documentation ZIP within the validated release.
+/data/releases/*/Mati_Updated_Rasters_All_Overlapping_Cells_*.zip
+/data/releases/*/01_Administrative_Boundary/*.geojson.json

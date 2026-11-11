@@ -26,11 +26,12 @@
     <div class="sidebar-bottom"><div class="coverage"><svg class="icon" aria-hidden="true"><use href="{{ url_for('static', filename='icons.svg') }}#pin"></use></svg><div><strong>Rooted in Mati City</strong><small>Davao Oriental, Philippines</small></div></div><div class="build-label"><span class="status-dot"></span> Research prototype <span>v{{ app_version }}</span></div></div>
   </aside>
   <div class="app-shell">
-    <header class="topbar"><span>Location-Based Crop Recommendation</span><span class="mode-badge">{{ 'Simulated prototype' if mode == 'prototype' else 'Real data · Model pending' if mode == 'draft' else 'Production disabled' }}</span></header>
+    <header class="topbar"><span>Location-Based Crop Recommendation</span><span class="mode-badge live-clock" title="Current Philippine date and time; environmental values retain their source periods"><span class="status-dot" aria-hidden="true"></span><span>Date &amp; time</span><time id="live-clock" aria-live="off"><span id="clock-date">Philippine date</span> <span id="clock-time">Time</span></time></span></header>
     <main id="main" class="{% if active == 'assess' %}map-main{% endif %}" tabindex="-1">{% block content %}{% endblock %}</main>
     <footer class="app-footer"><span>SELECROP · Environmental insights for informed decisions</span><span>Selected-point screening · No cultivation guarantees</span></footer>
   </div>
   <script src="{{ url_for('static', filename='js/navigation.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/live-clock.js') }}"></script>
   {% block scripts %}{% endblock %}
 </body>
 </html>

@@ -108,6 +108,9 @@ class UpdatedEnvironmentTests(unittest.TestCase):
         with registry.connect() as db:
             self.assertEqual(db.execute("SELECT count(*) FROM releases").fetchone()[0], 0)
 
+    @unittest.skipUnless(Path("data/boundaries/Mati_Boundaries.gpkg").is_file()
+                         and Path("data/rasters/Mati_Mean_Annual_Rainfall_2001-2020_mm.tif").is_file(),
+                         "Optional historical kit is not part of the compact deployment checkout")
     def test_old_release_remains_pinnable_after_update(self):
         report = import_environment(self.registry, "data/layer_registry.json")
         active = self.registry.active()

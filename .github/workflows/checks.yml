@@ -1,0 +1,42 @@
+name: SELECROP checks
+
+on:
+  push:
+    branches: [main, development]
+  pull_request:
+    branches: [main, development]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Python, GIS and frontend checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version-file: .python-version
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-render.txt
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.14.0'
+          package-manager-cache: false
+      - name: Install deployment dependencies
+        run: python -m pip install -r requirements-render.txt
+      - name: Check bundled data and repository files
+        run: python -m scripts.check_deployment --check-index
+      - name: Run Python and actual GIS integration tests
+        run: python -m unittest discover -s tests -v
+      - name: Check JavaScript syntax and interactions
+        run: |
+          node --check static/js/assessment.js
+          node --check static/js/navigation.js
+          node --check static/js/live-clock.js
+          node --test tests/frontend.test.cjs

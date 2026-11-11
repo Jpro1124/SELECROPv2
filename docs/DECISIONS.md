@@ -1,5 +1,61 @@
 # Decisions
 
+## 2026-11-04 - Display the calendar date alongside time
+
+Add a visible Philippine calendar date to the existing clock rather than leave it only in the tooltip. Recompute from the same Date each tick so date/time remain consistent across midnight. Retain a text fallback for cached templates without the new child spans. This is a header presentation change and does not imply live environmental data.
+
+## 2026-11-04 - Local coordinate parsing before place search
+
+The user's explicit request supersedes the separate coordinate-entry form. Parse decimal coordinate pairs locally before calling /api/places. Preserve latitude-first order; reject invalid/range-swapped input rather than guess. Coordinate selection goes through selectPoint so stale profile/results/location requests are cancelled and the pinned real boundary check still determines city membership. Do not infer a postal code or address from coordinates, or forward valid/recognized malformed pairs to Photon. Keep place-name search unchanged.
+
+## 2026-11-04 - Preserve custom filtering alongside legend choices
+
+The user's clarification requires both multiple preset choices and custom numeric input. Use checkbox dropdowns for legend classes and editable custom ranges, without replacing precise input with presets alone. Combine all choices within one factor by union (OR), then intersect factors (AND); never collapse disjoint ranges into an envelope that includes unwanted gaps.
+
+Numeric legend bins use exact registered display_breaks. Match the renderer's boundary convention: lower-inclusive/upper-exclusive, with the final upper bound included. Custom limits remain inclusive. Category dropdowns expose only observed registered legend codes, excluding No Data; the existing API still accepts any registered category code. Retain the original single min/max API for compatibility and add validated bins/ranges lists. No crop criteria, source data, model or release is changed.
+
+## 2026-11-04 - Environmental filtering is separate from crop recommendation
+
+Use user-entered environmental limits, never draft crop criteria, to search the real registered rasters. Numeric bounds are inclusive and optional; category codes are validated against the registered mappings, not treated as ordered numbers. Combine selected conditions with AND. Exclude missing/unmapped values only for selected factors. Require an explicit pinned release and reject invalid, unavailable or changed assets without fallback.
+
+Different native grids/CRSs prevent a literal shared native-cell intersection. Sample native containing-cell values at the existing 654x2048 EPSG:3857 map grid centers using chunked coordinate transforms, retaining original values and validity masks without interpolation or imputation. Clip map-pixel centers to the validated city geometry. Return an ephemeral PNG and engineering pixel counts with method/versions; do not claim precise polygons/hectares or produce criteria, training rows or model predictions. Serialize computation within a process to bound memory; no unbounded filter cache or guest persistence is added.
+
+Use a separate noninteractive highlight pane and independent request epoch/controller so filter changes, Clear and mode changes cannot revive stale responses or images. Regular factor/point workflows remain independent. Leaflet's official ImageOverlay reference informed overlay load/error handling: https://leafletjs.com/reference.html#imageoverlay . Rasterio's official sampling/resampling documentation was consulted; the implementation uses explicit native-cell sampling rather than interpolated display values: https://rasterio.readthedocs.io/en/stable/topics/resampling.html .
+
+## 2026-11-04 - Equal profile card heights without clipping
+
+Reposition soil fields rather than impose a fixed card height. Place texture beside pH by factor key, keep drainage below, and stretch the desktop grid cards equally. Preserve all values, category codes, units, missing reasons and source details. Existing rendering/interaction checks are sufficient for this reversible presentation change; no markup-mirroring tests are added.
+
+## 2026-11-04 - Reserve horizontal room for mobile map controls
+
+The supplied screenshot shows that lifting the card above the full right control stack places it too close to the map center. Lower the card and reserve horizontal room beside those controls. Keep a small vertical gap above the stationary Legend button. Implement this as responsive CSS without changing selection, validation, requests or modal behavior.
+
+## 2026-11-04 - Fit primary modal content without clipping
+
+Use horizontal groups and tighter spacing to satisfy the request for compact dialogs. Avoid forcing overflow hidden, truncating missing-data explanations or shrinking text dynamically. Keep source/version details expandable and preserve scrolling when the viewport or expanded content requires it. Remove duplicate global recommendation wording while retaining the visible model/simulation warning and each crop explanation. This is a presentation change with existing interaction regression checks, public-page smoke checks and desktop visual review; no new markup-mirroring test or GIS recomputation is needed.
+
+## 2026-11-04 - Direct dialogs, verified GPS label and clock semantics
+
+The user's explicit request for separate profile/recommendation modals supersedes the project instruction describing a right-side data panel. Remove stage navigation entirely. Direct recommendation may load the profile first, but must never switch the visible recommendation dialog to the profile dialog. Keep the release pinned and cancel/reject stale work on close, point or provider changes.
+
+Use the browser position and its reported accuracy. Resolve its name using existing validated local barangay geometry; do not send GPS coordinates to an external reverse-geocoder or fabricate a street/ZIP. Geolocation accuracy is device-dependent, so the interface reports it rather than promising exact positioning.
+
+Interpret the requested real-time live counter as the actual Philippine-time clock, as stated in the implementation update. Keep raster source periods and model-pending explanations where the data/results are presented. No live-weather feed or trained-model capability is implied.
+
+## 2026-11-04 - Independent floating card and constrained legend
+
+The user's Google Maps reference supersedes the earlier lower-left shared legend/card stack. Put the compact selected-location card in its own bottom-center dock. Keep notifications after search in natural layout flow and constrain the legend to the remaining left-column height, rather than positioning it above a taller card with an absolute offset. Reserve selection clearance for the legend and location controls so the card cannot cover them.
+
+Use existing SVG icons and design tokens; no fictitious mini-map, postal code or new imagery is introduced. Compact coordinate text retains an explicit accessible latitude/longitude label. Existing profile/recommend/cancel IDs and event handlers are preserved. The work is a reversible layout change: verify with existing interaction regressions, actual template/static responses and Chrome inspection rather than adding markup-only tests or repeating unrelated backend GIS checks.
+
+## 2026-11-04 - Prepare GitHub/Render updates without publishing
+
+Use main for the tested hosted demo and development for ongoing local work. A GitHub Actions workflow runs the actual updated-release integration suite and frontend checks on Linux; Render is configured to deploy main after checks pass. The Blueprint explicitly chooses Free, Singapore, Python 3.14.3 and ASSESSMENT_MODE=draft. Gunicorn belongs to requirements-render.txt so Windows development keeps its existing launcher. One worker retains in-process search throttling and avoids duplicating GIS memory; the timeout is not a benchmark claim.
+
+Do not include workstation SQLite files or the Windows virtual environment in source deployment. Preserve the complete checksum-listed release, including supporting annuals, coverage, vectors and cited documentation. Ignore only unlisted duplicates plus local research/generated material. Existing staged files are left in the user's index; .gitignore does not unstage them. The read-only --check-index preflight blocks missing required files and ignored files that remain staged/tracked.
+
+Environmental auto-import and the new preflight share one default manifest constant. Source code deployment does not synchronize runtime SQLite edits, approve criteria or activate models. New persistent deployments will require an explicit import/activation/migration plan. No commit, branch, push, merge, account connection or public deployment was performed. Optional historical-kit tests skip in a compact checkout where their original binary inputs are deliberately absent; current-release integration checks remain mandatory.
+
 ## 2026-11-04 - Manuscript audit and unresolved method alignment
 
 Reviewed the supplied manuscript and its image-based flowcharts/mockups/appendix. Preserve the user's trained-model recommendation direction. The manuscript also explicitly retains direct criteria checks for factor explanations, in addition to using reviewed criteria for dataset labels. The current real-mode comparison removal is an interim implementation gap; do not re-enable draft-rule recommendations. Define the model/criteria disagreement policy before final inference activation rather than inventing one.

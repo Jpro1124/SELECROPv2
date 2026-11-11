@@ -7,8 +7,11 @@ from .maps import PlaceSearch
 from .registry import Registry
 from .gis import Environment
 from .displays import Displays
+from .filters import RasterFilters
 from .assessment import PracticeAssessment
 from .import_assets import import_environment
+
+DEFAULT_ENVIRONMENT_MANIFEST = Path(__file__).resolve().parent.parent / "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/layer_registry.json"
 
 
 def create_app(config=None):
@@ -16,7 +19,7 @@ def create_app(config=None):
     root = Path(app.root_path).parent
     app.config.update(ASSESSMENT_MODE=os.getenv("ASSESSMENT_MODE", "draft"), ENABLE_USER_ACCOUNTS=False,
                       MAX_CONTENT_LENGTH=16384, DATABASE=str(root / "instance/selecrop.sqlite3"),
-                      ENVIRONMENT_MANIFEST=str(root / "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/layer_registry.json"), AUTO_IMPORT=True,
+                      ENVIRONMENT_MANIFEST=str(DEFAULT_ENVIRONMENT_MANIFEST), AUTO_IMPORT=True,
                       DISPLAY_CACHE=str(root / "instance/display"),
                       PHOTON_ENDPOINT=os.getenv("PHOTON_ENDPOINT", "https://photon.komoot.io/api/"))
     if config:
@@ -31,8 +34,9 @@ def create_app(config=None):
             app.logger.warning("Environmental kit unavailable or inconsistent; no mock fallback activated.")
     environment = Environment(registry)
     displays = Displays(registry, environment, app.config["DISPLAY_CACHE"])
+    raster_filters = RasterFilters(registry, displays)
     practice = PracticeAssessment(registry, environment)
-    app.extensions.update(registry=registry, environment=environment, displays=displays)
+    app.extensions.update(registry=registry, environment=environment, displays=displays, raster_filters=raster_filters)
     place_search = PlaceSearch(app.config["PHOTON_ENDPOINT"])
 
     @app.context_processor
@@ -126,6 +130,14 @@ def create_app(config=None):
     @app.get("/api/places")
     def places_api():
         return jsonify(place_search.search(request.args.get("q", "")))
+
+    @app.post("/api/filter-search")
+    def filter_search_api():
+        if app.config["ASSESSMENT_MODE"] != "draft":
+            raise AssessmentError("filter_unavailable", "Environmental filter search requires the real registered-data mode.", 503)
+        response = jsonify(raster_filters.search(request.get_json(silent=True)))
+        response.headers["Cache-Control"] = "no-store"
+        return response
 
     @app.cli.command("import-environment")
     @click.argument("manifest", type=click.Path(exists=True))

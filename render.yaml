@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: selecrop-demo
+    runtime: python
+    plan: free
+    region: singapore
+    branch: main
+    autoDeployTrigger: checksPass
+    buildCommand: pip install -r requirements-render.txt && python -m scripts.check_deployment
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 2 --timeout 180
+    healthCheckPath: /api/layers
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.14.3
+      - key: ASSESSMENT_MODE
+        value: draft

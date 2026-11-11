@@ -1,5 +1,63 @@
 # Design system 0.3.0
 
+## 2026-11-04 - Date and time header badge
+
+Replace Live clock with Date & time and display a short-month date including year beside the time. Keep the shared ISO datetime, full-date tooltip, Asia/Manila timezone and silent per-second updates. On widths up to 650px, stack date above time and hide only the label to preserve header space. Raster source periods remain independent of this browser clock.
+
+## 2026-11-04 - One search entry for places and coordinates
+
+Filter search now starts directly with environmental controls. Remove its coordinate form and the separator spacing that previously followed that form. Update the floating search label, placeholder and tooltip to show the latitude-first comma format. Decimal pairs, signs, whitespace and zero are supported, with optional balanced parentheses. Invalid coordinate-like strings stay local and show an error; normal place names continue through place search. Map clicks, GPS, selected-card actions and boundary validation remain available.
+
+## 2026-11-04 - Multi-select filter dropdowns with custom inputs
+
+Each factor now has a native details/summary dropdown styled as a button with an arrow. Its checkbox options show actual legend labels/colors and stay open for multiple selections. Category choices use observed legend codes mapped to the registered category labels. Numeric choices reference registered display-break indices, never rounded label strings. Summaries show the selected label/count and custom-range count.
+
+Below numeric dropdowns, decimal text inputs replace spinners and permit custom minimum/maximum values. Add/remove controls support up to 32 custom ranges per factor; equal limits mean a specific value. The first remaining row is retained on reset, extra rows are removed, and all selections return to Any. Input edits immediately clear stale highlights. Escape closes an open choices dropdown before closing the tool panel; adding/removing rows manages focus. Options scroll within the popover; phone custom inputs use 16px text.
+
+Cards, modals, coordinate entry and map corner placement are unaffected. No new browser/device visual pass is claimed for this revision.
+
+## 2026-11-04 - Filter search controls and map highlight
+
+The renamed Filter search popover keeps coordinate selection first, then a separate environmental filter form, followed by the data-mode controls. Five numeric factors have side-by-side minimum/maximum fields with registered units, source periods and observed bounds as placeholders only. Texture/drainage use named registered categories, with Any category as default. Fields never default to agricultural thresholds. The popover is 350px wide within existing responsive limits and scrolls when needed.
+
+Highlight matches combines selected conditions with AND and adds a pink (#d5267a) noninteractive image in a dedicated Leaflet pane above factor shading and below the validated outlines/marker. After image load, the panel closes and the map shows the study extent, status and legend. Existing factor overlays remain independently selectable. Changing a filter immediately removes the previous result; Clear also resets inputs. No matches leave the map without a pink layer and show an explicit message. Errors preserve point/profile/results and permit retry.
+
+## 2026-11-04 - Soil profile arrangement
+
+Use stable factor-key attributes and group classes for presentation. Soil uses two columns: pH on the left, texture on the right, drainage across both columns below. Categorical text uses 16px type to fit the compact card. Stretch profile cards to a shared grid-row height and push provenance disclosures to their bottom edges. Keep automatic height and wrapping so missing reasons, long labels and expanded details remain accessible; phone sections still stack.
+
+## 2026-11-04 - Mobile/tablet card placement correction
+
+At viewport widths up to 1100px, reduce the selection dock bottom offset from 164px to 82px. Reserve 84px on its right (68px at widths up to 650px), allowing the card to sit lower beside the target/zoom stack. Keep 18px left padding (14px on phones). Reduce the open legend's selection margin from 220px to 160px to follow the lower card. This supersedes the earlier large vertical corner-control clearance; wide desktop placement and modal styles are unchanged.
+
+## 2026-11-04 - Compact modal content
+
+Dialogs are up to 960px wide with 18px body padding, compact headings and 10px grid gaps. Profile status badges share one row, followed by a short note and availability count. Climate, Terrain and Soil use three columns with vertical factor values; crop cards also use three columns. Smaller margins and removal of repeated summary explanations keep primary content visible in desktop viewports. Scientific names, per-crop explanations, missing reasons, units and expandable provenance are preserved. At widths of 650px or less, sections stack and profile values use two columns; scrolling remains available for small/short screens, text zoom and expanded disclosures.
+
+Chrome screenshots confirmed the full default profile and action button fit without scrolling in narrow and maximized desktop windows. Recommendation rendering was not visually completed because user input was detected and the browser moved into DevTools; no further UI input was sent.
+
+## 2026-11-04 - Stationary legend and independent assessment dialogs
+
+This revision supersedes the earlier panel and selection-clearance layout below. The bottom-left legend uses a reversed flex stack: the white button stays below a separately scrollable legend card. Search and notifications stay in natural flow above it. The target is an accessible icon-only button above zoom at bottom right. The selected card stays centered; at map widths of 1100px or less it moves above the corner-control stack, and the legend reserves the card height.
+
+Two native HTML dialogs replace the right panel and numbered stepper. Each has a heading, close button, selected coordinates, contextual status and retry actions. Native modality traps focus and makes the underlying map inert; close/Escape restores the corresponding card action. Source periods, provenance, model readiness and explicitly simulated mock results remain inside their relevant dialogs. Shared design tokens and supplied icon/logo assets are preserved.
+
+The header clock uses tabular numerals, Asia/Manila time and an ISO datetime. Seconds update without a screen-reader announcement every second. Its full date appears in the tooltip. The clock label contracts on narrow screens.
+
+## 2026-11-04 - Google Maps reference: bottom-center selection
+
+The selected-location card is up to 520px wide, approximately 110-120px tall in the observed desktop layouts, and centered in the available map area 52px above the bottom. It uses a compact horizontal pin/detail/action layout, a separate close control, a pill-shaped Recommend Crops action and a short View profile label. Coordinates display as latitude, longitude while an accessible label spells out their meaning. Long names use visual ellipsis without removing the text from the button's accessible content.
+
+The new map-floating.css component styles keep search, status notification and legend in a left-column flex flow. The legend uses remaining height and scrolls internally; it no longer shares a card stack or grows into the notification. A has-selection class reserves 144px below the left dock and lifts location/zoom controls above the selection. The card centers in the remaining map space beside an open desktop panel; it is hidden with an open panel at narrower widths. Mobile CSS reduces padding/type, hides the decorative pin at very small widths, and retains the bottom-sheet layout.
+
+Chrome visual review covered a maximized desktop and a narrower desktop window, with an actual outside-city notification, enabled legend and selected card visible together. Physical phone/mobile emulation and the open-panel visual states were not reviewed in this pass. Existing design tokens, source geometry and data semantics remain intact.
+
+## 2026-11-04 - Development/release workflow
+
+The hosted application is planned as the existing research demo: real data with unavailable model recommendations. The public UI and map design do not change. Developer instructions, Git branch operations and Render configuration are kept in DEVELOP_AND_DEPLOY.md rather than added to public assessment screens.
+
+The proposed single Render service runs one Gunicorn worker with two threads and uses the current layer-metadata endpoint as its health check. The first hosted acceptance pass must also verify a nonempty seven-factor collection, pinned boundary/overlay, extraction, model-unavailable notices and desktop/mobile behavior. A passing metadata health request is not proof of complete UI or scientific readiness.
+
 ## 2026-11-04 - Manuscript result-design review
 
 The manuscript's operating description requires crop-specific model results together with reviewed criteria meet/fail/missing explanations and citations. The current model-unavailable cards are a truthful interim state, not the completed results interface. Keep the model prediction and criteria explanation roles distinct when implementing the final workflow. Missing shared factors continue to make all three crops insufficient.

@@ -1,0 +1,87 @@
+"""Read-only preflight for deployment assets and the Git index; never stage files."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+
+def verify_bundle(manifest):
+    manifest = Path(manifest).resolve()
+    root = manifest.parent
+    checksums = root / "SHA256SUMS.txt"
+    required = {checksums}
+    checked = set()
+    for line in checksums.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        parts = line.split(None, 1)
+        if len(parts) != 2 or not re.fullmatch(r"[0-9a-fA-F]{64}", parts[0]):
+            raise ValueError("Malformed checksum record")
+        expected, relative = parts
+        path = (root / relative.strip()).resolve()
+        if not path.is_relative_to(root) or path in checked:
+            raise ValueError("Unsafe or duplicate checksum path")
+        if not path.is_file():
+            raise ValueError(f"Required deployment asset missing: {relative.strip()}")
+        with path.open("rb") as stream:
+            actual = hashlib.file_digest(stream, "sha256").hexdigest()
+        if actual != expected.lower():
+            raise ValueError(f"Deployment asset checksum mismatch: {relative.strip()}")
+        checked.add(path)
+        required.add(path)
+    if manifest not in checked:
+        raise ValueError("The deployment manifest is not covered by its checksum list")
+    seed = json.loads(manifest.read_text(encoding="utf-8"))
+    return required, {"package": seed.get("dataset_release", seed.get("package_id")),
+                      "verified_checksums": len(checked), "required_files": len(required),
+                      "required_data_mib": round(sum(path.stat().st_size for path in required) / 1048576, 2)}
+
+
+def verify_index(project, required):
+    """Reject missing deploy files and ignored files still staged by an earlier add."""
+    result = subprocess.run(["git", "ls-files", "--cached", "-z"], cwd=project, check=True, capture_output=True)
+    tracked = set(result.stdout.decode("utf-8").rstrip("\0").split("\0")) - {""}
+    missing = sorted(path.relative_to(project).as_posix() for path in required
+                     if path.relative_to(project).as_posix() not in tracked)
+    if missing:
+        raise ValueError("Required files are not staged/tracked: " + ", ".join(missing[:8]) +
+                         (f" (and {len(missing)-8} more)" if len(missing) > 8 else ""))
+    ignored = subprocess.run(["git", "check-ignore", "--no-index", "--stdin", "-z"], cwd=project,
+                             input="\0".join(sorted(tracked)).encode("utf-8") + b"\0", capture_output=True)
+    if ignored.returncode not in (0, 1):
+        raise ValueError("Could not check Git ignore rules")
+    paths = ignored.stdout.decode("utf-8").rstrip("\0").split("\0") if ignored.stdout else []
+    if paths:
+        raise ValueError(f"{len(paths)} ignored files are still staged/tracked. Unstage them before the first commit. "
+                         "List them with: git ls-files -ci --exclude-standard")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check-index", action="store_true", help="Also inspect staged/tracked files without changing Git")
+    args = parser.parse_args()
+    from selecrop import DEFAULT_ENVIRONMENT_MANIFEST
+    project = Path(__file__).resolve().parent.parent
+    try:
+        required, report = verify_bundle(DEFAULT_ENVIRONMENT_MANIFEST)
+        if args.check_index:
+            files = {project / name for name in ("app.py", "requirements.txt", "requirements-render.txt", "render.yaml",
+                                                 ".python-version", ".github/workflows/checks.yml", "scripts/check_deployment.py",
+                                                 "selecrop_logo-removebg-preview.png")}
+            files.update((project / "selecrop").glob("*.py"))
+            for folder in ("static", "templates"):
+                files.update(path for path in (project / folder).rglob("*") if path.is_file())
+            verify_index(project, required | files)
+            report["git_index"] = "ready"
+        print(json.dumps(report, indent=2))
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        print(f"Deployment preflight failed: {error}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

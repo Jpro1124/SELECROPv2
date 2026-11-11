@@ -1,5 +1,82 @@
 # Verification — app/design 0.3.0
 
+## 2026-11-04 - Date and time header
+
+All 35 frontend tests pass. The clock regression now verifies visible date/year, Philippine time, per-second ticking, visibility catch-up and the date changing at local midnight. live-clock.js syntax and git diff --check pass. Fresh Flask pages and clock assets return 200 with the expected date/time nodes. No new browser/device visual pass or unrelated backend rerun was performed.
+
+## 2026-11-04 - Search-bar coordinate input
+
+Passed all 35 frontend tests, JavaScript syntax and git diff --check. New tests verify decimal pairs with/without parentheses, signs/whitespace/zero, map centering, latitude-first range validation, malformed input preserving selection, no coordinate queries sent to place search, and aborted/late place responses. Existing selection, release/city validation, profile/recommendation/filter cancellation tests now select coordinates through the main search form. Removed coordinate IDs return null in the fixture, exercising first-run behavior without the old form.
+
+Fresh Flask Assess/Help/static responses return 200. Assess HTML has unique IDs, main search and environmental form, and no coordinate-form/latitude/longitude elements. No new browser/device visual pass or backend/GIS rerun was performed. Manual check after restart: search (6.955, 126.216), verify the card/city result, try an invalid pair, then a normal Mati place name; confirm Filter search contains environmental controls only.
+
+## 2026-11-04 - Multiple choices and custom ranges
+
+Passed 32 frontend tests and 10 backend tests from test_filters.py, assessment.js syntax, git diff --check and Flask page/asset checks. Added backend coverage for nonadjacent legend-bin union plus custom values, exact internal/final bin boundaries, category OR combined with numeric factors, and invalid bins/ranges. Added frontend coverage for multi-drainage choices, bin IDs rather than rounded labels, editable custom limits/zero, extra-row removal and full reset. Existing stale-response/image, timeout, mode/pin and native-GIS reference tests still pass.
+
+A real POST using ph bins [0,2,4], custom ph [5.3,5.35] and drainage codes [4,6] returned HTTP 200 and 115394 matching map pixels. Labels remain display ranges, not agricultural criteria. No new browser/device visual pass or full unrelated backend rerun was performed. Manual follow-up: open several checkbox options per factor, combine custom values/ranges, check Add/remove/Any/Clear and keyboard Escape, and verify the map clears stale results before reapplying.
+
+## 2026-11-04 - Environmental Filter search verification
+
+Passed all 50 Python tests and 30 Node frontend tests, JavaScript syntax and git diff --check. Added eight backend tests in test_filters.py: disposable engineering rasters verify inclusive zero and one-sided limits, explicit NoData plus masks, category mappings/AND, all-transparent no matches, malformed inputs, immutable/pinned releases, unavailable/changed assets, disabled prototype/production modes, no research/training writes, and actual PNG matches compared with independent native_cell samples over the real rasters/city boundary. These engineering fixtures are never installed in the operational registry.
+
+Added five frontend interaction tests covering pinned payloads and zero/categories, an independent map pane/legend, unchanged point/regular overlay, edits/clear/mode cancellation, late responses/images, range validation, no matches, image failures, release mismatch and timeout recovery. Fresh Flask page/static checks pass with unique IDs and no nested forms. A real seven-factor query returned 249074 matching map pixels and excluded 28598 pixels missing selected data for the stated test constraints; these are display-grid counts, not land area, crop/model metrics or training labels.
+
+Browser review was blocked when Computer Use could not verify the Windows browser URL during navigation. No rendered filter-panel/mobile screenshot pass is claimed. Manual follow-up: restart Flask, hard-refresh, open Filter search, verify all factor controls, apply/clear numeric and category combinations, inspect pink matches/legend against outlines, change inputs during requests, switch modes, and check compact widths. Highlight samples are approximate visual coverage and do not replace point extraction at a chosen location.
+
+## 2026-11-04 - Soil profile card layout
+
+Passed assessment.js syntax and all 25 existing frontend tests, including seven-factor rendering, retained zero values, escaping and modal interactions. git diff --check passes with existing unrelated line-ending warnings. Fresh Flask Assess and changed stylesheet/script responses return 200. No new browser visual pass, markup-only test or full backend/GIS rerun was performed. Manual follow-up: check equal default desktop card heights, pH/texture side by side, full-width drainage, wrapped missing reasons and expandable source details.
+
+## 2026-11-04 - Lower mobile/tablet selected card
+
+All 25 existing frontend interaction tests pass; git diff --check passes with existing unrelated line-ending warnings. Flask serves the updated floating stylesheet successfully. The change only reduces responsive bottom spacing and reserves horizontal room for the right controls. No new markup-only tests or backend/GIS rerun were added. The supplied screenshot guided the correction; this pass did not include a fresh browser/device visual check. Manual check: at tablet and phone widths, confirm the card sits above Legend near the bottom and remains left of target/zoom, with profile/recommend/cancel actions reachable.
+
+## 2026-11-04 - Compact modal layout checks
+
+Passed: 25 existing frontend interaction tests, assessment.js syntax, 10 tests from test_app.py, fresh Assess/template and changed asset HTTP 200 responses, unique HTML IDs, and git diff --check. No new markup-only tests were added. No environmental extraction, model or API behavior changed, so the full GIS suite was not repeated.
+
+Chrome screenshot review: default real profile at Culian (6.99394, 126.17386) shows all seven available factors, three group cards, closed source disclosures and the action button together without a scrollbar in narrow and maximized desktop windows. Recommendation cards were changed to the same three-column compact pattern but were not visually verified: user input was detected and the browser entered DevTools, so automation stopped interacting. Physical mobile, enlarged text, missing-factor layout and expanded disclosures remain manual layout checks. These retain overflow scrolling; no universal no-scroll claim is made.
+
+## 2026-11-04 - Dialog and floating-control revision
+
+- Passed: all 25 Node frontend tests. Added coverage for independent modal routing, pinned-profile reuse, Escape/focus return, closing/aborting pending recommendations without late continuation, verified GPS labels/coordinates/accuracy, and the clock ticking in Philippine time with visibility catch-up. Updated former stepper assertions to direct dialog/cache behavior.
+- Passed: all 42 Python backend tests, including actual GIS extraction and service regressions. Both changed JavaScript files pass node --check. CI also syntax-checks live-clock.js.
+- Passed: fresh Flask page/static responses (200), unique HTML IDs and the two expected dialog elements.
+- Partial visual review: Chrome narrow desktop showed the live clock, removed bottom notice, stationary white open legend, notification and selected card. Inspection led to a CSS correction for target/zoom stacking and extra narrow-screen card clearance. Computer Use then stopped because it could not confidently determine the Windows browser URL; the final CSS adjustment and open dialogs were not visually rechecked. No physical mobile, actual geolocation permission/accuracy, or native dialog keyboard-traversal pass is claimed.
+
+Manual follow-up after restarting Flask: open/close Legend and confirm its button stays at bottom left; check both corner controls against the card at desktop and phone widths; open Profile from the card and Recommendations from the green button; test close/Escape and retry after service failure; grant GPS permission manually and compare the reported accuracy/name/coordinates. Source rasters retain their documented periods even while the header clock ticks.
+
+## 2026-11-04 - Centered-card layout verification
+
+- Existing frontend suite: 21 passed, 0 failures. Covers selection clearing, direct Recommend Crops sequencing/pinning/stale guards, disabled outside-city actions, legend toggling, provider changes and the existing map controls.
+- assessment.js syntax: passed.
+- Fresh Flask smoke check: Assess and map-floating.css both return HTTP 200; each floating legend, selection and notification ID occurs exactly once.
+- Chrome visual check: maximized desktop and a narrower desktop window, with a real outside-city notification after selecting the engineering test coordinate (0,0). Confirmed the new compact bottom-center card, separate notification and scrollable legend. The actual outside-city result keeps Recommend Crops disabled.
+- Location/zoom controls: the first narrow review found overlap with the selection card; a shared selection clearance was added and checked in the final layout.
+
+The running normal Flask server cached the previous Jinja template, so review used a fresh local process on port 5051. The review server was stopped afterward. Restart the normal server before reviewing its updated template. No new low-impact markup tests were added; the backend/GIS suite was not repeated for this layout-only revision. Physical mobile, mobile emulation, open data-panel layouts and all browsers were not visually checked in this pass. The current frontend checks and desktop visual review are not new scientific or model-validation evidence.
+
+## 2026-11-04 - Render preparation and compact-checkout verification
+
+| Check | Observed result |
+| --- | --- |
+| Updated deployment bundle | 81 checksums verified; 82 required files including sums; 19.87 MiB |
+| Full local Python suite | 40 passed, 0 failures, 51.079 seconds before the final two index-preflight cases were added |
+| Deployment validator suite | 6 passed, including the final two index-preflight cases; current backend inventory totals 42 cases |
+| Index safety cases | A complete staged fixture passes; a forced ignored staged fixture fails; both leave their temporary test index bytes unchanged |
+| Full local frontend suite | 21 passed; both JavaScript syntax checks passed |
+| Compact source checkout preview | About 20.8 MiB with all checksum-listed data and source/test/docs; historical binary kit and excluded local files absent |
+| Preview Python suite | 25 passed, 15 optional historical-input cases skipped, 0 failures, 40.065 seconds (before final two index cases) |
+| Preview frontend suite | 21 passed, 0 failures |
+| Actual source index preflight | Intentionally blocked: new config files not staged; separately detected 96 ignored files still staged. No index mutation performed. |
+
+The compact preview used the same Windows Python with a different source directory and fresh registry/cache; it is not a Linux/Gunicorn/Render test. CI is prepared to install the deployment requirements and run the real current-data suite on Ubuntu after publication. The historical kit tests are explicitly optional in a checkout without their binary source inputs. The updated package, actual extraction, all seven overlays, missing-data/model-pending handling and real HTTP startup remain tested in the preview.
+
+Four new asset cases reject missing/modified/escaping/unverified assets and preserve the complete checksum bundle. Two additional Git cases test successful preflight and ignored-staged-file rejection without writing the inspected index. All fixtures are isolated temporary engineering inputs.
+
+Render Blueprint fields, Python pinning and auto-deploy behavior were checked against current official documentation. No cloud Blueprint validation, remote Actions execution, Gunicorn execution on Windows, cloud memory benchmark, public deployment or new live browser pass is claimed. Refresh staging and obtain a green first Linux Actions run before creating the demo service.
+
 ## 2026-11-04 - Manuscript acceptance gaps reviewed
 
 This audit used the actual code, source inventory, read-only registry counts, complete relevant manuscript pages and rendered flowchart/mockup/appendix pages. No code behavior changed, so the existing regression suite was not repeated merely for a documentation review. Existing software-test passes remain separate from agricultural validation, ML evaluation and intended-user acceptance.

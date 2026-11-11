@@ -1,5 +1,57 @@
 # Feature register — app/design 0.3.0
 
+## 2026-11-04 - Visible header date and time
+
+The header now shows the current Philippine date beside the ticking time, with the label Date & time. On phones the date and time stack compactly; both remain visible. The date changes automatically at Philippine midnight and catches up when the page becomes visible.
+
+## 2026-11-04 - Coordinate selection in the main search bar
+
+Removed Latitude, Longitude and Select coordinates from Filter search. The main search field now accepts place names or decimal coordinates in (latitude, longitude) order, for example (6.955, 126.216); plain latitude, longitude also works. Valid pairs select/center the point and use the existing pinned-release city check. Invalid/out-of-range pairs show a format error without replacing the selection. Coordinate queries bypass external place search, and older place requests cannot revive stale suggestions.
+
+## 2026-11-04 - Multiple legend choices and custom ranges
+
+Environmental filters now use dropdowns with checkboxes for multiple available legend ranges/categories, including multiple drainage and texture classes. Numeric filters also retain editable custom minimum/maximum fields without number spinners and an Add custom range action. Equal custom limits select a specific value; either limit may be left blank. Any value clears that factor; Clear resets all choices and extra rows.
+
+Choices within a factor combine with OR, while different factors combine with AND. Legend dropdowns come from registered breaks/labels or observed category legend entries, excluding No Data. Their exact source precision is preserved. Custom limits remain inclusive; missing selected values remain excluded. Existing highlight cancellation, pinning and model separation remain in place.
+
+## 2026-11-04 - Environmental Filter search
+
+Renamed Selection tools to Filter search. Below Select coordinates, the panel now offers inclusive minimum/maximum fields for rainfall, temperature, elevation, slope and pH, plus registered texture and drainage category selectors. Blank controls are unrestricted; all selected conditions combine with AND. Highlight matches draws a pink layer inside the validated Mati boundary and adds a legend entry. Clear resets filters/highlights while preserving the selected point and regular factor overlay. Inputs use the current pinned release and source periods.
+
+Filtering samples native containing cells at shared map-pixel centers without interpolation. Missing or unmapped selected values are excluded; zero remains valid. Highlights and pixel counts are visual samples, not farm boundaries, area estimates, suitability criteria, recommendations or training data. Real-data mode is required. Editing controls, clearing or switching data mode cancels pending work and rejects late responses/images. Empty results, invalid ranges, service errors, timeouts and image failures have explicit feedback.
+
+## 2026-11-04 - Aligned environmental profile cards
+
+Soil pH and Soil texture now share the first row of the Soil card, with drainage spanning the row below. All three desktop factor cards share equal height, with source disclosures aligned along their bottom edges. Values, units and missing reasons remain visible and wrap when needed.
+
+## 2026-11-04 - Lower mobile/tablet selection card
+
+Selected Location now sits nearer the map bottom at mobile/tablet widths instead of being lifted toward the middle. A reserved right-side lane keeps it beside the target/zoom controls, with the Legend toggle below it. Profile, recommendation and cancellation actions are preserved.
+
+## 2026-11-04 - Compact profile and recommendation modals
+
+Both dialogs now use a wider, denser desktop layout. Environmental Profile presents Climate, Terrain and Soil side by side, with all seven values, units and missing reasons retained. Crop Recommendations presents the three crops side by side. Smaller padding, shared status badges, shorter introductory copy and removal of repeated summary disclaimers reduce vertical height. Source/version disclosures remain available and closed initially. Small screens, enlarged text and expanded details can scroll rather than clip content.
+
+## 2026-11-04 - Corner controls, separate dialogs and live clock
+
+The white Legend button stays at the bottom left when opened or closed; its enabled-by-default content expands above it. Search/status messages constrain the legend height. The bottom real-overlay/model-pending notice is removed. An icon-only target and the zoom controls share the bottom-right corner. Narrow layouts reserve vertical space for the centered selected card.
+
+The selected card opens an Environmental Profile dialog; its green Recommend Crops action opens a separate Crop Recommendations dialog without the previous numbered stage navigation. Profile extraction happens inside the recommendation workflow when needed, with one pinned environmental release. Closing a pending dialog cancels its request and rejects late responses. Retry actions, keyboard Escape, focus restoration, real missing-data reasons and the trained-model-unavailable state remain available.
+
+My Location requests a fresh high-accuracy browser position. The card shows coordinates and reported GPS accuracy, then the verified local boundary/ barangay label from /api/location. If validation fails, coordinates remain the location label; no street address or postal code is invented. The header now displays a Philippine-time clock ticking every second. This clock does not claim the source rasters are live observations.
+
+## 2026-11-04 - Compact centered Selected Location card
+
+Selected Location is now a compact horizontal card centered along the bottom of the map, following the supplied Google Maps reference. It keeps the actual location name, nullable postal code, compact coordinates, profile action, Recommend Crops and cancellation. A standalone selection dock replaces the previous shared legend/card stack.
+
+Search, notification and legend now occupy an independent left column. Search and notification take their natural height; the remaining space constrains the scrollable legend, so it cannot grow behind the notification. Selection clearance keeps the legend and location/zoom controls above the card. Existing legend toggling, point validation and recommendation-readiness behavior are retained.
+
+## 2026-11-04 - Continuous-development deployment preparation
+
+Prepared a free Render demo Blueprint, separate Gunicorn deployment requirements, Python 3.14.3 pin, Linux GitHub Actions checks, a read-only source/checksum/index preflight and an illustrated-by-steps development guide in DEVELOP_AND_DEPLOY.md. The planned workflow is local development -> development branch -> tested pull request to main -> Render deployment after checks pass.
+
+Ignore rules exclude local generated files and unlisted archive/GeoJSON duplicates while preserving every active checksum-listed source file. A compact checkout preview retained all 81 checksums and about 20.8 MiB including source, documentation and tests. Publishing and provisioning have not occurred; the current staged selection still needs the user's first-commit cleanup. Model training/inference, approved criteria and durable hosted storage remain outside this preparation.
+
 ## 2026-11-04 - Manuscript requirement audit
 
 The supplied 81-page manuscript has now been reviewed against the actual code and live registry. See [the detailed gap review](MANUSCRIPT_GAP_ANALYSIS.md) for printed-page references and evidence. The GIS foundation is implemented; reviewed operational matrices/crosswalks, research dataset generation, EDA, spatial partitions, RF/SVM/Gradient Boosting development per crop, selected-model inference, real criteria explanations, authenticated administration and manuscript-level evaluation/deployment remain incomplete.

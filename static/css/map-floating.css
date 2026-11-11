@@ -1,0 +1,265 @@
+/* Search and notifications constrain the legend above its stationary corner button. */
+
+.map-left-dock {
+  position: absolute;
+  top: 20px;
+  left: 22px;
+  bottom: 22px;
+  width: 370px;
+  max-width: calc(100% - 110px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  z-index: 500;
+  pointer-events: none;
+}
+.map-left-dock .map-search {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  max-width: 100%;
+  flex: none;
+  z-index: auto;
+  pointer-events: auto;
+}
+.map-left-dock .map-message {
+  position: static;
+  max-width: 100%;
+  margin: 0;
+  flex: none;
+  pointer-events: auto;
+}
+.map-legend-dock {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  min-height: 0;
+  overflow: hidden;
+}
+.map-legend-dock .legend-control {
+  width: 220px;
+  max-width: 100%;
+  max-height: 100%;
+  min-height: 0;
+  pointer-events: none;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  gap: 8px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.map-legend-dock .legend-toggle {
+  pointer-events: auto;
+  width: 130px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  box-shadow: var(--shadow);
+  background: #fff;
+  color: var(--green);
+}
+.map-legend-dock .legend-toggle:hover { background: #f5f8f1; }
+.map-legend-dock .map-legend {
+  pointer-events: auto;
+  position: static;
+  inset: auto;
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: 260px;
+  max-width: none;
+  overflow: auto;
+  padding: 12px;
+  width: 100%;
+  border-radius: 11px;
+  box-shadow: var(--shadow);
+}
+
+.selection-dock {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 22px;
+  display: flex;
+  justify-content: center;
+  padding: 0 18px;
+  z-index: 510;
+  pointer-events: none;
+  transition: right .25s var(--ease);
+}
+.map-workspace .selection-dock .location-card {
+  position: relative;
+  inset: auto;
+  display: flex;
+  align-items: center;
+  width: 520px;
+  max-width: 100%;
+  min-height: 110px;
+  border-radius: 14px;
+  pointer-events: auto;
+}
+.selection-dock .location-card-content {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+  padding: 14px;
+  gap: 12px;
+  align-items: center;
+  border-radius: 14px;
+}
+.selection-dock .location-card-content > span:last-child {
+  flex: 1;
+  min-width: 0;
+  padding-right: 0;
+}
+.selection-dock .location-card-icon { width: 54px; height: 66px; border-radius: 10px; }
+.selection-dock .location-card-content .eyebrow { font-size: 8px; line-height: 1.2; margin-bottom: 3px; }
+.selection-dock .location-card-content strong {
+  font-size: 17px;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.selection-dock .place-postcode { margin-top: 2px; font-size: 11px; line-height: 1.35; }
+.selection-dock .place-coordinates { margin-top: 4px; font-size: 10px; line-height: 1.4; }
+.selection-dock .location-card-action { padding-top: 4px; font-size: 10px; line-height: 1.4; gap: 7px; }
+.selection-dock .location-card-content:hover .location-card-action { gap: 11px; }
+.selection-dock .location-card-close { top: 7px; right: 7px; width: 24px; height: 24px; }
+.selection-dock .location-card-actions { flex: none; padding: 25px 16px 13px 0; }
+.selection-dock .location-card-actions .btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 9px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.selection-dock .location-card-actions .icon { width: 16px; height: 16px; }
+.map-workspace .map-location-controls { right: 20px; bottom: 22px; gap: 10px; display: flex; flex-direction: column; align-items: center; }
+.map-workspace .my-location { width: 46px; padding: 0; }
+.map-workspace #my-location { order: -1; }
+.selection-dock .place-accuracy { display: block; margin-top: 2px; font-size: 9px; color: var(--muted); }
+
+.map-workspace .selection-tools { width: 350px; }
+.environment-filter-form { margin: 0 0 16px; }
+.environment-filter-form h3 { font-size: 15px; margin: 0; }
+.environment-filter-form fieldset { min-width: 0; }
+.filter-factor { border: 0; padding: 10px 0; margin: 0; }
+.filter-factor legend { float: none; font-size: 12px; font-weight: 600; margin-bottom: 2px; width: auto; }
+.filter-factor small { display: block; font-size: 10px; color: var(--muted); margin-bottom: 6px; }
+.filter-choice-menu { padding: 0; margin: 4px 0 8px; border: 0; }
+.filter-choice-menu > summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; list-style: none; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font-size: 12px; cursor: pointer; }
+.filter-choice-menu > summary::-webkit-details-marker { display: none; }
+.filter-choice-menu > summary::after { content: ''; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); flex: none; }
+.filter-choice-menu[open] > summary::after { transform: rotate(225deg); }
+.filter-choice-options { max-height: 240px; overflow: auto; margin-top: 5px; padding: 5px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.environment-filter-form .filter-choice { display: flex; align-items: center; gap: 8px; min-height: 40px; margin: 0; padding: 9px 5px; font-size: 12px; cursor: pointer; }
+.filter-choice input { width: 16px; height: 16px; flex: none; accent-color: var(--green); }
+.filter-choice i { width: 11px; height: 11px; border: 1px solid #0002; border-radius: 3px; flex: none; }
+.filter-any, .filter-add-range { background: transparent; border: 0; padding: 8px 5px; text-align: left; color: var(--green); font-size: 11px; }
+.filter-any { width: 100%; border-bottom: 1px solid var(--line); }
+.filter-custom-range { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 28px; gap: 7px; align-items: end; margin-top: 7px; }
+.environment-filter-form .filter-custom-range label { margin: 0; font-size: 10px; }
+.filter-custom-range input { font-size: 12px; min-width: 0; width: 100%; }
+.filter-remove-range { height: 35px; width: 28px; border: 0; border-radius: 7px; background: #f1f5ec; color: var(--green); font-size: 18px; }
+.filter-remove-range:disabled, .filter-add-range:disabled { opacity: .4; cursor: default; }
+.filter-actions { display: flex; gap: 8px; margin-top: 10px; }
+.filter-actions .btn { padding: 9px 12px; font-size: 11px; }
+.environment-filter-form .error { color: #a54332; }
+.filter-match-key { display: inline-block; width: 12px; height: 12px; background: #d5267a; border-radius: 3px; }
+
+.assessment-modal {
+  width: min(960px, calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 40px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #fafcf8;
+  color: var(--ink);
+  box-shadow: 0 20px 70px #14392340;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.assessment-modal::backdrop { background: #152e2466; backdrop-filter: blur(3px); }
+.assessment-modal .modal-body { padding: 18px; }
+.assessment-modal-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.assessment-modal-header .eyebrow { margin-bottom: 3px; }
+.assessment-modal-header h2 { font-size: 21px; margin: 0; }
+.assessment-modal .selected-context { font-size: 12px; overflow-wrap: anywhere; margin: 8px 0; }
+.assessment-modal .profile-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+.assessment-modal .modal-note { color: var(--muted); font-size: 12px; margin: 8px 0; }
+.assessment-modal #profile-content { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: stretch; }
+.assessment-modal .profile-completeness, .assessment-modal #profile-content > .message { grid-column: 1 / -1; margin: 0; }
+.assessment-modal .profile-completeness { font-size: 12px; color: var(--muted); }
+.assessment-modal .factor-group { padding: 14px; margin: 0; min-width: 0; display: flex; flex-direction: column; }
+.assessment-modal .factor-group h3 { font-size: 15px; margin-bottom: 10px; }
+.assessment-modal .factor-grid { grid-template-columns: 1fr; gap: 10px; }
+.assessment-modal .factor-grid > div { min-width: 0; }
+.assessment-modal .factor-group-soil .factor-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
+.assessment-modal [data-factor="ph"] { grid-column: 1; grid-row: 1; }
+.assessment-modal [data-factor="texture"] { grid-column: 2; grid-row: 1; }
+.assessment-modal [data-factor="drainage"] { grid-column: 1 / -1; grid-row: 2; }
+.assessment-modal [data-factor="texture"] .factor-value,
+.assessment-modal [data-factor="drainage"] .factor-value { font-size: 16px; overflow-wrap: anywhere; }
+.assessment-modal .factor-group > details { margin-top: auto; padding-top: 10px; }
+.assessment-modal .factor-group .factor-grid { margin-bottom: 10px; }
+.assessment-modal .factor-label { margin-bottom: 2px; }
+.assessment-modal .factor-value { font-size: 19px; line-height: 1.3; overflow-wrap: anywhere; }
+.assessment-modal .factor-unit { overflow-wrap: anywhere; margin-top: 2px; line-height: 1.4; }
+.assessment-modal .crop-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: start; }
+.assessment-modal .result-card { padding: 14px; min-width: 0; }
+.assessment-modal .result-card h3 { font-size: 17px; }
+.assessment-modal .scientific { margin-bottom: 6px; }
+.assessment-modal .result-card > p { min-height: 0; margin-bottom: 0; line-height: 1.5; }
+.assessment-modal .result-card .status-badge { min-height: 0; margin: 8px 0; padding: 6px 8px; }
+.assessment-modal .result-summary { padding: 12px 14px; margin: 10px 0; }
+.assessment-modal .result-summary h3 { font-size: 17px; margin-bottom: 4px; }
+.assessment-modal .result-summary h3:only-child { margin: 0; }
+.assessment-modal .results-warning { margin: 8px 0; padding: 9px 12px; font-size: 12px; }
+.assessment-modal .action-row { flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.assessment-modal .btn { padding: 8px 12px; }
+.assessment-modal details { overflow-wrap: anywhere; padding: 8px 0 0; margin-top: 10px; }
+.assessment-modal details > p { margin: 8px 0 0; }
+.assessment-modal .message { margin: 8px 0; padding: 10px 12px; font-size: 12px; }
+
+@media (max-width: 1100px) {
+  /* Keep the card low, above Legend, with a clear lane for the right controls. */
+  .selection-dock { bottom: 82px; padding: 0 84px 0 18px; }
+  .has-selection .map-legend { margin-bottom: 160px; }
+}
+@media (max-width: 650px) {
+  .filter-custom-range input { font-size: 16px; }
+  .map-left-dock { top: 14px; left: 14px; bottom: 22px; width: 360px; max-width: calc(100% - 82px); gap: 9px; }
+  .map-legend-dock .legend-control { width: 200px; }
+  .map-legend-dock .legend-toggle { width: 120px; min-height: 41px; }
+  .map-workspace .map-location-controls { right: 14px; bottom: 22px; }
+  .map-workspace .my-location { width: 41px; }
+  .selection-dock { padding: 0 68px 0 14px; }
+  .selection-dock .location-card-content { padding: 12px; gap: 10px; }
+  .selection-dock .location-card-icon { width: 40px; height: 54px; }
+  .selection-dock .location-card-content strong { font-size: 16px; }
+  .selection-dock .place-postcode { font-size: 10px; }
+  .selection-dock .location-card-actions { padding: 25px 12px 12px 0; }
+  .selection-dock .location-card-actions .btn { padding: 9px 10px; font-size: 10px; }
+  .selection-dock .location-card-actions .icon { display: none; }
+  .assessment-modal { width: calc(100% - 20px); max-height: calc(100dvh - 24px); border-radius: 16px; }
+  .assessment-modal .modal-body { padding: 14px; }
+  .assessment-modal-header h2 { font-size: 20px; }
+  .assessment-modal #profile-content, .assessment-modal .crop-grid { grid-template-columns: 1fr; }
+  .assessment-modal .factor-group { padding: 12px; }
+  .assessment-modal .factor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .assessment-modal .factor-value { font-size: 18px; }
+  .assessment-modal .btn { font-size: 12px; }
+}
+@media (max-width: 380px) {
+  .selection-dock .location-card-icon { display: none; }
+}
