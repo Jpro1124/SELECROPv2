@@ -1,5 +1,22 @@
 # Verification — app/design 0.3.0
 
+## 2026-11-12 - Organization and recoverable cleanup verification
+
+Baseline: all 52 existing backend/GIS tests and all 35 frontend checks passed before source moves. A temporary harness captured original hashes and responses using a copied SQLite database and a disposable display cache; guest/live-state writes were avoided.
+
+After organization:
+
+- `python -m unittest discover -s tests -v`: all 57 tests passed, no skips (52 retained plus five CLI/nested-deployment regressions). This includes actual old/current GIS packages, fresh-database imports, overlays, filters, historical release pinning, missing values/zeros, explicit production blocking and a real local HTTP startup check.
+- `node --test tests/frontend/frontend.test.cjs`: all 35 interaction/clock/navigation checks passed. Syntax checks for assessment.js, navigation.js and live-clock.js passed.
+- All 124 original protected files have identical SHA256 fingerprints: existing data-tree files, six templates, static assets, supplied logo and live SQLite database. Four new crop-requirements READMEs are allowed additions; no protected source file was replaced or moved.
+- All 47 normalized HTTP response fingerprints matched before/after, including all pages, static/logo assets, layer/source/boundary/criteria metadata, reference-point location/profile/assessment responses, mock/error cases, one environmental filter and all seven overlay PNGs. Only random `request_id` fields were excluded. All 18 URL/method pairs and four CLI command names match. Internal blueprint endpoint names are intentionally namespaced; the template logo endpoint remains compatible.
+- Added CLI regressions exercise import-environment, import-draft-criteria, activate-environment and build-displays with disposable/mocked engineering inputs, including registry injection and pinned display release. The fifth regression verifies recursive inclusion of nested Python runtime modules in deployment inventory.
+- `python -m scripts.check_deployment`: passed all 81 package hashes, 82 required files, 19.87 MiB. The optional `--check-index` gate correctly fails while 25 newly located runtime modules are unstaged; no source staging/unstaging or Git index change was performed. Any earlier ignored-but-tracked items also remain an operator review concern. This is a Git packaging prerequisite, not a local runtime failure.
+- Python compilation, `git diff --check`, and trailing-whitespace inspection of new/reorganized source/docs passed. Existing Git line-ending conversion warnings are informational.
+- All 92 quarantine files match INVENTORY.json after moving. Original paths are clear, destinations remain inside the workspace, review payload is ignored by Git, and no permanent deletions occurred.
+
+See `reorganization_verification.json` for the captured before/after hashes and contract counts; local detailed snapshots/harness remain in ignored `tmp/reorganization/`. The review folder includes restore instructions. Templates/CSS/JavaScript/icons/logo bytes and rendered page bodies are unchanged; no new browser/device, live Photon/CDN, agricultural approval, training, performance benchmark or deployment is claimed. Existing Flask processes require restart to load the new source modules. No live release/criteria/model activation occurred.
+
 ## 2026-11-04 - Date and time header
 
 All 35 frontend tests pass. The clock regression now verifies visible date/year, Philippine time, per-second ticking, visibility catch-up and the date changing at local midnight. live-clock.js syntax and git diff --check pass. Fresh Flask pages and clock assets return 200 with the expected date/time nodes. No new browser/device visual pass or unrelated backend rerun was performed.

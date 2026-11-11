@@ -1,8 +1,0 @@
-57  
-Dataset versions, preprocessing procedures, crop-matrix versions, and trained models 
-will also be documented to support traceability and system maintenance. 
-Based on the availability and compatibility of the proposed hardware, software, 
-datasets, and development tools, SELECROP is technically feasible within the project 
-scope. Its feasibility remains dependent on completing the required data preparation, 
-agricultural validation of the working crop -requirement matrix, technical testing, and 
-reliable internet access for the web-based features. 

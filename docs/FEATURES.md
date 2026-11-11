@@ -1,5 +1,10 @@
 # Feature register — app/design 0.3.0
 
+## 2026-11-12 - Package organization and reversible review folder
+
+Separated Flask configuration, command registration, route blueprints, services, shared validation/errors, SQLite access and data import. Moved existing tests into backend/frontend folders and updated CI/active commands. Added recursive nested-Python deployment inventory and management-command regressions. Templates, CSS, JavaScript, icons, logo, public URL/method contracts and source GIS retain their existing bytes/behavior. New crop-requirements and research folders are documented scaffolding only. Added SYSTEM_OVERVIEW, SYSTEM_FLOW and FOLDER_GUIDE. Moved 92 local manuscript/outer-archive artifacts into review_trash with per-file hashes and restore guidance; no permanent deletion or scientific release activation. See TESTING.md for verification.
+
+
 ## 2026-11-04 - Visible header date and time
 
 The header now shows the current Philippine date beside the ticking time, with the label Date & time. On phones the date and time stack compactly; both remain visible. The date changes automatically at Philippine midnight and catches up when the page becomes visible.

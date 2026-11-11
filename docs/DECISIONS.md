@@ -1,5 +1,10 @@
 # Decisions
 
+## 2026-11-12 - Organize source without migrating scientific data or live state
+
+Use focused packages rather than one large factory and flat module collection. Keep existing service method contracts, public URLs, entry points, error/result semantics, release pinning and explicit production blocking. Preserve GIS files, package structure, historical paths and the live database; no schema migration or release activation is needed. Keep current static assets at their existing paths to preserve presentation. Introduce research/criteria directories with honest README status only. Separate test types while preserving recursive discovery. Retain original historical documentation. Quarantine only named non-runtime local artifacts with checksum inventory; retain the original outer archive as a backup candidate and never equate folder placement with criterion/model approval. No staging, commit, push, merge or publication is part of this change.
+
+
 ## 2026-11-04 - Display the calendar date alongside time
 
 Add a visible Philippine calendar date to the existing clock rather than leave it only in the tooltip. Recompute from the same Date each tick so date/time remain consistent across midnight. Retain a text fallback for cached templates without the new child spans. This is a header presentation change and does not imply live environmental data.

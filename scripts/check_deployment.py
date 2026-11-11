@@ -59,6 +59,18 @@ def verify_index(project, required):
                          "List them with: git ls-files -ci --exclude-standard")
 
 
+def required_project_files(project):
+    """Include nested application packages when checking a deployable checkout."""
+    project = Path(project)
+    files = {project / name for name in ("app.py", "requirements.txt", "requirements-render.txt", "render.yaml",
+                                         ".python-version", ".github/workflows/checks.yml", "scripts/check_deployment.py",
+                                         "selecrop_logo-removebg-preview.png")}
+    files.update((project / "selecrop").rglob("*.py"))
+    for folder in ("static", "templates"):
+        files.update(path for path in (project / folder).rglob("*") if path.is_file())
+    return files
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check-index", action="store_true", help="Also inspect staged/tracked files without changing Git")
@@ -68,13 +80,7 @@ def main():
     try:
         required, report = verify_bundle(DEFAULT_ENVIRONMENT_MANIFEST)
         if args.check_index:
-            files = {project / name for name in ("app.py", "requirements.txt", "requirements-render.txt", "render.yaml",
-                                                 ".python-version", ".github/workflows/checks.yml", "scripts/check_deployment.py",
-                                                 "selecrop_logo-removebg-preview.png")}
-            files.update((project / "selecrop").glob("*.py"))
-            for folder in ("static", "templates"):
-                files.update(path for path in (project / folder).rglob("*") if path.is_file())
-            verify_index(project, required | files)
+            verify_index(project, required | required_project_files(project))
             report["git_index"] = "ready"
         print(json.dumps(report, indent=2))
     except (OSError, ValueError, subprocess.CalledProcessError) as error:

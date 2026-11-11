@@ -1,6 +1,0 @@
-69  
-  
- 
-Figure 13. Flowchart of the Proposed System  
- Figure 3.5 presents the operational flow of SELECROP for public users. The 
-process begins when a user accesses the system without logging in and selects a location 

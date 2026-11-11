@@ -1,5 +1,10 @@
 ﻿# API 1.1 — environmental integration
 
+## 2026-11-12 - Internal package organization
+
+HTTP URL/method pairs, API schemas, payloads, error contracts and release semantics are unchanged. Implementations now live in selecrop/routes/ and call per-app services. See FOLDER_GUIDE.md for Python import paths. The existing /brand/logo.png URL and logo template endpoint remain available.
+
+
 ## Filter search extension - multiple legend bins and custom ranges
 
 POST /api/filter-search now also accepts numeric conditions such as {"bins":[0,2],"ranges":[{"min":5.3,"max":5.35},{"min":5.5,"max":5.5}]}. Bin indices are zero-based in the pinned layer's display_breaks; the associated labels are in /api/layers. At least one bin or nonempty custom range is required; up to 32 custom ranges are allowed. Unavailable/invalid registered breaks fail explicitly. Numeric bin bounds are lower-inclusive/upper-exclusive, with the final upper bound included, matching the existing display renderer. Custom bounds remain inclusive, accept a single open side and retain zero.

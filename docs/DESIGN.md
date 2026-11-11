@@ -1,5 +1,10 @@
 # Design system 0.3.0
 
+## 2026-11-12 - Internal organization with stable public presentation
+
+The factory now wires per-app services and registers page/environment/recommendation/map blueprints. Routes obtain instances from current_app.extensions. Shared errors, coordinates and crop identifiers are independent of mocks; native GIS helpers stay reusable in gis.py. Real place search is independent of the legacy mock overlay-metadata helper. Draft-expression checking lives in criteria_service, distinct from criteria_import. Configuration keeps project-root paths and existing default mode/database/cache/manifest values. The root logo endpoint is retained for existing templates; internal blueprint endpoint names are namespaced. UI source files are unchanged. Review artifacts are outside runtime/import/research activation paths. See FOLDER_GUIDE.md for the exact move map.
+
+
 ## 2026-11-04 - Date and time header badge
 
 Replace Live clock with Date & time and display a short-month date including year beside the time. Keep the shared ISO datetime, full-date tooltip, Asia/Manila timezone and silent per-second updates. On widths up to 650px, stack date above time and hide only the label to preserve header space. Raster source periods remain independent of this browser clock.

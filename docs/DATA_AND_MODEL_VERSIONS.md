@@ -1,5 +1,10 @@
 ﻿# Data and model versions
 
+## 2026-11-12 - Organization only
+
+Source modules and tests were relocated; app/design and API identifiers, source hashes, active environmental release, live database bytes, criteria/model availability and supplied data structure are unchanged. No source re-import, database migration, agricultural review or model activation was performed. New research/crop_requirements folders contain instructions only. The loose outer archive is preserved at review_trash/2026-11-12/archives/; the source_zip receipt location in historical validation evidence remains historical.
+
+
 | Component | Identifier / status |
 | --- | --- |
 | App / design | 0.3.0 / 0.3.0 |

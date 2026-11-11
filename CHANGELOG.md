@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-11-12 - Organized source packages and recoverable cleanup
+
+- Extracted configuration, CLI registration and HTTP blueprints from the factory; grouped processing, SQLite and import code into packages.
+- Separated shared definitions from fictional providers; retained existing URLs, UI bytes, source data, database and scientific status.
+- Moved tests into backend/frontend directories, updated CI commands and made deployment inventory recursive.
+- Added management/deployment regression coverage and system/folder guides.
+- Added documented future research/criteria workspaces; moved 92 non-runtime artifacts into a checksum-inventoried review folder with restoration guidance.
+- No permanent deletion, model implementation, criterion approval, release activation, staging or publication.
+
+
 ## 2026-11-04 - Header date and time
 
 - Added the visible Philippine date alongside time and renamed Live clock to Date & time.

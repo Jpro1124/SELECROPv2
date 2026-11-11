@@ -39,4 +39,4 @@ jobs:
           node --check static/js/assessment.js
           node --check static/js/navigation.js
           node --check static/js/live-clock.js
-          node --test tests/frontend.test.cjs
+          node --test tests/frontend/frontend.test.cjs

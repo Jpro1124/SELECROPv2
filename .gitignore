@@ -13,6 +13,10 @@ data/boundaries/*.gpkg
 # Local research/reference files and generated review output.
 /tmp/
 /output/
+# Reversible local cleanup: keep its guide/inventory, exclude the reviewed payload.
+/review_trash/*
+!/review_trash/README.md
+!/review_trash/INVENTORY.json
 /SELECROP Manuscript.pdf
 /Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02-20261103T184721Z-1-001.zip
 

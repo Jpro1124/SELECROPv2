@@ -1,0 +1,650 @@
+{
+  "date": "2026-11-12",
+  "permanent_deletions": 0,
+  "files": [
+    {
+      "original": "tmp/pdfs/manuscript/page-001.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-001.txt",
+      "bytes": 542,
+      "sha256": "cec25554a21bfc4ffcdd0934f9af734ed74c0adb4b3a4ae23af44b082d7fe864",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-002.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-002.txt",
+      "bytes": 2890,
+      "sha256": "c3580b9cc4a56eaea9520360c7c6c0b17dda0ee0f747ca2390e6824762f1e6cf",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-003.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-003.txt",
+      "bytes": 395,
+      "sha256": "06e1a007519b3b264046778a82f05a310e61cc18f30a1fcf46d20531f1b79ce4",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-004.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-004.txt",
+      "bytes": 1015,
+      "sha256": "7f3e0dd8587758c22de037efb79deb55d759d3d87c564b68dc91ac1150c27027",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-005.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-005.txt",
+      "bytes": 1695,
+      "sha256": "0ceb068db5403b5fd2de32ecb738031bd1093ac1cdd8981b4a030cc691dc1c38",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-006.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-006.txt",
+      "bytes": 1827,
+      "sha256": "d985673d5636ede1cdf9c9e7157fce81c049268ab11be3b6f0543bd2a5b55c5b",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-007.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-007.txt",
+      "bytes": 1614,
+      "sha256": "27e11d9b5412983adac9ee66c339e06b771a11c8ed6695b045743a92f7247f3d",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-008.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-008.txt",
+      "bytes": 1332,
+      "sha256": "e6265f396b97de361646874c8d00e1a6ffa4bb91298357d2b71ac5734248dbf9",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-009.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-009.txt",
+      "bytes": 1646,
+      "sha256": "0dd8f86917f267236b9ac3e1f25d4c8f8e7df6a952d381aa5a6e077ce43673cb",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-010.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-010.txt",
+      "bytes": 1577,
+      "sha256": "bfefe1052fb180a82dd7de5a4cab75d56592c51deb162888a89077a8bd74a83b",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-011.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-011.txt",
+      "bytes": 1740,
+      "sha256": "244462be83cd9910660e22ca67eed13622dee7a1cfdd9e85ed44144dab0c1596",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-012.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-012.txt",
+      "bytes": 1655,
+      "sha256": "20aa7c673b99900d31a65839cfb49b404ba825cda1a25bff8c8b302e0c974179",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-013.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-013.txt",
+      "bytes": 1741,
+      "sha256": "8e55bec25b3f719d2117fe4b5ec81ce829a0a2f1312a577892b565e2d9d36ca8",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-014.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-014.txt",
+      "bytes": 744,
+      "sha256": "e45ba3b5bd3b1729098ae5c8dbc4b342416550896a1fc7b174d62ff0e1c0cc37",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-015.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-015.txt",
+      "bytes": 1929,
+      "sha256": "641ac7d3590e0f8a300d506b4f4e368aad9ea026e8b1ca4fc85b1b390a7e18af",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-016.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-016.txt",
+      "bytes": 1822,
+      "sha256": "30675fef191a8bf5a77d46cd28cc24dacffaaac18f48a853191f276bb80731f0",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-017.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-017.txt",
+      "bytes": 1139,
+      "sha256": "3282d67d304231ee13841c812a555dd53a454223da7c649148daab503cc0b931",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-018.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-018.txt",
+      "bytes": 1134,
+      "sha256": "6ab18f00862651eee091da69f5ad86ad27349dadee62c58c46e9d799e66cdb3b",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-019.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-019.txt",
+      "bytes": 1026,
+      "sha256": "56fcddbe4342993d2ee43c43297b2c6810cee80f6e3c3cf4c8eee32ca0421be7",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-020.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-020.txt",
+      "bytes": 74,
+      "sha256": "844dcd578cdeee21309fe8dbee9375fc1aea39c7f09028918ce5468fd35f29ab",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-021.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-021.txt",
+      "bytes": 1767,
+      "sha256": "9647a2c87fad4711c09eaa22c683e79b75dc5e59cfcad586b2289b3486f16bdd",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-022.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-022.txt",
+      "bytes": 1874,
+      "sha256": "adead09c079fdcad1cef7946b490875c8ddadbd24ecda2390e2f492eba856c01",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-023.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-023.txt",
+      "bytes": 1814,
+      "sha256": "d946d6641c5d734516edf047da278716ec0e249cd69f783d55b442b0dbaafd40",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-024.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-024.txt",
+      "bytes": 1988,
+      "sha256": "1bba7c1efe32fa61234723188f763b721d3018f45d97bb306f386d8856c4efe0",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-025.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-025.txt",
+      "bytes": 1934,
+      "sha256": "512d5300070ff454418e5434da452901c4d02167fc471f499d7ffbb9ab34a37c",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-026.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-026.txt",
+      "bytes": 1951,
+      "sha256": "6600b948610906484072950be579d1805fc79a2593874dc1d4255e9f445f826d",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-027.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-027.txt",
+      "bytes": 1882,
+      "sha256": "e8b62eedd994e0695c03b3d4d4a64fca2e4fd00a7c5e32d158c6f5980eb391f4",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-028.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-028.txt",
+      "bytes": 1824,
+      "sha256": "83a722f64744bd76ad7030e051d92624c4bd8f373ab3105735ba4262438d3213",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-029.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-029.txt",
+      "bytes": 1862,
+      "sha256": "44de56277891e812eab3704e6b52e3364c1618d0c75f081003de0b8694b07ef0",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-030.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-030.txt",
+      "bytes": 1923,
+      "sha256": "ce385d833ba181b09fa0089cde9187b5001f4552fca6a234156e385db7491df6",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-031.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-031.txt",
+      "bytes": 1771,
+      "sha256": "fe8ed0f76abd42787e0ac94401eaa730698125106136d8508cc0e07e90dff26f",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-032.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-032.txt",
+      "bytes": 1818,
+      "sha256": "c75d7f0253324e3b2d4d3ff091c22cc79bb29b200bb5b7c478f61ed45c9a79b5",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-033.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-033.txt",
+      "bytes": 1799,
+      "sha256": "3fc44c9f967d5edecc531d68206dba664f6edd70be0059a14a8b97f0dd99d02e",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-034.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-034.txt",
+      "bytes": 1741,
+      "sha256": "c519b8bd872a17fc287ddbd437edcb4a3db26bb2d937d485019d9448254c1bdd",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-035.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-035.txt",
+      "bytes": 1807,
+      "sha256": "a2ec55118d254b40629cf09423a122d88603761178bf6d416323d60309ee99cd",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-036.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-036.txt",
+      "bytes": 777,
+      "sha256": "dd60c5f7e1faf9071444266e566f152cfca2ea8c8c9fdd0d2a344684a0ea1131",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-037.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-037.txt",
+      "bytes": 1317,
+      "sha256": "23606bdc2d38968a47f79a8049ebbe467284344735b634069846c367d2634c74",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-038.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-038.txt",
+      "bytes": 524,
+      "sha256": "4134bfe29e8d94c6ca0022abaee4d1dee9b42f74cd7fc987937e9ad2a3b75f20",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-039.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-039.txt",
+      "bytes": 939,
+      "sha256": "6ed654082dcde6a89be84675185b3f652cfe7e261c1ab9ef70115867990aea49",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-040.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-040.txt",
+      "bytes": 1466,
+      "sha256": "b88533eaebb6ab778aa25fbcca62d52c57d9a4e83531831c3a76ba771065a5e6",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-041.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-041.txt",
+      "bytes": 1299,
+      "sha256": "c4aa098e9a6a85a234afb6184e6fe5665ea66ceca2a0eeb52e6e09d6b5a45937",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-042.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-042.txt",
+      "bytes": 770,
+      "sha256": "0457e6df669efe01e5cd925b51e91cd6970a244fea9dd37e19603e658b64a0cb",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-043.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-043.txt",
+      "bytes": 1444,
+      "sha256": "e802b4139cfb65341c342a1fd40c3ece4c6d07ec455069530d4316622e94f59e",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-044.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-044.txt",
+      "bytes": 816,
+      "sha256": "8b3c7f2b6d78ee4c7c0acf16bc5c65dfb5adfb03b842731c2adc9c2aee2ba078",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-045.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-045.txt",
+      "bytes": 1679,
+      "sha256": "3e7b64e706ded6413b270b1496607b30a6606460f4e434e1479c1a408d7b94f9",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-046.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-046.txt",
+      "bytes": 1319,
+      "sha256": "a31e2c69d5febadeedd9d3cf6e1188f27b73bbee24a04c6f07e93126c12e5259",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-047.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-047.txt",
+      "bytes": 1560,
+      "sha256": "3dae01fea2cd7d2e3eb5ed3a9a8948f96835c3e75a70bc775060cceb00dea6bf",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-048.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-048.txt",
+      "bytes": 1607,
+      "sha256": "1e592f1f03974f9d9e174b664099d6b5ab8b8d701c6f88430fe26bf00d5304b1",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-049.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-049.txt",
+      "bytes": 1850,
+      "sha256": "4e77371acb96c70bf52554db1e4ee230c6bd3d6578f6051bda804530cceaa3a0",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-050.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-050.txt",
+      "bytes": 1432,
+      "sha256": "7496b1214e61cb90abbed26426ddcec42852c98d332a5acf2a867148697a550b",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-051.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-051.txt",
+      "bytes": 563,
+      "sha256": "779076681e53f1ea121aa509d423344ba4fbe6556a6775a1e5eaec44809bf38b",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-052.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-052.txt",
+      "bytes": 1601,
+      "sha256": "84ca77ac8d9b35cadd7b66c08845cbcae7c5f441ec8d7a3d3318feeeca3adcdb",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-053.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-053.txt",
+      "bytes": 1707,
+      "sha256": "781c66ffaab0c683739dd2c2a7b05dffde5953522e41dd08996dbec91990681d",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-054.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-054.txt",
+      "bytes": 1663,
+      "sha256": "38a6c5ce8e7ce687761a20421f96c828efc6433dad086eed654a89a839caa3db",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-055.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-055.txt",
+      "bytes": 1694,
+      "sha256": "c2528a644ea1709e9a13251087236f4aa45bf4ff23c740b3059c5bec4f32c777",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-056.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-056.txt",
+      "bytes": 1930,
+      "sha256": "d2d7d168a6cec1b5daa1dfb9ec97834359c30f25b7071f057e3ddc4b0b45bfb5",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-057.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-057.txt",
+      "bytes": 1696,
+      "sha256": "52de1e7c2194dc8c60aaf174877c3d6b64e8c62ce983197ebfc2f4bbd8fa11dd",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-058.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-058.txt",
+      "bytes": 1698,
+      "sha256": "af571906d1a1a83501f262585b935d4a3896d22dcfeb4fd53fb01127c1b3313b",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-059.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-059.txt",
+      "bytes": 1928,
+      "sha256": "7afa447575ea1a81ce275dffaa8010fd61cda7f3d1877fcac8425d4a269c177d",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-060.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-060.txt",
+      "bytes": 1928,
+      "sha256": "4b3576b10c483a17391515eda8ab029c5ead5b5ffc03b6533d94bb014df8019b",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-061.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-061.txt",
+      "bytes": 567,
+      "sha256": "f2701d7888c819e2a021402bb23b26f49752e7cb500c2d543ef1891022b65b97",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-062.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-062.txt",
+      "bytes": 94,
+      "sha256": "8d3a4f50682704bc7b63415aeb6e9529be2735ed32422f0f18f8fc4af1c8221b",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-063.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-063.txt",
+      "bytes": 60,
+      "sha256": "37f58ed616f2e2f65f08749aee232a6c2c147d805170fa4bc2d8e114ec27e429",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-064.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-064.txt",
+      "bytes": 1707,
+      "sha256": "ffd4260de0bbafe79486d4361f781684a0344f2b5a12a20e10b5c31671a57577",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-065.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-065.txt",
+      "bytes": 1158,
+      "sha256": "c85e87b45539000b194cfabe0eb493676ca7e74503660e99fee74eef7c67098f",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-066.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-066.txt",
+      "bytes": 667,
+      "sha256": "2243e7a13217bc67a3c9d2d5005eabab7ae03b578bf958010c4f10d367444886",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-067.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-067.txt",
+      "bytes": 1286,
+      "sha256": "ef99969d2060d09261dd30bab417cc9280d739e6df9c8a2ac14d4e8ee2e5067d",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-068.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-068.txt",
+      "bytes": 1125,
+      "sha256": "253a683953256ab7acea5fdc54fa71a1557da715c4b425718b56c6f8eadc8ab1",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-069.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-069.txt",
+      "bytes": 1364,
+      "sha256": "34ba861b9934c2381f0498f9e22d3a3f4feea88fd0255651fff2a85bbec2e83a",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-070.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-070.txt",
+      "bytes": 1429,
+      "sha256": "7f1f26e34eca21ce9384da95f147c3a280c4e67fc41ddd4cad2dd00bdd444933",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-071.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-071.txt",
+      "bytes": 1805,
+      "sha256": "d6287893194a9c78b8f93db0e29e91529d4b30bcae64f9cc33be986b7780a570",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-072.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-072.txt",
+      "bytes": 1618,
+      "sha256": "29d07bb07434e5f219e1a71ec82d31ce6b57b111ef5814493dcd521267e268e2",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-073.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-073.txt",
+      "bytes": 229,
+      "sha256": "e872624b1aebedcfac0ddb270987e81b096851a1a7cc6270e3db9a1eec4e2dfd",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-074.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-074.txt",
+      "bytes": 734,
+      "sha256": "44e403bce09bec04bfae946fc0f5687c0eb865b94ffcd54fef1d82a75cf942a7",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-075.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-075.txt",
+      "bytes": 119,
+      "sha256": "03ae0bd6258692356dc829f50548fdb1faf04d7bdd55e64794dc17c37d96e38b",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-076.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-076.txt",
+      "bytes": 110,
+      "sha256": "c545fe58d8d467a594a61573a67166e09c83c7d1f8f27b959d24af0da5bcdb8b",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-077.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-077.txt",
+      "bytes": 2701,
+      "sha256": "8094621b03002ca4c58d13224bcaf1daccd58659cab8f42455288f284a5e0036",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-078.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-078.txt",
+      "bytes": 2772,
+      "sha256": "5fa6e5deb58fb85bdab222df7520b361a5ac4978a449c2077ccd0b6cfcccddc3",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-079.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-079.txt",
+      "bytes": 2556,
+      "sha256": "0bb22c91bb53b0979348158bef99cca784a82f410b0974045827d8ae9ca4970d",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-080.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-080.txt",
+      "bytes": 44,
+      "sha256": "b08f118657213fdfa83238fd6f408dbb99083a22d56ccf16e683a6d53bc76c1e",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/page-081.txt",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/page-081.txt",
+      "bytes": 9,
+      "sha256": "c657eb9b9775738db1bc1e6183868cb9c1e97fdde9a7dd3d10c84d102a2be9e6",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/pages.json",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/pages.json",
+      "bytes": 116535,
+      "sha256": "925dde1b17b83247d16f81cedf58bf52942a519bf368f3558314a4c31152b185",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/rendered/page-014.png",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/rendered/page-014.png",
+      "bytes": 88246,
+      "sha256": "890b0a177cdbc53caec40dde81038cf0630289a64b60b36975f657e6c0ca57f8",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/rendered/page-051.png",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/rendered/page-051.png",
+      "bytes": 127050,
+      "sha256": "48d3be64cd60eb502042e4aeda4c4cc431edcf1a12820adcdf0f21fa2849412d",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/rendered/page-052.png",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/rendered/page-052.png",
+      "bytes": 84523,
+      "sha256": "982269dffb020a9c6f60cb9f675120444dec30e769e273b8d884df7318af0602",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/rendered/page-069.png",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/rendered/page-069.png",
+      "bytes": 78589,
+      "sha256": "42aa49f9704fb7c1cf0ecc6080a0708d06b9698172652ee393585e1b457be0a8",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/rendered/page-073.png",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/rendered/page-073.png",
+      "bytes": 109226,
+      "sha256": "e9a62ba25ea5aa9e12560aae1cda5dd8194291a49945607f304eefbf50a33938",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/rendered/page-075.png",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/rendered/page-075.png",
+      "bytes": 140726,
+      "sha256": "6b4aad93d1c43d4cb026f9088bb8cf0ac9773f2b28b62bfa60d89518c66170d3",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/rendered/page-076.png",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/rendered/page-076.png",
+      "bytes": 80289,
+      "sha256": "ecf9b1d6fdd3768e122e30d664c36ec0e14da0c49313847856617dca912c79bd",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/rendered/page-080.png",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/rendered/page-080.png",
+      "bytes": 191811,
+      "sha256": "8e94e6b3941253083926d7ca4738e72d90704eeecb370170408fe0ff9ada0ab8",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "tmp/pdfs/manuscript/rendered/page-081.png",
+      "review_path": "review_trash/2026-11-12/generated/pdfs/manuscript/rendered/page-081.png",
+      "bytes": 149462,
+      "sha256": "280d398ba45ae1c7f7179515a48620b89daa79d81055ba8e88fb6c873f387ca9",
+      "decision": "Regenerable from manuscript; removable after review"
+    },
+    {
+      "original": "Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02-20261103T184721Z-1-001.zip",
+      "review_path": "review_trash/2026-11-12/archives/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02-20261103T184721Z-1-001.zip",
+      "bytes": 28806799,
+      "sha256": "1c77e30efcbe4b37d1334bc30edcccb855e7dbd042085671018e5e2c81b893f8",
+      "decision": "Keep as original-source backup unless another verified backup exists"
+    }
+  ]
+}

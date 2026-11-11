@@ -1,5 +1,10 @@
 # Develop locally while Render serves a tested demo
 
+## 2026-11-12 - Current organization and commands
+
+Source/test files are organized as described in FOLDER_GUIDE.md. Run `python -m unittest discover -s tests -v` and `node --test tests/frontend/frontend.test.cjs` from the root. Deployment inventory recursively includes nested selecrop Python modules. The optional --check-index gate requires the operator to stage all relocated/new files and resolve any pre-existing tracked ignore matches; this refactor does not stage or unstage files. Historical repository-state descriptions below record the earlier deployment preparation rather than a live account/hosting audit. Restart a running Flask process after loading the reorganized code.
+
+
 This guide uses your existing project, a private GitHub repository and one free Render web service. `main` is the hosted demo; `development` is your ongoing work. The hosted URL stays the same as tested updates are released.
 
 Prepared locally: `render.yaml`, `requirements-render.txt`, `.python-version`, `.github/workflows/checks.yml`, `scripts/check_deployment.py` and deployment exclusions in `.gitignore`. The application remains a research demo with real environmental data and trained-model recommendations unavailable. Publishing, commits, pushes, branches, merges and account connections are actions you perform in the steps below; preparing these files did not perform them.
@@ -15,7 +20,7 @@ Run:
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 node --check static/js/assessment.js
 node --check static/js/navigation.js
-node --test tests/frontend.test.cjs
+node --test tests/frontend/frontend.test.cjs
 ```
 
 The deployment preflight must verify 81 source checksums, 82 required files including SHA256SUMS.txt, and approximately 19.87 MiB of required data. Never omit checksum-listed files merely because some are supporting records rather than active factors.

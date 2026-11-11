@@ -1,9 +1,0 @@
-47  
-The established crop-requirement matrices for cacao, Robusta coffee, and ube 
-will be rigorously evaluated to address specific environmental thresholds, including 
-temperature and precipitation ranges, elevation limits, and soil pH and texture criteria. 
-To ensure classification accuracy, all accepted thresholds will be explicitly defined with 
-inclusive or exclusive endpoints. Once validated, these matrices will be finalized and 
-integrated as the definitive rule-based criteria for generating the target labels within the 
-spatial dataset. 
- 

@@ -1,0 +1,502 @@
+{
+  "date": "2026-11-12",
+  "scope": "Source organization; no scientific or UI change",
+  "baseline_backend_tests": 52,
+  "backend_tests_passed": 57,
+  "frontend_tests_passed": 35,
+  "protected_files_unchanged": 124,
+  "http_responses_matched": 47,
+  "url_method_pairs_preserved": 18,
+  "cli_commands_preserved": [
+    "activate-environment",
+    "build-displays",
+    "import-draft-criteria",
+    "import-environment"
+  ],
+  "normalization": "Exclude request_id only; compare sorted JSON or raw response bodies",
+  "original_protected_sha256": {
+    "instance/selecrop.sqlite3": "c86b5be2db3a814e34c8145fd6b6d329ed7d3b0fa660dbdcbd2d3e34f6b70314",
+    "selecrop_logo-removebg-preview.png": "eb2485602d966d80f4a6801a490a7e2537321e1db1bd3a0c09d8d62d908c15ff",
+    "data/layer_registry.json": "dfbb41f9da9fc477814ac06ef33c16d34e666fa831b46205915c52075b45cf02",
+    "data/READ_FIRST_AI_PROMPT.md": "f2050ca2fa990fe54d1696cfc599339cdc4b83b9b6f1e2913ac707fcb501f8c0",
+    "data/SHA256SUMS.txt": "f8595151a642ff49a1f53ed7d051f17cb7a90d0914ca63a333e41e6925158726",
+    "data/alternatives/Mati_Slope_Degrees_FABDEM_30m_UTM52N.tif": "fd7bf446a108c4cdaac2ab245e88ed2cae0bc9bfbe4e9386a4cfb5a1a005a130",
+    "data/boundaries/Mati_Barangay_List.csv": "ca4738f65dcd0b0b8fb228f45e9511afc68157a86a0cac7d93777e89bcbc97ae",
+    "data/boundaries/Mati_Boundaries.gpkg": "3986c7dfb73f0e922c57c8cf0c16a7c98ab10d36de18b402962efad69fc27279",
+    "data/criteria/image.png": "c798b193b79634bbebea102f2c4acb3e8ec52833fa073d5a9dd53465fa5fbfc0",
+    "data/criteria/README_Attach_Your_Draft.md": "c93a76fec477dd48e83765ec0b414ba6b61e7da931d94ea01d6519c461b1428a",
+    "data/documentation/climate_completeness_2001-2020.csv": "7b9bf34b32e09aabc922b44825c3ac063c28fe4f64615879a598b887605e78b3",
+    "data/documentation/climate_source_metadata_2001-2020.json": "bbaf236e6cd4f06052322e6c4cff3f6a3d54631049ed605a25d606dd23e4a524",
+    "data/documentation/Packaging_Checks.json": "a426014ac8e46caf99b40df861c7d88d62169fd8bd3afb2fff82c994b35f722f",
+    "data/documentation/raster_validation_2001-2020.csv": "6489f494af6e70138e2685ff17c487bdedec67aac327ce2483ded37a93039e32",
+    "data/documentation/README_Methods_2001-2020.md": "6594adf45bd3c315e71a660e685ff33bc9ebbe3f3bc4390b06351a4c7d501bcd",
+    "data/documentation/Temperature_Validation_2001-2020.json": "14a5cf03508a731f309a2931c43f3456a3447112255925f3378074fe3dd740a4",
+    "data/legends/drainage_legend.csv": "ea96cbacd51ce43590118764a2dda6e239ec5973897f1cdf8de333df11106a2a",
+    "data/legends/texture_legend.csv": "47f0383fd1efaf92b9c851e2b834aeac740a4f2205ee6c08faf13ed5328c6ed5",
+    "data/rasters/Mati_Elevation_FABDEM_30m_UTM52N.tif": "1b3ee06a4f87cd82322a74c26aadb694e79c3c95161b7fa32c50c850d6dbc093",
+    "data/rasters/Mati_Mean_Annual_Rainfall_2001-2020_mm.tif": "4898db55c492ae4fbd8b8e0dd9d7a021f56a66ae2362b27afdbf8a7db4b38e72",
+    "data/rasters/Mati_Mean_Annual_Temperature_2001-2020_C.tif": "02bbe1e6b3ea3e0600a612f77e4ad8da2874a943a50a60fa90202b326ace861d",
+    "data/rasters/Mati_pH_H2O_0-30cm_SoilGrids250m.tif": "d65e3c12a81aea0a6f724ef3e71f39f4ab7f4f4fd590ff0812d497dfc1c63fae",
+    "data/rasters/Mati_Slope_Percent_FABDEM_30m_UTM52N.tif": "050d30b3337f3318f5ec1a5b480e8d4c541bea97ed7d92f87fe13a41da2f5d98",
+    "data/rasters/Mati_Soil_Drainage_HWSD2.tif": "34b0218630b488b080e2121da945cd9f17dfe3a6597fc86e0e75b44d069c83d4",
+    "data/rasters/Mati_Soil_Texture_HWSD2_D1_0-20cm.tif": "594cd3aa5825ca3133d8e19cf33039d2d77c2a23eefae891128e0eb369281802",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/INTEGRATION_NOTES.md": "d3c0b83f4ac41e1cda8e5eceea1095f21940896b7cefe805adc4d2cba18fb13e",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/layer_registry.json": "2b6d5246e4b04de56730f9fdc7ec98d378f6f9b59ed89bea7bbe50d7f05131a6",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02.zip": "d5aa2056d686292954b4115545b36a56859f27b870af9483e656fca99568de3d",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/README_Methods_AllOverlap.md": "f6264841d33371714c33095f3f6992b33d3646d9f1a4026742d446be6d8cc2e6",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/SHA256SUMS.txt": "4b126e6cef4502680f06bbe1d504f249acba8345bc156bf1c9ab119404a9ca76",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/01_Administrative_Boundary/Mati_Barangays.geojson": "7af8be1c8814a18d605d850d21d6f31fba2a0c4c04e1b44de6415ed951768ec3",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/01_Administrative_Boundary/Mati_Barangays.geojson.json": "7af8be1c8814a18d605d850d21d6f31fba2a0c4c04e1b44de6415ed951768ec3",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/01_Administrative_Boundary/Mati_Boundaries.gpkg": "3986c7dfb73f0e922c57c8cf0c16a7c98ab10d36de18b402962efad69fc27279",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/01_Administrative_Boundary/Mati_City_Boundary.geojson": "aebc4bd982f933afa8b861aa7bc955a38517de53b8175164141843082ce24a41",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/01_Administrative_Boundary/Mati_City_Boundary.geojson.json": "aebc4bd982f933afa8b861aa7bc955a38517de53b8175164141843082ce24a41",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/02_Rainfall/Mati_Mean_Annual_Rainfall_2001-2020_mm_AllOverlap.qml": "5468b1398e6a00d357fceb0d8ca33e10b033fbdf92bbbe35d6dc0fb75438bf72",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/02_Rainfall/Mati_Mean_Annual_Rainfall_2001-2020_mm_AllOverlap.tif": "f83cf377ddfdf804b7ba029ed8124c75bf5189a29efee79d8ce8e68eeba697f2",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/02_Rainfall/Mati_Mean_Annual_Rainfall_2001-2020_mm_AllOverlap_Mati_Coverage_Fraction.tif": "f559146b85495253df07f8aefd497aedcef6a99ee853d460eb65d5f9df7f4b07",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/03_Temperature/Mati_Mean_Annual_Temperature_2001-2020_C_AllOverlap.qml": "eaf035313d6b18d176918cfd38447fe7880e4478e418286791105e433261c975",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/03_Temperature/Mati_Mean_Annual_Temperature_2001-2020_C_AllOverlap.tif": "de4ca4d72fd4208d5246453a5f0f7e853d2353d939fc1d163de47ec83a9332da",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/03_Temperature/Mati_Mean_Annual_Temperature_2001-2020_C_AllOverlap_Mati_Coverage_Fraction.tif": "f559146b85495253df07f8aefd497aedcef6a99ee853d460eb65d5f9df7f4b07",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/04_Elevation/Mati_Elevation_FABDEM_30m_UTM52N_AllOverlap.qml": "dce7c99f81953b8a04bfb50decbbc81156835e8a05951f00d7465ffd2cc5ddb5",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/04_Elevation/Mati_Elevation_FABDEM_30m_UTM52N_AllOverlap.tif": "f57fd40e60c59b22411e692ea81ef980f27702651ee0b74f550e2f238a163a13",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/04_Elevation/Mati_Elevation_FABDEM_30m_UTM52N_AllOverlap_Mati_Coverage_Fraction.tif": "a8780c0152e819c7fd2d8a544251fe6f1c35ba90b4086fd330971451713d0e82",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/05_Slope/Mati_Slope_Degrees_FABDEM_30m_UTM52N_AllOverlap.qml": "263b4c17dd1c82fe30b3367848ab6c50b2165ebe0b7db80ba1e2a05431b5be36",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/05_Slope/Mati_Slope_Degrees_FABDEM_30m_UTM52N_AllOverlap.tif": "301e0cc2b9aa652fb554567c49bfddf0fdf9a8b01cc2a0e040ce5f9347b16524",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/05_Slope/Mati_Slope_Degrees_FABDEM_30m_UTM52N_AllOverlap_Mati_Coverage_Fraction.tif": "a8780c0152e819c7fd2d8a544251fe6f1c35ba90b4086fd330971451713d0e82",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/05_Slope/Mati_Slope_Percent_FABDEM_30m_UTM52N_AllOverlap.qml": "413e53945d9b8c9a1f2368855c19903b7e139209fc8ddcbc1b9ce33cbee85cb0",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/05_Slope/Mati_Slope_Percent_FABDEM_30m_UTM52N_AllOverlap.tif": "b1caacc9b59f30bcff0e858cb042e6f4d8b9b59caf01a6da64e790a11a8fd98e",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/05_Slope/Mati_Slope_Percent_FABDEM_30m_UTM52N_AllOverlap_Mati_Coverage_Fraction.tif": "a8780c0152e819c7fd2d8a544251fe6f1c35ba90b4086fd330971451713d0e82",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/06_Soil_pH/Mati_pH_H2O_0-30cm_SoilGrids250m_AllOverlap.qml": "bc3ef3e4e38dfeb573fd591814c3f168830f063ab387c1c8d127c66b33cb951c",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/06_Soil_pH/Mati_pH_H2O_0-30cm_SoilGrids250m_AllOverlap.tif": "616c87625eb39606fe2cf02c31b9abd28ecfc2fa2f78bd762be72c60b9e64969",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/06_Soil_pH/Mati_pH_H2O_0-30cm_SoilGrids250m_AllOverlap_Mati_Coverage_Fraction.tif": "9dea97763219b965a60e1e9f84b375ec25e3c093a19316e4b6999bdec990b3b6",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/07_Soil_Texture/Mati_Soil_Texture_HWSD2_AllOverlap.qml": "f1907313e5f5b094e47be9ad63a784a766345ee3608d6f26f30291735ac3d086",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/07_Soil_Texture/Mati_Soil_Texture_HWSD2_AllOverlap.tif": "4c927792a43373377c3100b218fd2d728aba487d79465d0c400dd8af08fe7232",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/07_Soil_Texture/Mati_Soil_Texture_HWSD2_AllOverlap_Mati_Coverage_Fraction.tif": "5b5c4e8a7f121b45d847a94af4d4b6819357dd0809d2659469a4d7279f66b47d",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/07_Soil_Texture/texture_legend.csv": "fc7d57e24b2be7463c068f485a338e7795684e1cbb6ad48ad7d0e71faf266070",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/08_Soil_Drainage/drainage_legend.csv": "497200d3877e85c160c3ddc8396dc93ed55eb0c5ba695b2d22d5e32fbc8e2422",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/08_Soil_Drainage/Mati_Soil_Drainage_HWSD2_AllOverlap.qml": "8b129cb2eb3b10c42229aafa303ab85d87262e332a60d046e9a849cec2688589",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/08_Soil_Drainage/Mati_Soil_Drainage_HWSD2_AllOverlap.tif": "1b6060ebe971ad3879f9eae516bcbd1c1826842c1535990784085f036edd0d98",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/08_Soil_Drainage/Mati_Soil_Drainage_HWSD2_AllOverlap_Mati_Coverage_Fraction.tif": "5b5c4e8a7f121b45d847a94af4d4b6819357dd0809d2659469a4d7279f66b47d",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/09_Documentation/climate_completeness.csv": "d8731d541a89861e2bbf5e7042697a84f36b3cec6f486baf6fbeec19c541f124",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/09_Documentation/Mati_Updated_Rasters_Overview_2026-11-02.png": "e14e6a03b6772fe35e10e8a086b1916cef18070865bccce020cb3ac2e3df466c",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/09_Documentation/Previous_Release_Documentation_2026-10-15.zip": "6929aa3bf8fdf91145f5f021c1b3d5efda318ccdd153477d07096465c33de2bf",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/09_Documentation/Raster_Inventory_and_Coverage_2026-11-02.csv": "16e770ad56c50cb256a99ead913058624cca0500e03500efd4f774d8e87c42e3",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/09_Documentation/Release_Validation_2026-11-02.json": "4df5a15981b983fc664418cf6d0f87d885082da527603c84f1c24671b7bd6d57",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/09_Documentation/requirements_processing.txt": "5cf10b1f3dce192ceb76e969e3bd8bfa871356b84e117f7616a847c9eff0bb6c",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/09_Documentation/source_drive_inventory.json": "643a071863e93a56b99fc40a52bedaa437c1f617580e4d8c5d2bafb35ca8ae6d",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/09_Documentation/source_provenance.json": "b8f79ffdc82c472f7d7f217e703fc1f622adc26173b1deb211d79c381dc2593a",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/09_Documentation/Temperature_Raw_Source_Verification_2026-11-02.json": "d3c5e98c88c383e29723e0a686f05606091640d0e84face6d130e246db10105b",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/10_Exact_Boundary_Vectors/Mati_Exact_Boundary_Cell_Intersections.gpkg": "3f5f44b6ca3c4e509d49fdec2b5d9104b66adc6600f644efcf104fef5c2b02cc",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2001_AllOverlap.tif": "da9334c5585d5b3c419a23d03ac563d43f47f70acb81b221dc6c3878479b5bd5",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2002_AllOverlap.tif": "d92ed5d5b303ef0d845f958aed0eb8a4224b641b27f35a1f6e3dde0126a32454",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2003_AllOverlap.tif": "7a0159d25bc6946bb5161251f7fb9c7739a64713b6fef22e54181437a75c52fc",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2004_AllOverlap.tif": "ea2b8bbd3fb1e23b939255386eb0b1b4111e9bb18ee92cf8e53f452174a15cb7",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2005_AllOverlap.tif": "bbdeb19e86ba3f764bb98f01acef905cbf6d43420fa5a3722582768d4781570f",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2006_AllOverlap.tif": "e4c46e6f830dd9377abd3c00c3a10f73c608286dc64f17469cc8144c25a7f53f",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2007_AllOverlap.tif": "96782df5697a60faf7fb69c550cfe7cf7e380938f50218369e093472506d6c33",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2008_AllOverlap.tif": "05eff3d4d28a8cf193a7dd6b9043a521dff6df5c6d8e20357afb8f65340b879c",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2009_AllOverlap.tif": "777fe0c018e21b332c211ef074cd57b3b6dcfdebdc83507bbc4701e39f35a395",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2010_AllOverlap.tif": "f683817ab70cec4b5bc84bd643679d9eca8bbc4840d8c36baaac13753cec8010",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2011_AllOverlap.tif": "e627de1bcd11ccd439328207a6168413ce2149aa9cf3ac982b85b9c85d10b3ab",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2012_AllOverlap.tif": "6e7f7057ffa07c3b2f693da3971dc2c0817076bee55ed888f67c7d36a7d5e280",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2013_AllOverlap.tif": "a8785307271bb65b0984596b968aebf349f2f64fa04b3e27ed267faa933a8c7b",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2014_AllOverlap.tif": "778961c3680a607eff8a39c9a59cbd5063f79ba038b4a8e2aaa0450d862cdcd2",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2015_AllOverlap.tif": "50e3feeb319003cd4fcb4b6f6566e7cc54fd2bd96dcba9f7f166e30e6820df89",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2016_AllOverlap.tif": "b20d3e7a08b4d1b2eea7b14aec23c49de1046c334f45172d5354962b241e0cc4",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2017_AllOverlap.tif": "abd489d61d9d625f071c482bc6b4e6f894632bf0befcdfcb982b632f1a171257",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2018_AllOverlap.tif": "d6ec1f6eb87b8272f95f679dfc287cb0d97e4c0e995031984e65269e57fa8897",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2019_AllOverlap.tif": "0f84e937b76bea3b506ae488fbfe7afce919937fa855b9235dda4c4ae9e2314b",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/03_Temperature/Annual_Years/Mati_Mean_Temperature_C_2020_AllOverlap.tif": "43ad06de4bfe48a48a89d7fc28ea1d5f37dcf4efcc4073262452ba9197471c4f",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2001_AllOverlap.tif": "ce9d9cbdd7862ea90a0d7e9c6025f8240bdd6d45d05f44479993bc0930ed1d0e",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2002_AllOverlap.tif": "8e39577dc4f7801e118eef2dcb605a6f032ad776114f0638ece19e65c7e92a25",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2003_AllOverlap.tif": "930d0e0cf04a1867ee93698632371e6d27d5e4b5a74cb5bd76de867c228cb3ea",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2004_AllOverlap.tif": "788da5af6d66ec1203967e6c2dfbc76c938f5a4bfc35995c26fe788cc71e0e65",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2005_AllOverlap.tif": "80bf263a9fa7a3196a99a7693d25c650c9e7078cd1a71fbc45ed889223866421",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2006_AllOverlap.tif": "1b080dc1d6aa7fdfb49af101fab868915a40b622c571e4474dee5421d7cc10f3",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2007_AllOverlap.tif": "556a7ab064468c76c30d34d0b5f12bb569e0a014a3386f4101ab003c3260b116",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2008_AllOverlap.tif": "62cda12ceb0671cb9a825ad086e31c63713dccb4cc4e72fa1991d0ffa12ac74e",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2009_AllOverlap.tif": "ac3e2efc1f4f6ec77f8fe2516df2060516273ae98ec86510c2fe7c86da4f242b",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2010_AllOverlap.tif": "81a4b5bd974c121cd81e37c5a2242fb8b3a30aa85a9b41bcca0d5ebf59f4fb94",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2011_AllOverlap.tif": "ca4e480e06c7f02a98de9cb3c6bd6f78100f6ec55f6a7fb0631b7895597574d1",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2012_AllOverlap.tif": "55fb0d25c38d9b9332c0c03f6887925d4d2cb17ddb499f1c21975c841c24586a",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2013_AllOverlap.tif": "c825c452a69b2129d07cf78fb9de0686947b0fec98e16c38c5e4aa659b85f098",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2014_AllOverlap.tif": "c2cd7882d1a21f775d9af2aa31e879e1f9f1eb3d9e4fe5aad6282c180943ec09",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2015_AllOverlap.tif": "d53e2189e509cc2d94017751b36e64a4e7dcc3df044a197a0d1c83ea5e10442c",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2016_AllOverlap.tif": "42f2ec111dc49e3e5a263da01f27dc8b33f7955bd5642fc9ea4c6cba38c0df37",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2017_AllOverlap.tif": "4eabdad9b675bdab9a77ef4a2ce1735c5c38aa440ab9890530fe2036f4e9af9c",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2018_AllOverlap.tif": "388204f0890281d71e9bf51e7be4fc976d397000b186fe0a59595b2bfecbdbdb",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2019_AllOverlap.tif": "582ba971ef53820e78a4a5795891be79406a895d4cffc2948ed2f00341b65308",
+    "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/02_Rainfall/Annual_Years/Mati_Rainfall_Total_mm_2020_AllOverlap.tif": "d048037f81008a2aa870263003ac3c91863cb613fd5abb973711782a30fc4a5f",
+    "static/icons.svg": "18127adffa46be13129b50a06cb06bb02a87045775531f794cd6ffe2b2d56709",
+    "static/css/app.css": "583f717c11bad8f4f8d66372b57aa09b9a6f921f8d59a94a49f6a619511da8f3",
+    "static/css/map-floating.css": "d17bfa7c590b86056747d35f5694e94fea2a905066841a6ad1f5298e296608e9",
+    "static/css/ui.css": "731857f20fe4701f38f07d9589ae79d7d2a17a1fce706d9943c1df5783763878",
+    "static/js/assessment.js": "6d331ec9cdb9714ca835085a94e344ab417bdf4039bd33907aa823c6540f180f",
+    "static/js/live-clock.js": "e5d170001f316a26851f25e4e48027c999fef744ea509a342b785080f85336fc",
+    "static/js/navigation.js": "de97a26c2662ba70f23f774b07f1749bbb1517f4397c66e8109be09e5b113037",
+    "templates/admin.html": "a3065204f2c90faa68b087d023d4b9591a931cc8f2954ad5cc24860610e6ed90",
+    "templates/assess.html": "c2a7df0a66a66b46e8bf05cbf7ece7d0f588f37bf5b1c56e1ff2a27f211df539",
+    "templates/base.html": "019950b3f9b8f5d50f89a707b3b600959a69bbab0a077059cdbaf8cb9471e1c0",
+    "templates/criteria.html": "d77657ca12adc32973509f0bab482e44755ddd6a8b735933c35c3aefc5855bda",
+    "templates/help.html": "c88824b59fe042f0d727b1d2f675e55c833849291398e681296269e24c1c0778",
+    "templates/home.html": "4bcb2034a515af45b1c2cc052bb61cab48e4e3a897e0a9d82153e4f43ec74723"
+  },
+  "response_fingerprints": {
+    "GET /": [
+      200,
+      "text/html",
+      "fd297f5491b237a0a8268501fad97371c47f0ef41f2e63f6b7f3082a10b10752"
+    ],
+    "GET /assess": [
+      200,
+      "text/html",
+      "4bd46be853a4b5019c311c03b86c333c5e5e82f01147d43d45c0236f1a0f0f03"
+    ],
+    "GET /criteria": [
+      200,
+      "text/html",
+      "7f89b63f99766d93877c27ccd5707474d4ade17e7224b78ced37eb5e8e7f7402"
+    ],
+    "GET /help": [
+      200,
+      "text/html",
+      "95c4633cbccc75eb52262ca3c221cfecb5da6601d6a4de0c6dfadc613fb5e212"
+    ],
+    "GET /admin": [
+      200,
+      "text/html",
+      "ae6e31c8e8ab3a0553dabfbce65897837dc0ee71cd7cb80315269550ce483cf6"
+    ],
+    "GET /admin/environment": [
+      200,
+      "text/html",
+      "ae6e31c8e8ab3a0553dabfbce65897837dc0ee71cd7cb80315269550ce483cf6"
+    ],
+    "GET /brand/logo.png": [
+      200,
+      "image/png",
+      "eb2485602d966d80f4a6801a490a7e2537321e1db1bd3a0c09d8d62d908c15ff"
+    ],
+    "GET /api/layers": [
+      200,
+      "application/json",
+      "16f99059f32b7f1c267533cef6c9989fe64d9d076fa5d51fd6b121ff1a49bcdb"
+    ],
+    "GET /api/sources": [
+      200,
+      "application/json",
+      "16f99059f32b7f1c267533cef6c9989fe64d9d076fa5d51fd6b121ff1a49bcdb"
+    ],
+    "GET /api/boundary": [
+      200,
+      "application/json",
+      "9e50b420f4abe30a319cdf60852e8e9e91c2ba92fd73177f0ccd266352059c2f"
+    ],
+    "GET /api/criteria": [
+      200,
+      "application/json",
+      "61de9dd875151004217b69a4690338cb556d348048f12e20558be761ffcf9c48"
+    ],
+    "GET /api/places?q=x": [
+      400,
+      "application/json",
+      "1ceae94a5c88105a09b472d4b884ed3e07818b22cebfb6227c79bc8c2d74fb4d"
+    ],
+    "GET /static/css/app.css": [
+      200,
+      "text/css",
+      "583f717c11bad8f4f8d66372b57aa09b9a6f921f8d59a94a49f6a619511da8f3"
+    ],
+    "GET /static/css/map-floating.css": [
+      200,
+      "text/css",
+      "d17bfa7c590b86056747d35f5694e94fea2a905066841a6ad1f5298e296608e9"
+    ],
+    "GET /static/css/ui.css": [
+      200,
+      "text/css",
+      "731857f20fe4701f38f07d9589ae79d7d2a17a1fce706d9943c1df5783763878"
+    ],
+    "GET /static/icons.svg": [
+      200,
+      "image/svg+xml",
+      "18127adffa46be13129b50a06cb06bb02a87045775531f794cd6ffe2b2d56709"
+    ],
+    "GET /static/js/assessment.js": [
+      200,
+      "text/javascript",
+      "6d331ec9cdb9714ca835085a94e344ab417bdf4039bd33907aa823c6540f180f"
+    ],
+    "GET /static/js/live-clock.js": [
+      200,
+      "text/javascript",
+      "e5d170001f316a26851f25e4e48027c999fef744ea509a342b785080f85336fc"
+    ],
+    "GET /static/js/navigation.js": [
+      200,
+      "text/javascript",
+      "de97a26c2662ba70f23f774b07f1749bbb1517f4397c66e8109be09e5b113037"
+    ],
+    "worked_ph:location": [
+      200,
+      "application/json",
+      "1fa1e8210f57db88fb15ac1cceb17f10369552d910d9e30516cd23279c445bbf"
+    ],
+    "worked_ph:environment": [
+      200,
+      "application/json",
+      "2864632c1eec177fc0b0b1c34ee82b27e2bfdb4fcfd06df4b8c9e9bb740988e5"
+    ],
+    "worked_ph:assess": [
+      200,
+      "application/json",
+      "9986690b4a4141be0001bcf5d14fb077112039d1dc30c79a3403dba38073df5c"
+    ],
+    "zero_elevation:location": [
+      200,
+      "application/json",
+      "07f124719dc18b06fa0c145f25e65e7fd14aac4aab2cab9eb689fc1df9b9e375"
+    ],
+    "zero_elevation:environment": [
+      200,
+      "application/json",
+      "3b28e1264efefa19f09d7a1724efa400e4229b276b36aa7e9b7b2ea42671159d"
+    ],
+    "zero_elevation:assess": [
+      200,
+      "application/json",
+      "df88ec5156b5077978ab534b06f2625dea4d3a40ce93acf9ceaf65efee833a10"
+    ],
+    "zero_slope:location": [
+      200,
+      "application/json",
+      "465f75bdec2d9c5bf46df595d4e230bfcb73db91a27e9ce885b100b57522f148"
+    ],
+    "zero_slope:environment": [
+      200,
+      "application/json",
+      "acdc19c2abf4c5a8e56fb24e1f0d5973adc886f78347d93d4ab9ad14deedd25b"
+    ],
+    "zero_slope:assess": [
+      200,
+      "application/json",
+      "45a09cf22b2559cd7ab9cec945a424b5021c65531e7eecbd25ca3da44d20dc67"
+    ],
+    "missing_ph:location": [
+      200,
+      "application/json",
+      "8db7fbd573def33357500e6c03fe5c78eaf95d6fdfd3679152c96cc581080701"
+    ],
+    "missing_ph:environment": [
+      200,
+      "application/json",
+      "ed5ccffad3cce9115873ebd959350f7f3360af70d1b0123fd71013f26b2c3528"
+    ],
+    "missing_ph:assess": [
+      200,
+      "application/json",
+      "a2d468e33a099a618c3a65e12419d9c8795cff2afac4e623ceb4da5ef3994daf"
+    ],
+    "mock:multiple": [
+      200,
+      "application/json",
+      "7e1f906225a46a19d74019a5eb6288022ee2c891c7fa036e0f0dc33d5431a3b9"
+    ],
+    "mock:none": [
+      200,
+      "application/json",
+      "04a7b28d3416863c642af36dd820d06fbfa9dcc01e40dfdb6884f4dd0ba347b3"
+    ],
+    "mock:missing": [
+      200,
+      "application/json",
+      "decd6601a375949e35e61e95a422f3084f807d8d2a5f3edecba28da531d04a6e"
+    ],
+    "mock:outside": [
+      422,
+      "application/json",
+      "aafe968b3e75820ad2ebec44477cdd860910c01550f86e9dc3379a5efc3c80ad"
+    ],
+    "mock:error": [
+      503,
+      "application/json",
+      "16517cebb72ff5caf278b8d79833ba27ee7b73f22f6243bca5e11af384c043e4"
+    ],
+    "invalid:location": [
+      400,
+      "application/json",
+      "7aa4830f33ff8ab285036e0e741abfa86f688be91d212383f1fa84a3e5b1fceb"
+    ],
+    "invalid:environment": [
+      400,
+      "application/json",
+      "7aa4830f33ff8ab285036e0e741abfa86f688be91d212383f1fa84a3e5b1fceb"
+    ],
+    "invalid:assess": [
+      400,
+      "application/json",
+      "7aa4830f33ff8ab285036e0e741abfa86f688be91d212383f1fa84a3e5b1fceb"
+    ],
+    "filter": [
+      200,
+      "application/json",
+      "2010c7a123538744ea8bb6278c3cd38d6f8858bb47a17e4a4558f5b794e0543f"
+    ],
+    "overlay:rainfall": [
+      200,
+      "image/png",
+      "6dd47a998430053d1104d3d010ab9f005e063b71d02bd7fc3911a10563e488a2"
+    ],
+    "overlay:temperature": [
+      200,
+      "image/png",
+      "8fc0f31721e5be39336600c21fb46257a00f91516bd2e5e4354cc10bc6f76acb"
+    ],
+    "overlay:elevation": [
+      200,
+      "image/png",
+      "5b2716b553a20b5e4862e5af3dd0fdf7c2c809bbf24ead9ba998747cb1d7af12"
+    ],
+    "overlay:slope": [
+      200,
+      "image/png",
+      "16b692b15198102d73a729d7f25fa8a72ee8d91cf321dc87e7592f03a4a00a1a"
+    ],
+    "overlay:ph": [
+      200,
+      "image/png",
+      "00f41d8155fc2f6a34f9c3e331c6218bf8347f7161b452cbd471e215cc021e4f"
+    ],
+    "overlay:texture": [
+      200,
+      "image/png",
+      "741ebc8ef924db6d67f67f3f7db14b6ff5c7f53172a6554af28d7ef9e3d2f87f"
+    ],
+    "overlay:drainage": [
+      200,
+      "image/png",
+      "6b33f33a0c9e6c63afb2399ad99bf84699753e90e4ad7e967d893932d0c41ff7"
+    ]
+  },
+  "routes": [
+    [
+      "/",
+      [
+        "GET"
+      ]
+    ],
+    [
+      "/admin",
+      [
+        "GET"
+      ]
+    ],
+    [
+      "/admin/environment",
+      [
+        "GET"
+      ]
+    ],
+    [
+      "/api/assess",
+      [
+        "POST"
+      ]
+    ],
+    [
+      "/api/boundary",
+      [
+        "GET"
+      ]
+    ],
+    [
+      "/api/criteria",
+      [
+        "GET"
+      ]
+    ],
+    [
+      "/api/environment",
+      [
+        "POST"
+      ]
+    ],
+    [
+      "/api/filter-search",
+      [
+        "POST"
+      ]
+    ],
+    [
+      "/api/layers",
+      [
+        "GET"
+      ]
+    ],
+    [
+      "/api/location",
+      [
+        "POST"
+      ]
+    ],
+    [
+      "/api/overlays/<key>.png",
+      [
+        "GET"
+      ]
+    ],
+    [
+      "/api/places",
+      [
+        "GET"
+      ]
+    ],
+    [
+      "/api/sources",
+      [
+        "GET"
+      ]
+    ],
+    [
+      "/assess",
+      [
+        "GET"
+      ]
+    ],
+    [
+      "/brand/logo.png",
+      [
+        "GET"
+      ]
+    ],
+    [
+      "/criteria",
+      [
+        "GET"
+      ]
+    ],
+    [
+      "/help",
+      [
+        "GET"
+      ]
+    ],
+    [
+      "/static/<path:filename>",
+      [
+        "GET"
+      ]
+    ]
+  ],
+  "quarantine_files_verified": 92,
+  "permanent_deletions": 0,
+  "deployment_assets": {
+    "verified_checksums": 81,
+    "required_files": 82,
+    "required_data_mib": 19.87
+  },
+  "git_index_preflight": "Expected failure: newly located runtime files are unstaged. Git index left unchanged.",
+  "limitations": [
+    "No new browser/device or live external-service verification",
+    "No agricultural approval, model training, inference implementation or release activation"
+  ]
+}

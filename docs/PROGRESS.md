@@ -1,5 +1,10 @@
 # Progress — 2026-10-08
 
+## 2026-11-12 - Source organization applied
+
+Applied package separation, blueprint/command registration, shared error/input/crop definitions, isolated providers, backend/frontend test directories and recursive deployment inventory. Added three system guides plus honest research/criteria workspace READMEs. Preserved the live database, current/historical GIS, supplied package, UI assets and scientific availability states. Quarantined 92 local review/source-archive files with original/review paths and verified hashes; nothing was permanently deleted. Validation and limits are recorded in TESTING.md. Existing running Flask processes need restarting to import the new modules. New source files remain unstaged; no Git index/commit/remote or data-release activation was changed.
+
+
 ## 2026-11-04 - Header date added
 
 Added a visible calendar date and renamed the badge Date & time. Desktop uses one row; phone styles stack date/time. All 35 frontend checks pass, including the extended clock check for Philippine-date rollover at midnight, per-second ticking and visibility catch-up. live-clock.js syntax, whitespace and fresh Flask page/asset checks pass. No new visual/device pass or backend rerun is claimed. Restart Flask and hard-refresh for the updated header template.
