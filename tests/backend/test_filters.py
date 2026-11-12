@@ -146,7 +146,10 @@ class RealFilterTests(unittest.TestCase):
     def tearDownClass(cls): cls.temp.cleanup()
 
     def test_real_mask_matches_independent_native_samples_and_city_boundary(self):
-        conditions = {"ph": {"min": 5, "max": 6}, "texture": {"codes": [10]}, "slope": {"min": 0, "max": 20}}
+        # Codes are source-specific: Sandy clay loam was HWSD 10, OpenLandMap 6.
+        categories = self.registry.layer("texture", self.release)["metadata"]["categories"]
+        texture_code = next(int(code) for code, label in categories.items() if label == "Sandy clay loam")
+        conditions = {"ph": {"min": 5, "max": 6}, "texture": {"codes": [texture_code]}, "slope": {"min": 0, "max": 20}}
         response = self.client.post("/api/filter-search", json={"release_id": self.release, "filters": conditions})
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.headers["Cache-Control"], "no-store")

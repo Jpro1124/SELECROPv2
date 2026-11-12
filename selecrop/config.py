@@ -3,7 +3,7 @@ import os
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_ENVIRONMENT_MANIFEST = PROJECT_ROOT / "data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/layer_registry.json"
+DEFAULT_ENVIRONMENT_MANIFEST = PROJECT_ROOT / "data/releases/Mati_Environment_OpenLandMap_Texture_2026-11-12/layer_registry.json"
 
 
 def default_config():

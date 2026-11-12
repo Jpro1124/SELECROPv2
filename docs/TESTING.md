@@ -1,5 +1,18 @@
 # Verification — app/design 0.3.0
 
+## 2026-11-12 - Texture replacement verification
+
+- Full suite: 65 discovered, 50 passed, 15 optional legacy starter-kit tests skipped because their expected original paths are absent. The versioned November 2/current packages, actual rasters, source integrity, extraction, filters, overlays, restart and local HTTP checks ran. Eight new texture-specific tests also passed separately before activation.
+- New cases verify the complete incoming checksum set, source fraction arithmetic and supplied classifier, each observed class/label, explicit 0–30 cm depth/native grid, missing texture/null plus all-crop insufficiency, six-factor/boundary invariance, source-specific legend/cache versions, explicit candidate activation, old-release pinning, corruption rejection and no guest/criteria/model writes.
+- Ran the reviewed supplier derivation with all six supplied sand/clay windows; categorical, fraction, coverage and QA raster arrays are identical to the incoming outputs. The supplier's 19 representative/boundary checks and 20,301-composition lattice checks passed. Global provider downloads and field accuracy were not revalidated.
+- All 25 incoming hash entries and 110 current release hash entries pass. Deployment preflight: 111 required files including sums, 22.90 MiB. The eight complete candidate layer records are validated. Incoming city GeoJSON matches the existing canonical export byte-for-byte; coordinate export roundoff has zero area difference from the registered GeoPackage, which remains the runtime boundary. Independent cell-intersection validation passed with the existing coverage policy.
+- Main SQLite imported the candidate without activation, built seven displays, then explicitly selected environment-2311a822f7761b7c. Backup: instance/backups/selecrop-before-texture-update-20261112.sqlite3. Existing registry rows, 100 protected old-source/UI files and all guest/account/criteria/model counts were verified unchanged. Old pinned requests still return HWSD values. Current/default-fresh requests use the new texture and identical other six returned factor records; all public pages and seven overlay responses succeed.
+- All 35 frontend interaction checks pass. JavaScript syntax, Python compilation and whitespace checks are recorded with the final review. No UI source bytes changed. No new browser/device or live external-provider visual pass is claimed.
+- Refreshed environment_audit.json and gis_reference.json using scripts.verify_environment. Their previous current copies are retained in docs/history/environment-5ddea3ec11aacd9a/. Detailed new evidence is in texture_update_validation.json and TEXTURE_UPDATE_2026-11-12.md.
+
+Texture counts: 13,564 valid / 14,222 positive-overlap cells, 658 missing, 237 missing inside-city cell centres; classes 1/4/6/7. Counts are not areas or accuracy measures. The source remains a study-derived depth-average estimate, with no trained inference or agricultural approval. No Git index/remote actions or changes to user-managed data/old_rasters were performed.
+
+
 ## 2026-11-12 - Organization and recoverable cleanup verification
 
 Baseline: all 52 existing backend/GIS tests and all 35 frontend checks passed before source moves. A temporary harness captured original hashes and responses using a copied SQLite database and a disposable display cache; guest/live-state writes were avoided.

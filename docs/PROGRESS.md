@@ -1,5 +1,10 @@
 # Progress — 2026-10-08
 
+## 2026-11-12 - Texture update completed
+
+Safely extracted and verified the incoming OpenLandMap-derived texture, reproduced all four output arrays, prepared/registered a new collection, built its seven displays and activated environment-2311a822f7761b7c. Updated the default manifest for fresh installations and refreshed current audits/references. SQLite backup and previous audit files are retained; old release pinning and original source/UI hashes were verified. The dataset defines texture at 0–30 cm with new codes; six other factors are identical. All 50 runnable backend checks passed; 15 optional starter-kit tests were skipped because their expected legacy paths are absent. All 35 frontend checks passed. Full process/rollback: TEXTURE_UPDATE_2026-11-12.md. No model, criterion approval, staging, commit, push or publication. Reload the map for the new pinned collection and restart Flask for code/default changes.
+
+
 ## 2026-11-12 - Source organization applied
 
 Applied package separation, blueprint/command registration, shared error/input/crop definitions, isolated providers, backend/frontend test directories and recursive deployment inventory. Added three system guides plus honest research/criteria workspace READMEs. Preserved the live database, current/historical GIS, supplied package, UI assets and scientific availability states. Quarantined 92 local review/source-archive files with original/review paths and verified hashes; nothing was permanently deleted. Validation and limits are recorded in TESTING.md. Existing running Flask processes need restarting to import the new modules. New source files remain unstaged; no Git index/commit/remote or data-release activation was changed.

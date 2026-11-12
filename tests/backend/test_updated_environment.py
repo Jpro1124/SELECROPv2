@@ -23,6 +23,7 @@ class UpdatedEnvironmentTests(unittest.TestCase):
     def setUpClass(cls):
         cls.temp = tempfile.TemporaryDirectory()
         cls.config = {"TESTING": True, "DATABASE": str(Path(cls.temp.name) / "fresh.sqlite3"),
+                      "ENVIRONMENT_MANIFEST": str(Path("data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/layer_registry.json").resolve()),
                       "DISPLAY_CACHE": str(Path(cls.temp.name) / "empty-display")}
         cls.app = create_app(cls.config)
         cls.client = cls.app.test_client()

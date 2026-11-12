@@ -23,7 +23,7 @@ node --check static/js/navigation.js
 node --test tests/frontend/frontend.test.cjs
 ```
 
-The deployment preflight must verify 81 source checksums, 82 required files including SHA256SUMS.txt, and approximately 19.87 MiB of required data. Never omit checksum-listed files merely because some are supporting records rather than active factors.
+The deployment preflight must verify 110 source checksums, 111 required files including SHA256SUMS.txt, and approximately 22.90 MiB of required data. Never omit checksum-listed files merely because some are supporting records rather than active factors.
 
 Run the app locally with `start.ps1` and check the assessment page. Complete real profiles must show trained-model unavailability; missing shared factors must show Insufficient Data. This deployment does not introduce a trained model.
 

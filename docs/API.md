@@ -1,5 +1,10 @@
 ﻿# API 1.1 — environmental integration
 
+## 2026-11-12 - Texture source version update
+
+Public keys/schemas are unchanged. The current texture factor is a study-derived OpenLandMap v02 0–30 cm estimate with a new source hash, depth/grid metadata and twelve-class dictionary; observed codes are 1/4/6/7. Do not reuse HWSD numeric meanings (for example, new code 4 = Clay loam). Clients must use each pinned release's categories/legend and version metadata. Older release IDs retain their previous values/mappings. NoData behavior, production blocking and model unavailability are unchanged. See TEXTURE_UPDATE_2026-11-12.md.
+
+
 ## 2026-11-12 - Internal package organization
 
 HTTP URL/method pairs, API schemas, payloads, error contracts and release semantics are unchanged. Implementations now live in selecrop/routes/ and call per-app services. See FOLDER_GUIDE.md for Python import paths. The existing /brand/logo.png URL and logo template endpoint remain available.

@@ -1,5 +1,10 @@
 # SELECROP system overview
 
+## Active collection update (2026-11-12)
+
+The current collection is environment-2311a822f7761b7c. Only texture changed to the supplied study-derived OpenLandMap v02 0–30 cm grid/dictionary. Other factors/boundary, architecture, API schemas and UI sources remain unchanged. See TEXTURE_UPDATE_2026-11-12.md for the actual candidate/import/build/activation process and scientific limitations.
+
+
 SELECROP app/design 0.3.0 is a Flask/Jinja and Leaflet application for selected-point environmental screening in Mati City. Real registered environmental extraction is the default. Three crop cards cover cacao, Robusta coffee and ube; validated trained inference remains unavailable. Source organization does not change scientific status or API version.
 
 ```mermaid

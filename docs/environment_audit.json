@@ -1,9 +1,9 @@
 {
-  "environment_release": "environment-5ddea3ec11aacd9a",
+  "environment_release": "environment-2311a822f7761b7c",
   "audit": {
-    "id": "environment-5ddea3ec11aacd9a",
-    "package_id": "Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02",
-    "manifest_sha256": "2b6d5246e4b04de56730f9fdc7ec98d378f6f9b59ed89bea7bbe50d7f05131a6",
+    "id": "environment-2311a822f7761b7c",
+    "package_id": "Mati_Environment_OpenLandMap_Texture_2026-11-12",
+    "manifest_sha256": "5686f7b885ebab3f1be3c357a0a6ce150ec9d9e2652f14876877b23dce431ea2",
     "hash_checks": [
       {
         "file": "01_Administrative_Boundary/Mati_Barangays.geojson",
@@ -262,6 +262,110 @@
         "match": true
       },
       {
+        "file": "07_Soil_Texture/OpenLandMap_0-30cm_2026-11-12/Derivation_Validation.json",
+        "match": true
+      },
+      {
+        "file": "07_Soil_Texture/OpenLandMap_0-30cm_2026-11-12/derive_texture_0_30cm.py",
+        "match": true
+      },
+      {
+        "file": "07_Soil_Texture/OpenLandMap_0-30cm_2026-11-12/Mati_City_Boundary.geojson",
+        "match": true
+      },
+      {
+        "file": "07_Soil_Texture/OpenLandMap_0-30cm_2026-11-12/Mati_Derived_0-30cm_Texture_Class_Counts.csv",
+        "match": true
+      },
+      {
+        "file": "07_Soil_Texture/OpenLandMap_0-30cm_2026-11-12/Mati_Derived_0-30cm_Texture_Preview.png",
+        "match": true
+      },
+      {
+        "file": "07_Soil_Texture/OpenLandMap_0-30cm_2026-11-12/Mati_OpenLandMap_Derived_0-30cm_Data_Status.tif",
+        "match": true
+      },
+      {
+        "file": "07_Soil_Texture/OpenLandMap_0-30cm_2026-11-12/Mati_OpenLandMap_Derived_0-30cm_Sand_Silt_Clay_Percent.tif",
+        "match": true
+      },
+      {
+        "file": "07_Soil_Texture/OpenLandMap_0-30cm_2026-11-12/Mati_Soil_Texture_OpenLandMap_Derived_0-30cm_AllOverlap.qml",
+        "match": true
+      },
+      {
+        "file": "07_Soil_Texture/OpenLandMap_0-30cm_2026-11-12/Mati_Soil_Texture_OpenLandMap_Derived_0-30cm_AllOverlap.tif",
+        "match": true
+      },
+      {
+        "file": "07_Soil_Texture/OpenLandMap_0-30cm_2026-11-12/Mati_Soil_Texture_OpenLandMap_Derived_0-30cm_AllOverlap_Mati_Coverage_Fraction.tif",
+        "match": true
+      },
+      {
+        "file": "07_Soil_Texture/OpenLandMap_0-30cm_2026-11-12/OpenLandMap_Texture_Legend.csv",
+        "match": true
+      },
+      {
+        "file": "07_Soil_Texture/OpenLandMap_0-30cm_2026-11-12/README_Derived_0-30cm_Texture.md",
+        "match": true
+      },
+      {
+        "file": "07_Soil_Texture/OpenLandMap_0-30cm_2026-11-12/SHA256SUMS_Derived_0-30cm.txt",
+        "match": true
+      },
+      {
+        "file": "07_Soil_Texture/OpenLandMap_0-30cm_2026-11-12/source_inputs/clay_0cm.json",
+        "match": true
+      },
+      {
+        "file": "07_Soil_Texture/OpenLandMap_0-30cm_2026-11-12/source_inputs/clay_0cm.tif",
+        "match": true
+      },
+      {
+        "file": "07_Soil_Texture/OpenLandMap_0-30cm_2026-11-12/source_inputs/clay_10cm.json",
+        "match": true
+      },
+      {
+        "file": "07_Soil_Texture/OpenLandMap_0-30cm_2026-11-12/source_inputs/clay_10cm.tif",
+        "match": true
+      },
+      {
+        "file": "07_Soil_Texture/OpenLandMap_0-30cm_2026-11-12/source_inputs/clay_30cm.json",
+        "match": true
+      },
+      {
+        "file": "07_Soil_Texture/OpenLandMap_0-30cm_2026-11-12/source_inputs/clay_30cm.tif",
+        "match": true
+      },
+      {
+        "file": "07_Soil_Texture/OpenLandMap_0-30cm_2026-11-12/source_inputs/sand_0cm.json",
+        "match": true
+      },
+      {
+        "file": "07_Soil_Texture/OpenLandMap_0-30cm_2026-11-12/source_inputs/sand_0cm.tif",
+        "match": true
+      },
+      {
+        "file": "07_Soil_Texture/OpenLandMap_0-30cm_2026-11-12/source_inputs/sand_10cm.json",
+        "match": true
+      },
+      {
+        "file": "07_Soil_Texture/OpenLandMap_0-30cm_2026-11-12/source_inputs/sand_10cm.tif",
+        "match": true
+      },
+      {
+        "file": "07_Soil_Texture/OpenLandMap_0-30cm_2026-11-12/source_inputs/sand_30cm.json",
+        "match": true
+      },
+      {
+        "file": "07_Soil_Texture/OpenLandMap_0-30cm_2026-11-12/source_inputs/sand_30cm.tif",
+        "match": true
+      },
+      {
+        "file": "07_Soil_Texture/OpenLandMap_0-30cm_2026-11-12/source_inputs/Source_Metadata.json",
+        "match": true
+      },
+      {
         "file": "07_Soil_Texture/texture_legend.csv",
         "match": true
       },
@@ -302,6 +406,10 @@
         "match": true
       },
       {
+        "file": "09_Documentation/Release_Validation_2026-11-12.json",
+        "match": true
+      },
+      {
         "file": "09_Documentation/requirements_processing.txt",
         "match": true
       },
@@ -318,6 +426,10 @@
         "match": true
       },
       {
+        "file": "09_Documentation/Texture_Integration_2026-11-12.json",
+        "match": true
+      },
+      {
         "file": "10_Exact_Boundary_Vectors/Mati_Exact_Boundary_Cell_Intersections.gpkg",
         "match": true
       },
@@ -327,6 +439,10 @@
       },
       {
         "file": "README_Methods_AllOverlap.md",
+        "match": true
+      },
+      {
+        "file": "README_RELEASE.md",
         "match": true
       }
     ],
@@ -452,7 +568,7 @@
           126.37553437200017
         ]
       ],
-      "image_url": "/api/overlays/rainfall.png?release_id=environment-5ddea3ec11aacd9a"
+      "image_url": "/api/overlays/rainfall.png?release_id=environment-2311a822f7761b7c"
     },
     {
       "key": "temperature",
@@ -536,7 +652,7 @@
           126.37553437200017
         ]
       ],
-      "image_url": "/api/overlays/temperature.png?release_id=environment-5ddea3ec11aacd9a"
+      "image_url": "/api/overlays/temperature.png?release_id=environment-2311a822f7761b7c"
     },
     {
       "key": "elevation",
@@ -617,7 +733,7 @@
           126.37553437200017
         ]
       ],
-      "image_url": "/api/overlays/elevation.png?release_id=environment-5ddea3ec11aacd9a"
+      "image_url": "/api/overlays/elevation.png?release_id=environment-2311a822f7761b7c"
     },
     {
       "key": "slope",
@@ -698,7 +814,7 @@
           126.37553437200017
         ]
       ],
-      "image_url": "/api/overlays/slope.png?release_id=environment-5ddea3ec11aacd9a"
+      "image_url": "/api/overlays/slope.png?release_id=environment-2311a822f7761b7c"
     },
     {
       "key": "ph",
@@ -779,69 +895,73 @@
           126.37553437200017
         ]
       ],
-      "image_url": "/api/overlays/ph.png?release_id=environment-5ddea3ec11aacd9a"
+      "image_url": "/api/overlays/ph.png?release_id=environment-2311a822f7761b7c"
     },
     {
       "key": "texture",
       "label": "Soil texture",
       "available": true,
       "reason": null,
-      "version": "4c927792a43373377c3100b218fd2d728aba487d79465d0c400dd8af08fe7232",
+      "version": "8808b531a461cb5fc66eab8f13f77ede6fd731df9046ef7dfc18df0d6f674fec",
       "type": "categorical",
       "unit": "categorical code",
-      "source": "User-supplied HWSD v2.0 raster and database",
+      "source": "OpenLandMap mean sand and clay percentage rasters, v02, point depths 0/10/30 cm; Study-derived estimate; not an official published OpenLandMap 0\u201330 cm layer",
       "period": null,
-      "depth": "0\u201320 cm",
+      "depth": "0\u201330 cm; study-derived depth average",
       "resolution": {
-        "x": 0.00833333333333333,
-        "y": 0.00833333333333333,
+        "x": 0.002083333,
+        "y": 0.002083333,
         "unit": "degrees"
       },
       "crs": "EPSG:4326",
       "nodata": 0.0,
       "counts": {
-        "valid_cells": 928,
-        "city_cell_centres": 839,
-        "missing_inside_city": 1,
-        "valid_outside_city": 90,
-        "overlapping_cells": 1042,
-        "source_nodata_within_overlap": 114,
+        "valid_cells": 13564,
+        "city_cell_centres": 13339,
+        "missing_inside_city": 237,
+        "valid_outside_city": 462,
+        "overlapping_cells": 14222,
+        "source_nodata_within_overlap": 658,
         "valid_outside_overlap": 0
       },
-      "minimum": 5.0,
-      "maximum": 10.0,
+      "minimum": 1.0,
+      "maximum": 7.0,
       "mask_policy": "positive_area_overlap",
       "coverage_note": "Whole native cells may cross the outline; sample points must be inside Mati. Genuine source gaps retained.",
       "categories": {
-        "1": "Clay (heavy)",
+        "1": "Clay",
         "2": "Silty clay",
-        "3": "Clay (light)",
-        "4": "Silty clay loam",
-        "5": "Clay loam",
-        "6": "Silt",
-        "7": "Silt loam",
-        "8": "Sandy clay",
-        "9": "Loam",
-        "10": "Sandy clay loam",
-        "11": "Sandy loam",
-        "12": "Loamy sand",
-        "13": "Sand"
+        "3": "Sandy clay",
+        "4": "Clay loam",
+        "5": "Silty clay loam",
+        "6": "Sandy clay loam",
+        "7": "Loam",
+        "8": "Silt loam",
+        "9": "Sandy loam",
+        "10": "Silt",
+        "11": "Loamy sand",
+        "12": "Sand"
       },
       "legend": [
         {
-          "code": 5,
-          "label": "Clay loam",
+          "code": 1,
+          "label": "Clay",
           "color": "#edf8fb"
         },
         {
-          "code": 9,
-          "label": "Loam",
+          "code": 4,
+          "label": "Clay loam",
           "color": "#b2e2e2"
         },
         {
-          "code": 10,
+          "code": 6,
           "label": "Sandy clay loam",
           "color": "#66c2a4"
+        },
+        {
+          "code": 7,
+          "label": "Loam",
+          "color": "#2ca25f"
         },
         {
           "label": "No Data / unavailable",
@@ -851,7 +971,7 @@
       "display_breaks": null,
       "breaks_method": null,
       "resampling": "nearest",
-      "style_version": "0c9b541d4a482e65",
+      "style_version": "1be9032213acb1e0",
       "bounds": [
         [
           6.269284704000086,
@@ -862,7 +982,7 @@
           126.37553437200017
         ]
       ],
-      "image_url": "/api/overlays/texture.png?release_id=environment-5ddea3ec11aacd9a"
+      "image_url": "/api/overlays/texture.png?release_id=environment-2311a822f7761b7c"
     },
     {
       "key": "drainage",
@@ -934,7 +1054,7 @@
           126.37553437200017
         ]
       ],
-      "image_url": "/api/overlays/drainage.png?release_id=environment-5ddea3ec11aacd9a"
+      "image_url": "/api/overlays/drainage.png?release_id=environment-2311a822f7761b7c"
     }
   ],
   "display_products": [
@@ -1065,8 +1185,8 @@
     },
     {
       "key": "texture",
-      "checksum": "741ebc8ef924db6d67f67f3f7db14b6ff5c7f53172a6554af28d7ef9e3d2f87f",
-      "style_version": "0c9b541d4a482e65",
+      "checksum": "8f1b11a222cd8b24dafb3cad7b3f7ff273ebb8749f059f7a60f3f0e4738b0ed6",
+      "style_version": "1be9032213acb1e0",
       "bounds": [
         [
           6.269284704000086,

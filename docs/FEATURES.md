@@ -1,5 +1,10 @@
 # Feature register — app/design 0.3.0
 
+## 2026-11-12 - OpenLandMap 0–30 cm texture activated
+
+Replaced the active texture source through a new immutable complete collection, environment-2311a822f7761b7c. The supplied study-derived OpenLandMap v02 raster, twelve-class legend and native 0.002083333° grid replace HWSD D1 texture; the six other factors and boundary retain identical source hashes/metadata. Missing source cells stay null. Added a reproducible release-preparation command and eight actual-data regressions; existing filter tests resolve source-specific codes by label. Current/fresh-install defaults agree, older release pinning works, and UI source files remain unchanged. See TEXTURE_UPDATE_2026-11-12.md and texture_update_validation.json. No model or agricultural approval was added.
+
+
 ## 2026-11-12 - Package organization and reversible review folder
 
 Separated Flask configuration, command registration, route blueprints, services, shared validation/errors, SQLite access and data import. Moved existing tests into backend/frontend folders and updated CI/active commands. Added recursive nested-Python deployment inventory and management-command regressions. Templates, CSS, JavaScript, icons, logo, public URL/method contracts and source GIS retain their existing bytes/behavior. New crop-requirements and research folders are documented scaffolding only. Added SYSTEM_OVERVIEW, SYSTEM_FLOW and FOLDER_GUIDE. Moved 92 local manuscript/outer-archive artifacts into review_trash with per-file hashes and restore guidance; no permanent deletion or scientific release activation. See TESTING.md for verification.

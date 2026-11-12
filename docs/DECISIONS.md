@@ -1,5 +1,10 @@
 # Decisions
 
+## 2026-11-12 - Activate supplied texture through a new complete release
+
+The user requested applying the incoming texture update. Inspect and reproduce the supplied study-derived 0–30 cm product, keep the original ZIP/package unchanged, prepare a self-contained collection containing the six inherited factors/boundary and the new texture with its own code/depth metadata, validate as a candidate, back up SQLite, build displays and explicitly activate. Never overwrite an active TIFF or silently reinterpret old codes. Preserve old registry rows/source paths and previous audit/reference evidence. Include supplied fraction inputs/QA/methods as support, not extra predictors. Record source gaps, derivation assumptions and lack of field/agricultural validation. Production/model availability remains blocked. No source staging, commit, publication or unrelated old_rasters changes are part of the operation.
+
+
 ## 2026-11-12 - Organize source without migrating scientific data or live state
 
 Use focused packages rather than one large factory and flat module collection. Keep existing service method contracts, public URLs, entry points, error/result semantics, release pinning and explicit production blocking. Preserve GIS files, package structure, historical paths and the live database; no schema migration or release activation is needed. Keep current static assets at their existing paths to preserve presentation. Introduce research/criteria directories with honest README status only. Separate test types while preserving recursive discovery. Retain original historical documentation. Quarantine only named non-runtime local artifacts with checksum inventory; retain the original outer archive as a backup candidate and never equate folder placement with criterion/model approval. No staging, commit, push, merge or publication is part of this change.

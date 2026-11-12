@@ -119,7 +119,18 @@ def import_environment(registry, manifest, activate=False):
                     if not any(item["file"] == layer["legend"]["source_file"] and item["match"] for item in hashes):
                         raise ValueError("Legend hash mismatch")
                     with legend_path.open(encoding="utf-8-sig", newline="") as stream:
-                        categories = {row["code"]: row["class"] for row in csv.DictReader(stream) if int(row["code"]) != ds.nodata}
+                        reader = csv.DictReader(stream)
+                        label_column = layer["legend"].get("label_column", "class")
+                        if label_column not in (reader.fieldnames or []) or "code" not in reader.fieldnames:
+                            raise ValueError("Categorical legend code/label columns are missing")
+                        categories = {}
+                        for row in reader:
+                            code = int(row["code"])
+                            if code == ds.nodata:
+                                continue
+                            if str(code) in categories or not row[label_column].strip():
+                                raise ValueError("Categorical legend codes must be unique with nonempty labels")
+                            categories[str(code)] = row[label_column].strip()
                     present = sorted(int(item) for item in np.unique(values))
                     meta.update(categories=categories, legend_checksum=checksum(legend_path), present_codes=present)
                     meta["legend"] = [{"code": code, "label": categories.get(str(code), f"Unmapped code {code}"), "color": COLORS[index % len(COLORS)]} for index, code in enumerate(present)]

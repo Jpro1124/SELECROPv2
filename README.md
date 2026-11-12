@@ -1,5 +1,10 @@
 ﻿# SELECROP
 
+## Active texture update (2026-11-12)
+
+The active/fresh-install collection is `environment-2311a822f7761b7c`, package `Mati_Environment_OpenLandMap_Texture_2026-11-12`. It uses supplied study-derived OpenLandMap v02 **0–30 cm** texture with its own dictionary; the six other factors and boundary are unchanged. [Exact steps, assumptions, files and rollback](docs/TEXTURE_UPDATE_2026-11-12.md). Current package checks: 110 hashes, 111 required files, 22.90 MiB. Old sources remain intact; reload the map to use the new pinned release. Models remain unavailable.
+
+
 ## Source organization (2026-11-12)
 
 Start with [system overview](docs/SYSTEM_OVERVIEW.md), [end-to-end flow](docs/SYSTEM_FLOW.md) and [folder/migration guide](docs/FOLDER_GUIDE.md). Backend logic is grouped under `selecrop/routes`, `services`, `database` and `data_import`. Tests live in `tests/backend` and `tests/frontend`; use `node --test tests/frontend/frontend.test.cjs`. Existing startup commands, URLs and UI remain the same. Restart a running Flask process to load the new modules.
@@ -21,7 +26,7 @@ From this project directory:
 
 The launcher creates `.venv` if needed, installs the pinned requirements, and runs with the project Python from the correct directory. If script execution is restricted, use `powershell -NoProfile -ExecutionPolicy Bypass -File .\start.ps1`. Alternatively run `.\.venv\Scripts\python.exe app.py` with the existing environment. Open http://127.0.0.1:5000/assess. Read-only Environmental Data is at http://127.0.0.1:5000/admin/environment. The development server binds to loopback.
 
-The supplied November 2 updated ZIP is extracted under `data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/`. Keep that directory intact. Fresh databases automatically validate and import its manifest. The current database has been explicitly updated to `environment-5ddea3ec11aacd9a`; the previous release and sources remain available. First-run backend checks use a fresh database and empty display cache. Installation requires internet if dependencies are absent; map tiles/CDN libraries also require internet.
+The new current collection is under `data/releases/Mati_Environment_OpenLandMap_Texture_2026-11-12/`. Fresh databases validate/import this manifest. The current database explicitly selects `environment-2311a822f7761b7c`. The November 2 package remains intact under its original directory and is still addressable by its release ID. First-run checks use disposable databases/caches. Dependency installation, map tiles and CDN libraries may require internet.
 
 A fresh database imports the manifest once. Existing databases use their registered release; JSON changes never edit live settings. Missing/inconsistent assets report unavailable status without switching to simulated data.
 
@@ -38,7 +43,7 @@ Real assessments extract actual environmental values and show **Trained model un
 instance/selecrop.sqlite3 is the only live registry, with separate tables for releases/layers, display products, accounts, criteria, saved assessments and model records. Accounts/history are not exposed; guest points are never saved to SQLite or research logs. Tab session storage remembers selection only. No public web mutations exist; authenticated web administration remains unfinished. Trusted local operators manage imports through Flask CLI:
 
 ~~~powershell
-.\.venv\Scripts\python.exe -m flask --app app import-environment data/releases/Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02/layer_registry.json
+.\.venv\Scripts\python.exe -m flask --app app import-environment data/releases/Mati_Environment_OpenLandMap_Texture_2026-11-12/layer_registry.json
 .\.venv\Scripts\python.exe -m flask --app app activate-environment <printed-release-id>
 .\.venv\Scripts\python.exe -m flask --app app build-displays
 ~~~

@@ -1,0 +1,9 @@
+code,class,present_in_Mati_overlap
+0,NoData,True
+1,Excessively drained,False
+2,Somewhat excessively drained,False
+3,Well drained,False
+4,Moderately well drained,True
+5,Imperfectly drained,False
+6,Poorly drained,True
+7,Very poorly drained,False

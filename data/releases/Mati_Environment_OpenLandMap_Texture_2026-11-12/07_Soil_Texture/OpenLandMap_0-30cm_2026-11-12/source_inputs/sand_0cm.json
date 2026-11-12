@@ -1,0 +1,44 @@
+{
+  "property": "sand",
+  "depth_cm": 0,
+  "url": "https://s3.eu-central-1.wasabisys.com/openlandmap/predicted250m/sol_sand.wfraction_usda.3a1a1a_m_250m_b0..0cm_1950..2017_v0.2.tif",
+  "file_size_bytes": 2108219036,
+  "etag": "\"917187c173ea87d2c0505b6d7b64fd25-252\"",
+  "subset_file": "sand_0cm.tif",
+  "subset_sha256": "f6e600a196a5f343b567ee28758951dff51bb04fbf5b6c302e860038ec5c6127",
+  "crs": "EPSG:4326",
+  "transform": [
+    0.002083333,
+    0.0,
+    126.10620102300004,
+    0.0,
+    -0.002083333,
+    7.1075128420000055
+  ],
+  "original_transform": [
+    0.002083333,
+    0.0,
+    -180.0,
+    0.0,
+    -0.002083333,
+    87.37
+  ],
+  "original_shape": [
+    71698,
+    172800
+  ],
+  "subset_shape": [
+    403,
+    130
+  ],
+  "source_window": [
+    146931,
+    38526,
+    130,
+    403
+  ],
+  "nodata": 255.0,
+  "masked_cells": 27422,
+  "valid_min": 31,
+  "valid_max": 53
+}

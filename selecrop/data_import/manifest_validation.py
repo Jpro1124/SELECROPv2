@@ -11,7 +11,7 @@ def normalize_manifest(seed, root, verified_hashes, safe_path):
     """Adapt supplied metadata without rewriting the source manifest or pixels."""
     if seed.get("schema_version") != "1.0.0":
         raise ValueError("Unsupported all-overlap manifest schema")
-    audit_path = "09_Documentation/Release_Validation_2026-11-02.json"
+    audit_path = seed.get("validation_record", "09_Documentation/Release_Validation_2026-11-02.json")
     if audit_path not in verified_hashes:
         raise ValueError("Release validation record is not checksum verified")
     audit = json.loads(safe_path(root, audit_path).read_text(encoding="utf-8"))
@@ -31,8 +31,8 @@ def normalize_manifest(seed, root, verified_hashes, safe_path):
         if key in order[:2] and period is None:
             raise ValueError("Wrong active climate baseline")
         primary.append({**item, "id": "slope" if key == "slope_percent" else key,
-                        "source_description": item["source_tags"]["SOURCE"],
-                        "depth_description": {"soil_ph": "0–30 cm", "soil_texture": "0–20 cm"}.get(key),
+                        "source_description": item.get("source_description", item["source_tags"]["SOURCE"]),
+                        "depth_description": item.get("depth_description", {"soil_ph": "0–30 cm", "soil_texture": "0–20 cm"}.get(key)),
                         "period": period, "value_conversion": {"scale": 1, "offset": 0},
                         "dimensions": {"width": item["width"], "height": item["height"]},
                         "nodata_reference": item["nodata"], "data_type_reference": "uint8" if categorical else "float32",

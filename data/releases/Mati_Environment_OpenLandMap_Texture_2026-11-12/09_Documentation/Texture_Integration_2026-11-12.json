@@ -1,0 +1,206 @@
+{
+  "base_package": {
+    "package": "Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02",
+    "verified_checksums": 81,
+    "required_files": 82,
+    "required_data_mib": 19.87
+  },
+  "base_manifest_sha256": "2b6d5246e4b04de56730f9fdc7ec98d378f6f9b59ed89bea7bbe50d7f05131a6",
+  "incoming_archive": "Mati_OpenLandMap_Derived_0-30cm_2026-11-12.zip",
+  "incoming_archive_sha256": "6bd55e5b1af6c6f3b7f85943a537ddc1d7caf9b12f399d14cecba86240d8dbf9",
+  "replacement_factor": "texture",
+  "other_factors": "unchanged source bytes",
+  "verification": {
+    "verified_incoming_files": 25,
+    "boundary_geometry_matches": true,
+    "grid_and_source_arithmetic_verified": true,
+    "counts": {
+      "valid_cells": 13564,
+      "overlapping_cells": 14222,
+      "source_nodata_cells": 658,
+      "valid_centres_outside_mati": 462,
+      "missing_cell_centres_inside_city": 237,
+      "minimum": 1.0,
+      "maximum": 7.0
+    },
+    "class_counts": {
+      "1": 18,
+      "4": 12633,
+      "6": 851,
+      "7": 62
+    },
+    "specification": {
+      "crs": "EPSG:4326",
+      "crs_wkt": "GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AXIS[\"Latitude\",NORTH],AXIS[\"Longitude\",EAST],AUTHORITY[\"EPSG\",\"4326\"]]",
+      "width": 130,
+      "height": 403,
+      "resolution": [
+        0.002083333,
+        0.002083333
+      ],
+      "nodata": 0.0,
+      "source_tags": {
+        "BOUNDARY": "HDX v03; union of 26 Mati barangays; PH1102509; valid_on 2025-02-13",
+        "BOUNDARY_MASK_POLICY": "Whole provider-grid cells with exact positive-area overlap; centres may be outside",
+        "CLASSIFICATION_REFERENCE": "USDA Soil Survey Manual 2017 chapter 3 pp.122\u2013124",
+        "CLASS_LABELS": "{\"1\": \"Clay\", \"2\": \"Silty clay\", \"3\": \"Sandy clay\", \"4\": \"Clay loam\", \"5\": \"Silty clay loam\", \"6\": \"Sandy clay loam\", \"7\": \"Loam\", \"8\": \"Silt loam\", \"9\": \"Sandy loam\", \"10\": \"Silt\", \"11\": \"Loamy sand\", \"12\": \"Sand\"}",
+        "DEPTH_INTERVAL_CM": "0-30",
+        "DEPTH_MODEL": "Piecewise linear between 0,10,30 cm; depth-weighted, not soil-mass-weighted",
+        "DERIVATION": "For each percentage: (F0+3*F10+2*F30)/6; then USDA classification",
+        "GRID_POLICY": "Provider v02 fraction grid preserved; no horizontal resampling",
+        "LICENSE": "CC-BY-SA-4.0 for OpenLandMap data and derivative; boundary provider terms apply",
+        "NODATA_POLICY": "0; outside overlap or any required input missing/invalid; no gap filling",
+        "PRODUCT": "Derived depth-averaged USDA soil texture class, 0\u201330 cm",
+        "RELEASE_DATE": "2026-11-12",
+        "SILT_METHOD": "100 minus sand minus clay; invalid compositions excluded",
+        "SOURCE": "OpenLandMap mean sand and clay percentage rasters, v02, point depths 0/10/30 cm",
+        "STATUS": "Study-derived estimate; not an official published OpenLandMap 0\u201330 cm layer",
+        "AREA_OR_POINT": "Area"
+      },
+      "sha256": "8808b531a461cb5fc66eab8f13f77ede6fd731df9046ef7dfc18df0d6f674fec"
+    },
+    "incoming_report": {
+      "derived_product": {
+        "PRODUCT": "Derived depth-averaged USDA soil texture class, 0\u201330 cm",
+        "SOURCE": "OpenLandMap mean sand and clay percentage rasters, v02, point depths 0/10/30 cm",
+        "DERIVATION": "For each percentage: (F0+3*F10+2*F30)/6; then USDA classification",
+        "DEPTH_INTERVAL_CM": "0-30",
+        "DEPTH_MODEL": "Piecewise linear between 0,10,30 cm; depth-weighted, not soil-mass-weighted",
+        "SILT_METHOD": "100 minus sand minus clay; invalid compositions excluded",
+        "BOUNDARY": "HDX v03; union of 26 Mati barangays; PH1102509; valid_on 2025-02-13",
+        "BOUNDARY_MASK_POLICY": "Whole provider-grid cells with exact positive-area overlap; centres may be outside",
+        "NODATA_POLICY": "0; outside overlap or any required input missing/invalid; no gap filling",
+        "GRID_POLICY": "Provider v02 fraction grid preserved; no horizontal resampling",
+        "CLASS_LABELS": "{\"1\": \"Clay\", \"2\": \"Silty clay\", \"3\": \"Sandy clay\", \"4\": \"Clay loam\", \"5\": \"Silty clay loam\", \"6\": \"Sandy clay loam\", \"7\": \"Loam\", \"8\": \"Silt loam\", \"9\": \"Sandy loam\", \"10\": \"Silt\", \"11\": \"Loamy sand\", \"12\": \"Sand\"}",
+        "CLASSIFICATION_REFERENCE": "USDA Soil Survey Manual 2017 chapter 3 pp.122\u2013124",
+        "RELEASE_DATE": "2026-11-12",
+        "LICENSE": "CC-BY-SA-4.0 for OpenLandMap data and derivative; boundary provider terms apply",
+        "STATUS": "Study-derived estimate; not an official published OpenLandMap 0\u201330 cm layer"
+      },
+      "crs": "EPSG:4326",
+      "shape_rows_columns": [
+        403,
+        130
+      ],
+      "transform": [
+        0.002083333,
+        0.0,
+        126.10620102300004,
+        0.0,
+        -0.002083333,
+        7.1075128420000055
+      ],
+      "resolution_degrees": [
+        0.002083333,
+        0.002083333
+      ],
+      "boundary_sha256": "aebc4bd982f933afa8b861aa7bc955a38517de53b8175164141843082ce24a41",
+      "counts": {
+        "all_positive_overlap_cells": 14222,
+        "valid_estimates": 13564,
+        "required_source_nodata_within_overlap": 658,
+        "invalid_composition_within_available_overlap": 0,
+        "valid_cell_centres_outside_mati": 462,
+        "partial_overlap_cells": 1760
+      },
+      "class_counts": [
+        {
+          "code": 1,
+          "texture": "Clay",
+          "valid_cells": 18,
+          "valid_centres_outside_mati": 1
+        },
+        {
+          "code": 4,
+          "texture": "Clay loam",
+          "valid_cells": 12633,
+          "valid_centres_outside_mati": 401
+        },
+        {
+          "code": 6,
+          "texture": "Sandy clay loam",
+          "valid_cells": 851,
+          "valid_centres_outside_mati": 44
+        },
+        {
+          "code": 7,
+          "texture": "Loam",
+          "valid_cells": 62,
+          "valid_centres_outside_mati": 16
+        }
+      ],
+      "classifier_checks": {
+        "reference_examples_and_boundaries": 19,
+        "triangle_lattice_compositions": 20301,
+        "every_test_composition_exactly_one_class": true
+      },
+      "input_subsets": [
+        {
+          "file": "sand_0cm.tif",
+          "sha256": "f6e600a196a5f343b567ee28758951dff51bb04fbf5b6c302e860038ec5c6127",
+          "SOURCE_ETAG": "\"917187c173ea87d2c0505b6d7b64fd25-252\"",
+          "SOURCE_URL": "https://s3.eu-central-1.wasabisys.com/openlandmap/predicted250m/sol_sand.wfraction_usda.3a1a1a_m_250m_b0..0cm_1950..2017_v0.2.tif",
+          "UNITS": "percent",
+          "VERSION": "v02",
+          "AREA_OR_POINT": "Area"
+        },
+        {
+          "file": "sand_10cm.tif",
+          "sha256": "37e4a3219fbb3719e59afe8ae6cb4d3f7bfd58cf479f4d0b52424fcf69a5986c",
+          "SOURCE_ETAG": "\"1776ae1e3cc1a79ea12cf2706f2a4928-252\"",
+          "SOURCE_URL": "https://s3.eu-central-1.wasabisys.com/openlandmap/predicted250m/sol_sand.wfraction_usda.3a1a1a_m_250m_b10..10cm_1950..2017_v0.2.tif",
+          "UNITS": "percent",
+          "VERSION": "v02",
+          "AREA_OR_POINT": "Area"
+        },
+        {
+          "file": "sand_30cm.tif",
+          "sha256": "3c48ce8552f141bd103b4b41350435c0556d83cd3dddc4d1369d7de6689a4313",
+          "SOURCE_ETAG": "\"0a97c5672617fcee1f3b485914b5238b-253\"",
+          "SOURCE_URL": "https://s3.eu-central-1.wasabisys.com/openlandmap/predicted250m/sol_sand.wfraction_usda.3a1a1a_m_250m_b30..30cm_1950..2017_v0.2.tif",
+          "UNITS": "percent",
+          "VERSION": "v02",
+          "AREA_OR_POINT": "Area"
+        },
+        {
+          "file": "clay_0cm.tif",
+          "sha256": "5c2a03a9d2b46ac4b924b41f139a1c6b03f2b20d1a17a4b83ee055baff5e1c83",
+          "SOURCE_ETAG": "\"24bc69d2a27be0e5fca07be9fb1372c6-212\"",
+          "SOURCE_URL": "https://s3.eu-central-1.wasabisys.com/openlandmap/predicted250m/sol_clay.wfraction_usda.3a1a1a_m_250m_b0..0cm_1950..2017_v0.2.tif",
+          "UNITS": "percent",
+          "VERSION": "v02",
+          "AREA_OR_POINT": "Area"
+        },
+        {
+          "file": "clay_10cm.tif",
+          "sha256": "de28d537faf9921a961189c93fef0fafa1cb1e54fcca4028dd3c44c68f4d6443",
+          "SOURCE_ETAG": "\"0e92a146cbac75a22f188cb9127cb822-213\"",
+          "SOURCE_URL": "https://s3.eu-central-1.wasabisys.com/openlandmap/predicted250m/sol_clay.wfraction_usda.3a1a1a_m_250m_b10..10cm_1950..2017_v0.2.tif",
+          "UNITS": "percent",
+          "VERSION": "v02",
+          "AREA_OR_POINT": "Area"
+        },
+        {
+          "file": "clay_30cm.tif",
+          "sha256": "76e440d2af10a8dd5fffaa1a55ca8948562993fc78e8ddc7ef437bbb4abd3e1f",
+          "SOURCE_ETAG": "\"92f12f57d8538c3ed5d25675373c88df-216\"",
+          "SOURCE_URL": "https://s3.eu-central-1.wasabisys.com/openlandmap/predicted250m/sol_clay.wfraction_usda.3a1a1a_m_250m_b30..30cm_1950..2017_v0.2.tif",
+          "UNITS": "percent",
+          "VERSION": "v02",
+          "AREA_OR_POINT": "Area"
+        }
+      ],
+      "checks": {
+        "all_six_inputs_coregistered": true,
+        "all_valid_depth_compositions_sum_to_100": true,
+        "independent_trapezoid_formula_matches_weights": true,
+        "all_valid_predictions_classified_once": true,
+        "all_touched_rasterization_covers_all_positive_cells": true,
+        "exact_coverage_area_relative_error": 6.531907817659504e-14,
+        "resampling": "none",
+        "gap_filling": "none",
+        "all_four_output_rasters_reopened_and_verified": true
+      }
+    }
+  }
+}

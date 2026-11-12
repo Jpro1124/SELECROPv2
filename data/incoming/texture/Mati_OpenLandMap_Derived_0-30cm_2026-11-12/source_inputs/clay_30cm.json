@@ -1,0 +1,44 @@
+{
+  "property": "clay",
+  "depth_cm": 30,
+  "url": "https://s3.eu-central-1.wasabisys.com/openlandmap/predicted250m/sol_clay.wfraction_usda.3a1a1a_m_250m_b30..30cm_1950..2017_v0.2.tif",
+  "file_size_bytes": 1811661744,
+  "etag": "\"92f12f57d8538c3ed5d25675373c88df-216\"",
+  "subset_file": "clay_30cm.tif",
+  "subset_sha256": "76e440d2af10a8dd5fffaa1a55ca8948562993fc78e8ddc7ef437bbb4abd3e1f",
+  "crs": "EPSG:4326",
+  "transform": [
+    0.002083333,
+    0.0,
+    126.10620102300004,
+    0.0,
+    -0.002083333,
+    7.1075128420000055
+  ],
+  "original_transform": [
+    0.002083333,
+    0.0,
+    -180.0,
+    0.0,
+    -0.002083333,
+    87.37
+  ],
+  "original_shape": [
+    71698,
+    172800
+  ],
+  "subset_shape": [
+    403,
+    130
+  ],
+  "source_window": [
+    146931,
+    38526,
+    130,
+    403
+  ],
+  "nodata": 255.0,
+  "masked_cells": 27422,
+  "valid_min": 22,
+  "valid_max": 45
+}

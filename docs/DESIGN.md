@@ -1,5 +1,10 @@
 # Design system 0.3.0
 
+## 2026-11-12 - Source-specific texture metadata and immutable replacement
+
+The active texture comes from the new supplied OpenLandMap-derived 0–30 cm class grid. Register its own code dictionary, depth, provenance and matching coverage grid; never reuse HWSD codes or advertise the derived estimate as an official published depth layer. The manifest adapter now supports an explicit checksum-verified validation record and source/depth descriptions. CSV category import supports a declared label column with the legacy class-column default retained. All seven source values still use native containing cells; texture display is nearest-neighbour. Its new checksum/legend create a distinct display/cache identity. Template/CSS/JS/icon/logo bytes, request schemas, states and stale-response behavior are unchanged. Existing tabs retain their pinned release until reload.
+
+
 ## 2026-11-12 - Internal organization with stable public presentation
 
 The factory now wires per-app services and registers page/environment/recommendation/map blueprints. Routes obtain instances from current_app.extensions. Shared errors, coordinates and crop identifiers are independent of mocks; native GIS helpers stay reusable in gis.py. Real place search is independent of the legacy mock overlay-metadata helper. Draft-expression checking lives in criteria_service, distinct from criteria_import. Configuration keeps project-root paths and existing default mode/database/cache/manifest values. The root logo endpoint is retained for existing templates; internal blueprint endpoint names are namespaced. UI source files are unchanged. Review artifacts are outside runtime/import/research activation paths. See FOLDER_GUIDE.md for the exact move map.

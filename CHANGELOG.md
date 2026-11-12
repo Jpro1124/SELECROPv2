@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-11-12 - Updated active soil texture
+
+- Activated environment-2311a822f7761b7c using the supplied study-derived OpenLandMap v02 0–30 cm categorical raster and its own legend/coverage.
+- Preserved previous release/sources; retained identical other six factors and boundary; backed up SQLite and historical audit evidence.
+- Added explicit validation-record/source/depth and category-label-column import support plus a release-preparation script and eight actual-data regressions.
+- Updated fresh-install defaults and current source/version/audit documentation. Verified missing values, source-specific codes, overlays/filters and old-release pinning without changing UI assets.
+- 50 backend checks passed, 15 optional legacy tests skipped; 35 frontend checks passed. No model training/activation, criterion approval, staging or publication.
+
+
 ## 2026-11-12 - Organized source packages and recoverable cleanup
 
 - Extracted configuration, CLI registration and HTTP blueprints from the factory; grouped processing, SQLite and import code into packages.

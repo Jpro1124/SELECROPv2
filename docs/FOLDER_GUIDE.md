@@ -1,5 +1,10 @@
 # Folder guide after organization — 2026-11-12
 
+## Current texture collection (2026-11-12)
+
+`data/releases/Mati_Environment_OpenLandMap_Texture_2026-11-12/` is the new self-contained active/fresh-default package. Its new texture source lives in `07_Soil_Texture/OpenLandMap_0-30cm_2026-11-12/`. The incoming ZIP/extraction remain in `data/incoming/texture/`; the November 2 package remains unchanged. `scripts/prepare_texture_release.py` prepares a candidate but never imports/activates it. Database backup: `instance/backups/`; prior current audit files: `docs/history/environment-5ddea3ec11aacd9a/`. User-managed `data/old_rasters/` is untouched; optional earlier-kit tests skip when original expected paths are absent. See TEXTURE_UPDATE_2026-11-12.md for exact paths and operations.
+
+
 ```text
 SELECROPv2/
 ├── app.py, start.ps1, requirements*.txt, render.yaml

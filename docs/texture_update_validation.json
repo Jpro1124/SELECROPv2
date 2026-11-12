@@ -1,0 +1,123 @@
+{
+  "previous_release": "environment-5ddea3ec11aacd9a",
+  "active_release": "environment-2311a822f7761b7c",
+  "historical_rows_unchanged": true,
+  "protected_sources_ui_unchanged": true,
+  "research_counts_unchanged": true,
+  "candidate_display_count": 7,
+  "backup": "instance/backups/selecrop-before-texture-update-20261112.sqlite3",
+  "date": "2026-11-12",
+  "incoming_archive_sha256": "6bd55e5b1af6c6f3b7f85943a537ddc1d7caf9b12f399d14cecba86240d8dbf9",
+  "manifest_sha256": "5686f7b885ebab3f1be3c357a0a6ce150ec9d9e2652f14876877b23dce431ea2",
+  "bundle": {
+    "package": "Mati_Environment_OpenLandMap_Texture_2026-11-12",
+    "verified_checksums": 110,
+    "required_files": 111,
+    "required_data_mib": 22.9
+  },
+  "incoming_hash_entries_verified": 25,
+  "reproduction": {
+    "Mati_Soil_Texture_OpenLandMap_Derived_0-30cm_AllOverlap.tif": {
+      "incoming_sha256": "8808b531a461cb5fc66eab8f13f77ede6fd731df9046ef7dfc18df0d6f674fec",
+      "reproduced_arrays_identical": true
+    },
+    "Mati_Soil_Texture_OpenLandMap_Derived_0-30cm_AllOverlap_Mati_Coverage_Fraction.tif": {
+      "incoming_sha256": "5a6d00ab942097c3b6d0dc5939f915aa01f747228cbd691b569ea9c8f4fb3c6d",
+      "reproduced_arrays_identical": true
+    },
+    "Mati_OpenLandMap_Derived_0-30cm_Sand_Silt_Clay_Percent.tif": {
+      "incoming_sha256": "68cd2af3625e5459850540b3338cbffdc25c3eeb91d02236a4a03321324a3c66",
+      "reproduced_arrays_identical": true
+    },
+    "Mati_OpenLandMap_Derived_0-30cm_Data_Status.tif": {
+      "incoming_sha256": "255e13a8735e784597e6ca496f13da45b615321be6c319dd0e8d5213feed07a0",
+      "reproduced_arrays_identical": true
+    }
+  },
+  "texture_before": {
+    "available": true,
+    "cell": {
+      "column": 22,
+      "row": 4
+    },
+    "code": 10,
+    "crs": "EPSG:4326",
+    "decoded_label": "Sandy clay loam",
+    "depth": "0\u201320 cm",
+    "extraction_method": "native containing cell; no interpolation",
+    "group": "Soil",
+    "key": "texture",
+    "label": "Soil texture",
+    "missing_reason": null,
+    "period": null,
+    "resolution": {
+      "unit": "degrees",
+      "x": 0.00833333333333333,
+      "y": 0.00833333333333333
+    },
+    "source": "User-supplied HWSD v2.0 raster and database",
+    "unit": "categorical code",
+    "value": "Sandy clay loam",
+    "verified": true,
+    "version": "4c927792a43373377c3100b218fd2d728aba487d79465d0c400dd8af08fe7232"
+  },
+  "texture_after": {
+    "available": true,
+    "cell": {
+      "column": 85,
+      "row": 18
+    },
+    "code": 4,
+    "crs": "EPSG:4326",
+    "decoded_label": "Clay loam",
+    "depth": "0\u201330 cm; study-derived depth average",
+    "extraction_method": "native containing cell; no interpolation",
+    "group": "Soil",
+    "key": "texture",
+    "label": "Soil texture",
+    "missing_reason": null,
+    "period": null,
+    "resolution": {
+      "unit": "degrees",
+      "x": 0.002083333,
+      "y": 0.002083333
+    },
+    "source": "OpenLandMap mean sand and clay percentage rasters, v02, point depths 0/10/30 cm; Study-derived estimate; not an official published OpenLandMap 0\u201330 cm layer",
+    "unit": "categorical code",
+    "value": "Clay loam",
+    "verified": true,
+    "version": "8808b531a461cb5fc66eab8f13f77ede6fd731df9046ef7dfc18df0d6f674fec"
+  },
+  "native_texture_counts": {
+    "valid_cells": 13564,
+    "city_cell_centres": 13339,
+    "missing_inside_city": 237,
+    "valid_outside_city": 462,
+    "overlapping_cells": 14222,
+    "source_nodata_within_overlap": 658,
+    "valid_outside_overlap": 0
+  },
+  "other_six_factor_records_identical": true,
+  "fresh_default_uses_new_release": true,
+  "all_seven_overlay_responses_ok": true,
+  "old_pinned_release_still_works": true,
+  "source_and_ui_files_unchanged": 100,
+  "research_counts": {
+    "criteria_versions": 0,
+    "crop_criteria": 0,
+    "models": 0,
+    "users": 0,
+    "saved_assessments": 0
+  },
+  "backend_tests": {
+    "discovered": 65,
+    "passed": 50,
+    "skipped": 15,
+    "skip_reason": "Expected original starter-kit paths absent; optional legacy tests skipped. Versioned November 2/current release tests ran."
+  },
+  "frontend_tests_passed": 35,
+  "limitations": [
+    "Local supplied-source reproducibility and GIS integrity checks; not field accuracy or agricultural review",
+    "No live external downloads were repeated; no model trained or activated"
+  ]
+}
