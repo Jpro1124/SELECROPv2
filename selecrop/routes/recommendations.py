@@ -13,7 +13,7 @@ def assessment_api():
     mode = current_app.config["ASSESSMENT_MODE"]
     if mode == "draft":
         return jsonify(current_app.extensions["recommendations"].response(payload, assess=request.path.endswith("assess")))
-    result = (MockProvider() if mode == "prototype" else ProductionProvider()).assess(payload)
+    result = (MockProvider(current_app.config["MOCK_TRAINED_BUNDLE"]) if mode == "prototype" else ProductionProvider()).assess(payload)
     if request.path.endswith("environment"):
         result["crops"] = []; result["recommended_crop_ids"] = []
     return jsonify(result)

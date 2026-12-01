@@ -1,5 +1,13 @@
 ﻿# API 1.1 — environmental integration
 
+## 2026-12-01 - Temporary mock models
+
+Optional server config `MOCK_TRAINED_BUNDLE=models/mock/generated/<run>` now selects fitted synthetic demo pipelines for the same explicit mock provider. These return `kind: synthetic_trained_mock`, `trained: true`, `simulated: true`, `training_scope: synthetic_demo_only`, `agriculturally_validated: false`, algorithm and bundle/crop versions. Missing required factors suppress estimator calls and return null prediction. `reference_status` describes the separate direct fictional checks, and `agrees_with_demo_reference` records agreement without implying model attribution. No public request selects a bundle/path or starts training. The default JSON placeholder remains `trained: false`. Real/production behavior is unchanged. See [training/use commands](TRAIN_MOCK_MODELS.md).
+
+Explicit `provider: mock` uses `models/mock/crop_models.json`, not trained scientific models. `recommendation.method` is `mock_model`, status is `simulated`, and crop models have `available: true`, `simulated: true`, `trained: false`, kind `deterministic_fixture_model`, a content-addressed version and a simulated public-state prediction. Required missing values give `insufficient_data` with null prediction. No probability or performance score is returned.
+
+`versions.mock_model` identifies the artifact; `versions.models` lists per-crop versions. Clients send the profile's shared version as `mock_model_version` on mock assessment. A stale version returns 409 `refresh_required`; missing/invalid artifacts return 503 `mock_model_unavailable`. Fictional fixture versions advance to prototype-003 / demo-values-003 / fictional-fixture-003; mock slope is now percent. Draft-mode requests still pin the actual environmental release and validate real city membership, while mock values/results remain simulated. Production and real model availability are unchanged. These explicit mock fields supersede earlier mock-unavailable descriptions below.
+
 ## 2026-11-12 - Texture source version update
 
 Public keys/schemas are unchanged. The current texture factor is a study-derived OpenLandMap v02 0–30 cm estimate with a new source hash, depth/grid metadata and twelve-class dictionary; observed codes are 1/4/6/7. Do not reuse HWSD numeric meanings (for example, new code 4 = Clay loam). Clients must use each pinned release's categories/legend and version metadata. Older release IDs retain their previous values/mappings. NoData behavior, production blocking and model unavailability are unchanged. See TEXTURE_UPDATE_2026-11-12.md.
@@ -18,7 +26,7 @@ Bins and custom ranges within a numeric factor combine by OR. Category arrays su
 
 ## POST /api/filter-search - environmental map matches
 
-Draft real-data mode only. JSON body: {"release_id":"<pinned registered ID>","filters":{"rainfall":{"min":1800,"max":2100},"ph":{"min":5},"texture":{"codes":[10]},"drainage":{"codes":[4]}}. Examples are arbitrary user search conditions, not adopted crop criteria. At least one of rainfall, temperature, elevation, slope, ph, texture or drainage is required. Numeric min/max are inclusive finite numbers, with either side optional; zero is retained. Categories must use registered integer codes. Omitted factors are unrestricted; selected conditions combine with AND. No provider/scenario or arbitrary layer/path is accepted.
+Draft real-data mode only. JSON body: {"release_id":"<pinned registered ID>","filters":{"rainfall":{"min":1800,"max":2100},"ph":{"min":5},"texture":{"codes":[10]}}. Examples are arbitrary user search conditions, not adopted crop criteria. At least one of rainfall, temperature, elevation, slope, ph or texture is required. Numeric min/max are inclusive finite numbers, with either side optional; zero is retained. Categories must use registered integer codes. Omitted factors are unrestricted; selected conditions combine with AND. No provider/scenario or arbitrary layer/path is accepted.
 
 Returns release_id, normalized filters, selected source checksum versions, Leaflet bounds, projected bounds/CRS, grid width/height, matched_pixels, evaluated_pixels, excluded_missing_pixels, color, method, note and an inline PNG image_data_url. Empty results return 200 with matched_pixels=0 and a transparent image. Cache-Control is no-store. No results, filter records, points, criteria, labels or models are persisted. Invalid input:400; unavailable/purged release:409; unavailable/changed assets or disabled prototype/production mode:503. Request size remains capped at 16KiB.
 
@@ -28,12 +36,12 @@ Public requests are read-only or calculate responses without persisting points. 
 
 | Method / path | Contract |
 | --- | --- |
-| GET /api/layers | SQLite release_id, active_release, boundary summary, seven safe records: availability, checksum/version, source/unit/CRS/resolution/period/depth, NoData/counts/min/max, actual category labels, legend/breaks/method/resampling, style_version, bounds, registered image_url |
+| GET /api/layers | SQLite release_id, active_release, boundary summary, six safe records: availability, checksum/version, source/unit/CRS/resolution/period/depth, NoData/counts/min/max, actual category labels, legend/breaks/method/resampling, style_version, bounds, registered image_url |
 | GET /api/sources | Same safe collection contract |
 | GET /api/boundary | release_id, city_boundary and barangays WGS84 GeoJSON FeatureCollections |
 | GET /api/overlays/<registered-key>.png | EPSG:3857 derivative; optional release_id, checksum ETag and X-Display-Style; no arbitrary file/path selector |
 | POST /api/location | Named coordinates and optional release_id; return actual membership/barangay and pinned release |
-| POST /api/environment | Seven-factor profile; provider draft/default or mock; optional release_id, criteria_version; mock accepts scenario |
+| POST /api/environment | Six-factor profile; provider draft/default or mock; optional release_id, criteria_version; mock accepts scenario |
 | POST /api/assess | Same real profile plus model availability and three crop status cards; recommended_crop_ids stays empty until validated model inference is implemented. Mock results remain simulated. |
 | GET /api/criteria | Current or pinned draft version/rules/citations; review and models remain unavailable |
 | GET /api/places?q=... | Photon records filtered by Mati/PH labels; name/address/latitude/longitude/nullable postcode |
@@ -46,9 +54,9 @@ Response: schema_version=1.1, request_id, mode/provider, values_simulated/result
 
 NoData is inspected per dataset (-9999 continuous; 0 categorical). Missing reasons: source_nodata, outside_raster_coverage, unmapped_category or asset_unavailable. Valid 0 remains available. Unmapped categories retain their code and have null value/decoded_label.
 
-Real results have configuration_state=model_configuration_pending, recommendation={method:trained_model, available:false, status:not_available, criteria_role:draft_dataset_reference}, an empty recommended_crop_ids, and unavailable model versions/predictions. Complete profiles have null criteria_status on every crop; no fixed-rule match/fail decisions are computed. Each crop retains seven factor records in comparisons for contract compatibility, with state=model_pending or unavailable, no operator/citation, and no limiting factors. Incomplete profiles always give insufficient_data for all three crops, independently of model availability. No new public suitability status is invented. Mock values/results remain explicitly simulated with isolated fictional equality checks. Criteria imports select draft dataset references only; they cannot enable recommendations, generate training records or activate inference.
+Real results have configuration_state=model_configuration_pending, recommendation={method:trained_model, available:false, status:not_available, criteria_role:draft_dataset_reference}, an empty recommended_crop_ids, and unavailable model versions/predictions. Complete profiles have null criteria_status on every crop; no fixed-rule match/fail decisions are computed. Each crop retains six factor records in comparisons for contract compatibility, with state=model_pending or unavailable, no operator/citation, and no limiting factors. Incomplete profiles always give insufficient_data for all three crops, independently of model availability. No new public suitability status is invented. Mock values/results remain explicitly simulated with isolated fictional equality checks. Criteria imports select draft dataset references only; they cannot enable recommendations, generate training records or activate inference.
 
-Versions pin app/design 0.3.0, environmental release, seven source checksums, criteria version/null, legend checksums and unavailable model versions. Explicit criteria_version:null pins absence even if a draft is later activated; omission selects current draft. Named criteria versions are immutable.
+Versions pin app/design 0.3.0, environmental release, six source checksums, criteria version/null, legend checksums and unavailable model versions. Explicit criteria_version:null pins absence even if a draft is later activated; omission selects current draft. Named criteria versions are immutable.
 
 JSON errors contain error/message/mode. Invalid JSON/coordinates/IDs/provider:400; unknown layer:404; missing/purged release:409 refresh_required; outside:422; infrastructure integrity failure/disabled production:503. No mock fallback. A path query cannot select a file.
 

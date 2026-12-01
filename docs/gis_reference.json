@@ -49,13 +49,6 @@
           "column": 85,
           "checksum": "8808b531a461cb5fc66eab8f13f77ede6fd731df9046ef7dfc18df0d6f674fec",
           "unit": "categorical code"
-        },
-        "drainage": {
-          "raw_value": 4.0,
-          "row": 4,
-          "column": 22,
-          "checksum": "1b6060ebe971ad3879f9eae516bcbd1c1826842c1535990784085f036edd0d98",
-          "unit": "categorical code"
         }
       }
     },
@@ -106,13 +99,6 @@
           "row": 51,
           "column": 108,
           "checksum": "8808b531a461cb5fc66eab8f13f77ede6fd731df9046ef7dfc18df0d6f674fec",
-          "unit": "categorical code"
-        },
-        "drainage": {
-          "raw_value": null,
-          "row": 13,
-          "column": 27,
-          "checksum": "1b6060ebe971ad3879f9eae516bcbd1c1826842c1535990784085f036edd0d98",
           "unit": "categorical code"
         }
       }
@@ -165,13 +151,6 @@
           "column": 97,
           "checksum": "8808b531a461cb5fc66eab8f13f77ede6fd731df9046ef7dfc18df0d6f674fec",
           "unit": "categorical code"
-        },
-        "drainage": {
-          "raw_value": null,
-          "row": 17,
-          "column": 25,
-          "checksum": "1b6060ebe971ad3879f9eae516bcbd1c1826842c1535990784085f036edd0d98",
-          "unit": "categorical code"
         }
       }
     },
@@ -180,7 +159,7 @@
         "latitude": 7.005736322027118,
         "longitude": 126.33176730815134
       },
-      "evidence": "Actual pH NoData cell centre inside city, other six raw factors available.",
+      "evidence": "Actual pH NoData cell centre inside city, other five raw factors available.",
       "factors": {
         "rainfall": {
           "raw_value": 1999.54345703125,
@@ -222,13 +201,6 @@
           "row": 48,
           "column": 108,
           "checksum": "8808b531a461cb5fc66eab8f13f77ede6fd731df9046ef7dfc18df0d6f674fec",
-          "unit": "categorical code"
-        },
-        "drainage": {
-          "raw_value": 4.0,
-          "row": 12,
-          "column": 27,
-          "checksum": "1b6060ebe971ad3879f9eae516bcbd1c1826842c1535990784085f036edd0d98",
           "unit": "categorical code"
         }
       }

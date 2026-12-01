@@ -94,7 +94,6 @@ class EnvironmentalTests(unittest.TestCase):
                 self.assertAlmostEqual(factor['value'], expected['raw_value'], places=8)
         self.assertAlmostEqual(next(f['value'] for f in data['factors'] if f['key'] == 'ph'), (5*49+10*50+15*51)/300, places=6)
         self.assertEqual(next(f for f in data['factors'] if f['key'] == 'texture')['decoded_label'], 'Sandy clay loam')
-        self.assertEqual(next(f for f in data['factors'] if f['key'] == 'drainage')['decoded_label'], 'Moderately well drained')
 
     def test_outside_coordinate_order_invalid_coordinates_and_edge_policy(self):
         self.assertEqual(self.post(latitude=0, longitude=0).status_code, 422)
@@ -117,7 +116,7 @@ class EnvironmentalTests(unittest.TestCase):
         data = self.client.post('/api/assess', json=self.references['missing_ph']['coordinates']).get_json()
         self.assertEqual(data['missing_factors'], ['ph'])
         self.assertTrue(all(crop['criteria_status'] == 'insufficient_data' for crop in data['crops']))
-        self.assertTrue(all(len(crop['comparisons']) == 7 for crop in data['crops']))
+        self.assertTrue(all(len(crop['comparisons']) == 6 for crop in data['crops']))
         self.assertFalse(data['recommended_crop_ids'])
 
     def test_complete_pending_rules_are_not_missing_data_and_mock_is_explicit(self):
@@ -139,7 +138,7 @@ class EnvironmentalTests(unittest.TestCase):
         with patch('selecrop.import_environment', side_effect=AssertionError('No runtime manifest import')):
             self.assertEqual(self.post('/api/environment').status_code, 200)
         layers = self.client.get('/api/layers').get_json()
-        self.assertEqual(len(layers['layers']), 7)
+        self.assertEqual(len(layers['layers']), 6)
         self.assertNotIn(str(Path.cwd()), json.dumps(layers))
         self.assertNotIn('path', json.dumps(layers))
         self.assertEqual(self.client.get('/api/overlays/not_registered.png').status_code, 404)

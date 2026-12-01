@@ -7,8 +7,9 @@ from .mock_provider import MockProvider
 
 
 class PracticeAssessment:
-    def __init__(self, registry, environment):
+    def __init__(self, registry, environment, mock_trained_bundle=None):
         self.registry, self.environment = registry, environment
+        self.mock_trained_bundle = mock_trained_bundle
 
     def response(self, payload, assess=False):
         coordinates = validate_request(payload)
@@ -22,7 +23,7 @@ class PracticeAssessment:
         if provider == "mock":
             location = self.environment.location(coordinates, release)
             try:
-                data = MockProvider().assess({**payload, "release_id": MockProvider.RELEASE})
+                data = MockProvider(self.mock_trained_bundle).assess({**payload, "release_id": MockProvider.RELEASE})
             except AssessmentError as error:
                 if error.code == "outside_city_demo":
                     raise AssessmentError("outside_city_demo", "Simulated outside-city error; no assessment was generated. Actual city geometry remains available.", 422)
@@ -35,7 +36,7 @@ class PracticeAssessment:
             for factor in data["factors"]:
                 factor.update(code=None, decoded_label=None, period=None, depth=None, resolution=None, crs=None, cell=None)
             for crop in data["crops"]:
-                crop.update(configuration_state="mock_only", qualifier="Prototype - simulated fixtures")
+                crop.update(configuration_state="mock_only", qualifier="Temporary mock model - simulated prediction")
                 for comparison in crop["comparisons"]:
                     comparison.update(code=None, citation=None)
             data["versions"].update(app="0.3.0", design="0.3.0")

@@ -1,5 +1,9 @@
 # SELECROP system overview
 
+## Environmental scope (2026-12-01)
+
+Operational assessments use six factors: rainfall, temperature, elevation, slope, soil pH and soil texture. Registry reads restrict existing releases and draft criteria to these factors; new imports register six factors plus the boundary. All layers, profiles, filters and comparison records use this scope. The dated collection update below records the original texture replacement.
+
 ## Active collection update (2026-11-12)
 
 The current collection is environment-2311a822f7761b7c. Only texture changed to the supplied study-derived OpenLandMap v02 0–30 cm grid/dictionary. Other factors/boundary, architecture, API schemas and UI sources remain unchanged. See TEXTURE_UPDATE_2026-11-12.md for the actual candidate/import/build/activation process and scientific limitations.

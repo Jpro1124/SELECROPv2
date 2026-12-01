@@ -1,7 +1,7 @@
 """Trusted draft-reference import; no dataset generation, inference or activation."""
 import json
 from pathlib import Path
-from ..constants import CROPS
+from ..constants import CROPS, FACTOR_KEYS
 from ..services.criteria_service import compare_rule
 from ..gis import checksum
 
@@ -40,4 +40,4 @@ def import_criteria(registry, filename, activate=False):
             db.execute("INSERT OR IGNORE INTO crop_criteria VALUES(?,?,?,?,?,?)", (version, item["crop"], item["factor"], json.dumps(item["rule"]), item["citation"], "draft"))
         if activate:
             db.execute("INSERT INTO settings VALUES('criteria_version',?) ON CONFLICT(name) DO UPDATE SET value=excluded.value", (version,))
-    return f"Imported {version}: {len(rules)}/21 draft dataset references; awaiting agricultural review. No model trained or activated."
+    return f"Imported {version}: {len(rules)}/{len(CROPS) * len(FACTOR_KEYS)} draft dataset references; awaiting agricultural review. No model trained or activated."

@@ -41,7 +41,7 @@ class UpdatedEnvironmentTests(unittest.TestCase):
         self.assertTrue(all(item["match"] for item in report["hash_checks"]))
         self.assertTrue(all(status == "validated" for status in report["layer_status"].values()))
         layers = self.client.get("/api/layers").get_json()
-        self.assertEqual(len(layers["layers"]), 7)
+        self.assertEqual(len(layers["layers"]), 6)
         for layer in layers["layers"]:
             self.assertTrue(layer["available"])
             response = self.client.get(layer["image_url"])
@@ -129,7 +129,7 @@ class UpdatedEnvironmentTests(unittest.TestCase):
             with urlopen(f"http://127.0.0.1:{server.server_port}/api/layers", timeout=10) as response:
                 data = json.load(response)
             self.assertEqual(data["release_id"], self.registry.active())
-            self.assertEqual(len(data["layers"]), 7)
+            self.assertEqual(len(data["layers"]), 6)
         finally:
             server.shutdown()
             thread.join(timeout=5)

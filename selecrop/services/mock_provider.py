@@ -1,28 +1,31 @@
-"""Isolated fictional fixtures; never use as research or training data."""
+"""Isolated fictional runtime inputs; never collected for research or training."""
 from copy import deepcopy
 import re
 from uuid import uuid4
 from ..constants import CROPS
 from ..errors import AssessmentError
 from ..validation import validate_request
+from ..models.mock import MockCropModels
 
 class MockProvider:
-    RELEASE = "prototype-001"
+    def __init__(self, trained_bundle=None):
+        self.trained_bundle = trained_bundle
+
+    RELEASE = "prototype-003"
     CROPS = CROPS
     FACTORS = [
         ("rainfall", "Annual rainfall", "Climate", "mm/year", 2200),
-        ("temperature", "Mean annual air temperature", "Climate", "°C", 26),
+        ("temperature", "Mean annual air temperature", "Climate", "degrees Celsius", 26),
         ("elevation", "Elevation", "Terrain", "m above sea level", 180),
-        ("slope", "Slope", "Terrain", "degrees (demo only)", 8),
+        ("slope", "Slope", "Terrain", "percent", 8),
         ("ph", "Soil pH", "Soil", "pH", 6.2),
         ("texture", "Soil texture", "Soil", "category", "Loam"),
-        ("drainage", "Soil drainage", "Soil", "category", "Well drained"),
     ]
 
     @classmethod
     def factor_definitions(cls):
         return [{"key": key, "label": label, "group": group, "unit": unit,
-                 "source": "Fictional demonstration fixture", "version": "demo-values-001",
+                 "source": "Fictional demonstration fixture", "version": "demo-values-003",
                  "verified": False} for key, label, group, unit, _ in cls.FACTORS]
 
     def assess(self, payload):
@@ -37,9 +40,16 @@ class MockProvider:
             raise AssessmentError("service_error", "Demonstration service error. Select another scenario and retry.", 503)
         if scenario == "outside":
             raise AssessmentError("outside_city_demo", "Simulated outside-city selection. No assessment was generated; actual city geometry is not available.", 422)
-        missing_key = payload.get("missing_factor", "drainage")
+        missing_key = payload.get("missing_factor", "texture")
         if scenario == "missing" and missing_key not in [factor[0] for factor in self.FACTORS]:
             raise AssessmentError("invalid_factor", "Unknown missing factor.")
+        if self.trained_bundle:
+            from ..models.trained_mock import TrainedMockCropModels
+            models = TrainedMockCropModels(self.trained_bundle)
+        else:
+            models = MockCropModels()
+        if "mock_model_version" in payload and payload["mock_model_version"] != models.version:
+            raise AssessmentError("refresh_required", "The temporary mock model changed. Reload the environmental profile.", 409)
         factors = []
         for definition, (_, _, _, _, value) in zip(self.factor_definitions(), self.FACTORS):
             record = deepcopy(definition)
@@ -52,33 +62,28 @@ class MockProvider:
         missing = [factor["key"] for factor in factors if not factor["available"]]
         crops = []
         for crop_id, name, scientific_name in self.CROPS:
-            comparisons = []
-            for factor, (_, _, _, _, expected) in zip(factors, self.FACTORS):
-                # Fictional equality fixtures demonstrate UI states, not agronomic thresholds.
-                if crop_id == "ube" and factor["key"] == "drainage":
-                    expected = "Moderately drained"
-                state = "unavailable" if not factor["available"] else "match" if factor["value"] == expected else "fail"
-                comparisons.append({"key": factor["key"], "label": factor["label"], "value": factor["value"],
-                                    "unit": factor["unit"], "requirement": f"Fictional fixture only: equals {expected}",
-                                    "operator": "demo_equals", "state": state, "source": factor["source"]})
+            status, comparisons, model = models.predict(crop_id, factors)
             limiting = [comparison["key"] for comparison in comparisons if comparison["state"] == "fail"]
-            status = "insufficient_data" if missing else "fails_one_or_more" if limiting else "meets_all"
             crops.append({"id": crop_id, "name": name, "scientific_name": scientific_name, "criteria_status": status,
                           "comparisons": comparisons, "limiting_factors": limiting,
                           "explanation": "A shared environmental factor is unavailable." if missing else
-                          "All seven fictional fixture checks match." if not limiting else
+                          "Simulated classifier prediction from synthetic-only training. Factor details show fictional reference checks, not learned feature contributions." if model["trained"] else
+                          "All six fictional fixture checks match." if not limiting else
                           "Fictional fixture mismatches: " + ", ".join(item["label"] for item in comparisons if item["state"] == "fail") + ".",
-                          "model": {"available": False, "version": None, "prediction": None}})
+                          "model": model})
         return {"schema_version": "1.0", "request_id": str(uuid4()), "mode": "prototype", "scenario": scenario,
                 "values_simulated": True, "results_simulated": True,
-                "warning": "Prototype — crop results are simulated. Environmental values are also simulated.",
+                "warning": ("Prototype — predictions and values are simulated. Demo classifiers were trained only on synthetic data and are not agriculturally validated."
+                            if self.trained_bundle else "Prototype — temporary mock model predictions and environmental values are simulated. This model is not trained or agriculturally validated."),
+                "recommendation": {"method": "mock_model", "available": True, "status": "simulated", "criteria_role": "fictional_fixture_only"},
                 "location": {**coordinates, "label": "Selected point", "city_validity": "unverified",
                              "boundary_note": "Validated Mati geometry has not been supplied; city membership cannot be verified."},
                 "factors": factors, "complete": not missing, "missing_factors": missing, "crops": crops,
                 "recommended_crop_ids": [crop["id"] for crop in crops if crop["criteria_status"] == "meets_all"],
                 "versions": {"app": "0.2.0", "design": "0.2.0", "release": self.RELEASE,
-                             "data": "demo-values-001", "criteria": "fictional-fixture-001", "crosswalk": None,
-                             "models": {crop[0]: None for crop in self.CROPS}}, "error": None}
+                             "data": "demo-values-003", "criteria": "fictional-fixture-003", "crosswalk": None,
+                             "mock_model": models.version,
+                             "models": {crop[0]: models.version + "/" + crop[0] for crop in self.CROPS}}, "error": None}
 
 
 def environmental_layers(configured):

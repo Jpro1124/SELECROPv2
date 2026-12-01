@@ -1,5 +1,24 @@
 # Folder guide after organization — 2026-11-12
 
+## Dedicated model structure (2026-12-01)
+
+```text
+models/
+  README.md
+  mock/
+    README.md
+    crop_models.json       # three temporary simulated crop placeholders
+  trained/
+    README.md              # reserved; no final trained models exist yet
+selecrop/models/
+  __init__.py
+  mock.py                  # artifact loading, validation and prediction
+research/pipeline/         # offline preparation, labels, training and evaluation
+research/runs/             # immutable local generated research outputs
+```
+
+Model request/provider orchestration remains in `selecrop/services/`. The mock artifact content version is unchanged by its move. The deployment inventory includes the new root asset path and recursively includes the model adapter package. See [model guide](../models/README.md). The older organization tree below describes its dated baseline; research is now implemented as documented in DATA_MODELING.md.
+
 ## Current texture collection (2026-11-12)
 
 `data/releases/Mati_Environment_OpenLandMap_Texture_2026-11-12/` is the new self-contained active/fresh-default package. Its new texture source lives in `07_Soil_Texture/OpenLandMap_0-30cm_2026-11-12/`. The incoming ZIP/extraction remain in `data/incoming/texture/`; the November 2 package remains unchanged. `scripts/prepare_texture_release.py` prepares a candidate but never imports/activates it. Database backup: `instance/backups/`; prior current audit files: `docs/history/environment-5ddea3ec11aacd9a/`. User-managed `data/old_rasters/` is untouched; optional earlier-kit tests skip when original expected paths are absent. See TEXTURE_UPDATE_2026-11-12.md for exact paths and operations.

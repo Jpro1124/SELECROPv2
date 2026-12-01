@@ -1,3 +1,5 @@
-# Dataset preparation — planned
+# Dataset preparation — implemented, labels gated
 
-No dataset-generation implementation or research samples are supplied. Future work needs reviewed criteria/crosswalks, reproducible sampling inside Mati, all seven source versions, explicit missing reasons, and retained geographic splits. Public selections and mocks are excluded. Keep generated collections separate from operational GIS originals.
+Use `python -m research.pipeline prepare` as documented in [DATA_MODELING](../../docs/DATA_MODELING.md). The current run contains 905 points, one random point in each positive-area 1 km grid-cell intersection with Mati, seed 42. Seven native-source factors retain nulls, missing reasons and source-cell indices. Geographic partitions use 5 km blocks, with 525/179/201 train/validation/test rows. These are configurable research starting choices, not a validated sampling design.
+
+`rows.jsonl` is the authoritative structured dataset; `rows.csv` is a flat export. `sources.json`, `splits.json` and `manifest.json` bind the source release, code, settings and hashes. Partial coastal cells count as one cell, so point counts are not area percentages. Coarse source cells can span split boundaries; review the recorded diagnostics before reporting model generalization. Labeling requires a separate reviewed criteria file and writes a new research run. No draft labels have been generated. Guest selections and mocks are excluded; operational GIS originals remain separate.

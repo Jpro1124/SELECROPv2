@@ -2,7 +2,7 @@
 
 Run flask --app app import-draft-criteria FILE --activate locally. These are draft references for future dataset generation, not operational recommendation rules. No dataset generation, training, web mutation or approval is implied. Omit --activate to retain a candidate version. Imported versions are immutable; use a new ID for changes.
 
-Required JSON: {"version":"your-draft-version","status":"draft","rules":[...]}. Each entry has crop (cacao/robusta/ube), factor (rainfall/temperature/elevation/slope/ph/texture/drainage), rule and nonempty citation. No duplicate crop/factor pair. Omit unfinished reference expressions. Real recommendations remain model configuration pending regardless of the supplied criteria. Never derive numerical requirements from an interface example.
+Required JSON: {"version":"your-draft-version","status":"draft","rules":[...]}. Each entry has crop (cacao/robusta/ube), factor (rainfall/temperature/elevation/slope/ph/texture), rule and nonempty citation. No duplicate crop/factor pair. Omit unfinished reference expressions. Real recommendations remain model configuration pending regardless of the supplied criteria. Never derive numerical requirements from an interface example.
 
 Continuous rule forms use exact registered units, explicit numbers and explicit inclusivity:
 

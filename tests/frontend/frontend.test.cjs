@@ -64,8 +64,8 @@ function workspace(fetch, withMap = false, realGIS = false, timers = {setTimeout
 }
 
 function response() {
-  const factors = ['rainfall','temperature','elevation','slope','ph','texture','drainage'].map((key,index) => ({key,label:key,group:index < 2 ? 'Climate' : index < 4 ? 'Terrain' : 'Soil',value:0,available:true,unit:'demo'}));
-  return {factors, versions:{release:'prototype-001'}, crops:[], recommended_crop_ids:[], complete:true};
+  const factors = ['rainfall','temperature','elevation','slope','ph','texture'].map((key,index) => ({key,label:key,group:index < 2 ? 'Climate' : index < 4 ? 'Terrain' : 'Soil',value:0,available:true,unit:'demo'}));
+  return {factors, versions:{release:'prototype-002'}, crops:[], recommended_crop_ids:[], complete:true};
 }
 function deferred() {let resolve;const promise = new Promise(done => resolve = done);return {promise,resolve};}
 const ok = data => ({ok:true,json:async () => data});
@@ -97,13 +97,15 @@ test('scenario changes invalidate both profile and results immediately', async (
   assert.equal(ui.get('profile-modal').open, false);
 });
 
-test('seven factors render, zero is retained, and source text is escaped', async () => {
+test('six factors render, zero is retained, and source text is escaped', async () => {
   const data = response(); data.factors[0].value = '<img onerror="bad()">';
   const ui = workspace(async () => ok(data)); ui.select(); await ui.get('load-profile').emit('click');
   for (const factor of data.factors) assert.match(ui.get('profile-content').innerHTML, new RegExp(factor.label));
   assert.ok(ui.get('profile-content').innerHTML.includes('&lt;img'));
   assert.ok(!ui.get('profile-content').innerHTML.includes('<img'));
   assert.match(ui.get('profile-content').innerHTML, />0</);
+  assert.match(ui.get('profile-content').innerHTML, /6\/6 factors available/);
+  assert.doesNotMatch(ui.get('profile-content').innerHTML, /drainage/i);
 });
 
 test('service errors do not unlock profile and clearing removes browser selection', async () => {
@@ -179,9 +181,9 @@ test('location permission denial retains selection; late location cannot replace
 });
 
 test('unavailable environmental datasets expose disabled controls without adding fabricated overlays', async () => {
-  const layers=['rainfall','temperature','elevation','slope','ph','texture','drainage'].map(key => ({key,label:key,available:false}));
+  const layers=['rainfall','temperature','elevation','slope','ph','texture'].map(key => ({key,label:key,available:false}));
   const ui=workspace(async () => ok({layers}));await ui.get('layers-toggle').emit('click');
-  assert.equal(ui.get('layers-panel').hidden,false);assert.equal(ui.get('layers-list').children.length,7);
+  assert.equal(ui.get('layers-panel').hidden,false);assert.equal(ui.get('layers-list').children.length,6);
   assert.ok(ui.get('layers-list').children.every(label => label.children[0].disabled));
   assert.match(ui.get('layers-message').textContent,/No environmental coverage is simulated/);
 });
@@ -204,8 +206,7 @@ test('configured factor toggles add and remove overlays with legends; failed til
 const settled = () => new Promise(resolve => setImmediate(resolve));
 const realLayers = {release_id:'registered-test-release', layers:[
   {key:'rainfall',label:'Annual rainfall',available:true,type:'numeric',minimum:0,maximum:2230.67,display_breaks:[0,1000.123456,2230.67],unit:'mm/year',period:{start_year:2001,end_year:2020},source:'Test source',resolution:{x:.01,y:.01,units:'degrees'},resampling:'bilinear',image_url:'/api/overlays/rainfall.png?release_id=registered-test-release',bounds:[[6.5,126],[7.2,126.5]],legend:[{label:'0.00 – 1000.12',color:'#b2e2e2'},{label:'1000.12 – 2230.67',color:'#24583c'},{label:'No Data',color:'#a0a0a0'}]},
-  {key:'texture',label:'Soil texture',available:true,type:'categorical',categories:{10:'Sandy clay loam'},unit:'category',source:'HWSD',resampling:'nearest',image_url:'/api/overlays/texture.png?release_id=registered-test-release',bounds:[[6.5,126],[7.2,126.5]],legend:[{code:10,label:'Sandy clay loam',color:'#24583c'},{label:'No Data',color:'#a0a0a0'}]},
-  {key:'drainage',label:'Soil drainage',available:true,type:'categorical',categories:{4:'Moderately well drained',5:'Imperfectly drained',6:'Poorly drained'},unit:'category',source:'Test source',image_url:'/api/overlays/drainage.png?release_id=registered-test-release',bounds:[[6.5,126],[7.2,126.5]],legend:[{code:4,label:'Moderately well drained',color:'#edf8fb'},{code:6,label:'Poorly drained',color:'#b2e2e2'},{label:'No Data',color:'#a0a0a0'}]}
+  {key:'texture',label:'Soil texture',available:true,type:'categorical',categories:{10:'Sandy clay loam',7:'Loam'},unit:'category',source:'HWSD',resampling:'nearest',image_url:'/api/overlays/texture.png?release_id=registered-test-release',bounds:[[6.5,126],[7.2,126.5]],legend:[{code:10,label:'Sandy clay loam',color:'#24583c'},{code:7,label:'Loam',color:'#b2e2e2'},{label:'No Data',color:'#a0a0a0'}]},
 ]};
 const boundaryResponse = {release_id:realLayers.release_id,city_boundary:{type:'FeatureCollection',features:[]},barangays:{type:'FeatureCollection',features:[]}};
 const validLocation = {release_id:realLayers.release_id,location:{city_validity:'inside',label:'Test barangay',barangay:'Test barangay'}};
@@ -314,8 +315,47 @@ test('real profile and recommendation status pin environmental release and absen
   ui.get('assessment-provider').value='mock';ui.get('assessment-provider').emit('change');
   old.resolve(ok(data));await pending;
   assert.equal(ui.get('profile-content').innerHTML,'');assert.equal(ui.get('results-content').innerHTML,'');
-  assert.match(ui.get('provider-note').textContent,/both values and crop results are simulated/);
+  assert.match(ui.get('provider-note').textContent,/both values and predictions are simulated/);
   assert.equal(ui.get('mock-tools').hidden,false);
+});
+
+test('temporary mock model is visibly simulated, pins its version, and clears when returning to real mode', async () => {
+  const requests=[];
+  const data={...response(),values_simulated:true,results_simulated:true,
+    versions:{release:realLayers.release_id,criteria:'fictional-only',mock_model:'mock-v1<test>',models:{cacao:'mock-v1<cacao>'}},
+    crops:[{id:'cacao',name:'Cacao',scientific_name:'Theobroma cacao',criteria_status:'meets_all',explanation:'Simulated output',comparisons:[],model:{available:true,simulated:true,trained:false,prediction:'meets_all'}}],recommended_crop_ids:['cacao']};
+  const ui=workspace(async (url,options) => {
+    if(url==='/api/layers')return ok(realLayers);
+    if(url.startsWith('/api/boundary'))return ok(boundaryResponse);
+    if(url==='/api/location')return ok(validLocation);
+    requests.push(JSON.parse(options.body));return ok(data);
+  },true,true);
+  await settled();ui.get('assessment-provider').value='mock';ui.get('assessment-provider').emit('change');
+  ui.select();await settled();await ui.get('location-card-recommend').emit('click');
+  assert.equal(requests[1].provider,'mock');
+  assert.equal(requests[1].mock_model_version,'mock-v1<test>');
+  assert.equal(requests[1].release_id,realLayers.release_id);
+  assert.match(ui.get('results-content').innerHTML,/Temporary mock model/);
+  assert.match(ui.get('results-content').innerHTML,/Simulated predictions/);
+  assert.match(ui.get('results-content').innerHTML,/mock-v1&lt;cacao&gt;/);
+  assert.doesNotMatch(ui.get('results-content').innerHTML,/<cacao>|Models: unavailable/);
+  assert.match(ui.get('.results-warning').textContent,/not trained or agriculturally validated/);
+  ui.get('assessment-provider').value='draft';ui.get('assessment-provider').emit('change');
+  assert.equal(ui.get('results-content').innerHTML,'');
+  assert.equal(ui.get('profile-content').innerHTML,'');
+  assert.equal(ui.get('mock-tools').hidden,true);
+});
+
+test('trained demo warning states synthetic-only training instead of claiming an untrained placeholder', async () => {
+  const data={...response(),values_simulated:true,results_simulated:true,
+    versions:{release:'mock-release',models:{cacao:'synthetic-model/cacao'}},
+    crops:[{id:'cacao',name:'Cacao',scientific_name:'Theobroma cacao',criteria_status:'meets_all',
+      explanation:'Synthetic demo only',comparisons:[],model:{trained:true,simulated:true}}],recommended_crop_ids:['cacao']};
+  const ui=workspace(async () => ok(data));
+  ui.select();await ui.get('load-profile').emit('click');await ui.get('load-results').emit('click');
+  assert.match(ui.get('.results-warning').textContent,/trained only on synthetic data/);
+  assert.match(ui.get('.results-warning').textContent,/not agriculturally validated/);
+  assert.doesNotMatch(ui.get('.results-warning').textContent,/placeholder is not trained/);
 });
 
 test('legend starts enabled, can be hidden independently, and stays hidden across overlay changes', async () => {
@@ -559,26 +599,26 @@ test('filter timeout releases the button for a retry without changing base envir
   assert.ok([...ui.map.active].some(layer=>layer.options?.pane==='environmental'));
 });
 
-test('dropdowns combine several legend ranges and drainage categories without rounding range boundaries', async () => {
+test('dropdowns combine several legend ranges and texture categories without rounding range boundaries', async () => {
   let payload;
   const ui=filterWorkspace(async(url,options)=>{payload=JSON.parse(options.body);return ok(filterResponse());});
   await settled();
   filterField(ui,'filter-rainfall-bin-0').checked=true;
   filterField(ui,'filter-rainfall-bin-1').checked=true;
-  filterField(ui,'filter-drainage-code-4').checked=true;
-  filterField(ui,'filter-drainage-code-6').checked=true;
+  filterField(ui,'filter-texture-code-10').checked=true;
+  filterField(ui,'filter-texture-code-7').checked=true;
   ui.get('filter-form').emit('input');
   assert.match(filterField(ui,'filter-rainfall-summary').textContent,/2 legend ranges/);
-  assert.match(filterField(ui,'filter-drainage-summary').textContent,/2 categories/);
+  assert.match(filterField(ui,'filter-texture-summary').textContent,/2 categories/);
   await ui.get('filter-form').emit('submit');
-  assert.deepEqual(payload.filters,{rainfall:{bins:[0,1],ranges:[]},drainage:{codes:[4,6]}});
+  assert.deepEqual(payload.filters,{rainfall:{bins:[0,1],ranges:[]},texture:{codes:[10,7]}});
   // Bin IDs reference registered full precision; rounded legend labels are not parsed.
   assert.equal(realLayers.layers[0].display_breaks[1],1000.123456);
   assert.doesNotMatch(JSON.stringify(payload),/1000\.12/);
-  filterField(ui,'filter-drainage-any').emit('click');
-  assert.equal(filterField(ui,'filter-drainage-code-4').checked,false);
-  assert.equal(filterField(ui,'filter-drainage-code-6').checked,false);
-  assert.equal(filterField(ui,'filter-drainage-summary').textContent,'Any category');
+  filterField(ui,'filter-texture-any').emit('click');
+  assert.equal(filterField(ui,'filter-texture-code-10').checked,false);
+  assert.equal(filterField(ui,'filter-texture-code-7').checked,false);
+  assert.equal(filterField(ui,'filter-texture-summary').textContent,'Any category');
 });
 
 test('custom values and extra ranges combine with legend choices, can be removed, and Clear resets all choices', async () => {

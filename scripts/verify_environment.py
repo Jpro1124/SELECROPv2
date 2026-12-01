@@ -65,7 +65,7 @@ def main():
         coordinates = centre("ph", int(row), int(column))
         if city.boundary.distance(Point(coordinates["longitude"], coordinates["latitude"])) < .001:
             continue
-        record = reference(coordinates, "Actual pH NoData cell centre inside city, other six raw factors available.")
+        record = reference(coordinates, "Actual pH NoData cell centre inside city, other five raw factors available.")
         if all(item["raw_value"] is not None for key, item in record["factors"].items() if key != "ph"):
             references["missing_ph"] = record
             break

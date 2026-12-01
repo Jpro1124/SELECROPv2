@@ -17,9 +17,9 @@ def normalize_manifest(seed, root, verified_hashes, safe_path):
     audit = json.loads(safe_path(root, audit_path).read_text(encoding="utf-8"))
     references = {item["id"]: item for item in audit["main_layers"]}
     layers = {item["id"]: item for item in seed["layers"]}
-    order = ("annual_rainfall", "mean_annual_air_temperature", "elevation", "slope_percent", "soil_ph", "soil_texture", "soil_drainage")
-    if set(layers) != set(order) | {"slope_degrees"}:
-        raise ValueError("Expected seven factors and the alternative degree slope")
+    order = ("annual_rainfall", "mean_annual_air_temperature", "elevation", "slope_percent", "soil_ph", "soil_texture")
+    if not (set(order) | {"slope_degrees"}).issubset(layers):
+        raise ValueError("Expected six factors and the alternative degree slope")
     primary = []
     for key in order:
         item, reference = layers[key], references[key]

@@ -13,6 +13,8 @@ data/boundaries/*.gpkg
 # Local research/reference files and generated review output.
 /tmp/
 /output/
+/research/runs/
+/models/mock/generated/
 # Reversible local cleanup: keep its guide/inventory, exclude the reviewed payload.
 /review_trash/*
 !/review_trash/README.md

@@ -4,6 +4,7 @@ from pathlib import Path
 import sqlite3
 from contextlib import contextmanager
 from ..errors import AssessmentError
+from ..constants import FACTOR_KEYS
 
 SCHEMA = """
 PRAGMA foreign_keys=ON;
@@ -55,7 +56,10 @@ class Registry:
         release = self.release(release)["id"]
         with self.connect() as db:
             rows = db.execute("SELECT * FROM layers WHERE release_id=? ORDER BY rowid", (release,)).fetchall()
-        return [{**dict(row), "metadata": json.loads(row["metadata"])} for row in rows]
+        # Older immutable releases may contain additional source layers. Only
+        # the current environmental factors and boundary are operational.
+        return [{**dict(row), "metadata": json.loads(row["metadata"])} for row in rows
+                if row["key"] in (*FACTOR_KEYS, "boundary")]
 
     def layer(self, key, release=None):
         for item in self.layers(release):
@@ -81,4 +85,4 @@ class Registry:
                     raise AssessmentError("refresh_required", "Criteria version is no longer available. Reload the profile.", 409)
                 return {"version": None, "status": "not_supplied", "rules": []}
             rules = db.execute("SELECT * FROM crop_criteria WHERE version=?", (version,)).fetchall()
-        return {"version": version, "status": row["status"], "rules": [{**dict(rule), "rule": json.loads(rule["rule"]) if rule["rule"] else None} for rule in rules]}
+        return {"version": version, "status": row["status"], "rules": [{**dict(rule), "rule": json.loads(rule["rule"]) if rule["rule"] else None} for rule in rules if rule["factor"] in FACTOR_KEYS]}

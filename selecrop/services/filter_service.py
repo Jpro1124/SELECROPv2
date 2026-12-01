@@ -14,6 +14,7 @@ from shapely.geometry import mapping
 
 from ..gis import checksum
 from ..errors import AssessmentError
+from ..constants import FACTOR_KEYS
 
 
 class RasterFilters:
@@ -28,8 +29,8 @@ class RasterFilters:
             raise AssessmentError("invalid_filter", "Load the environmental release before filtering.")
         release = self.registry.release(payload["release_id"])["id"]
         filters = payload.get("filters")
-        if not isinstance(filters, dict) or not 1 <= len(filters) <= 7:
-            raise AssessmentError("invalid_filter", "Set at least one of the seven environmental filters.")
+        if not isinstance(filters, dict) or not 1 <= len(filters) <= len(FACTOR_KEYS):
+            raise AssessmentError("invalid_filter", "Set at least one of the six environmental filters.")
         entries = {entry["key"]: entry for entry in self.registry.layers(release) if entry["key"] != "boundary"}
         normalized = {}
         for key, condition in filters.items():
@@ -43,7 +44,7 @@ class RasterFilters:
                 codes = condition.get("codes")
                 if (set(condition) != {"codes"} or not isinstance(codes, list) or not codes or len(codes) > 100 or
                         any(type(code) is not int or str(code) not in meta["categories"] for code in codes)):
-                    raise AssessmentError("invalid_filter", "Choose registered texture or drainage categories.")
+                    raise AssessmentError("invalid_filter", "Choose registered soil texture categories.")
                 normalized[key] = {"codes": sorted(set(codes))}
             else:
                 if set(condition) & {"bins", "ranges"}:

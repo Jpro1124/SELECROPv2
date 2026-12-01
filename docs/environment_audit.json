@@ -983,78 +983,6 @@
         ]
       ],
       "image_url": "/api/overlays/texture.png?release_id=environment-2311a822f7761b7c"
-    },
-    {
-      "key": "drainage",
-      "label": "Soil drainage",
-      "available": true,
-      "reason": null,
-      "version": "1b6060ebe971ad3879f9eae516bcbd1c1826842c1535990784085f036edd0d98",
-      "type": "categorical",
-      "unit": "categorical code",
-      "source": "User-supplied HWSD v2.0 raster and database",
-      "period": null,
-      "depth": null,
-      "resolution": {
-        "x": 0.00833333333333333,
-        "y": 0.00833333333333333,
-        "unit": "degrees"
-      },
-      "crs": "EPSG:4326",
-      "nodata": 0.0,
-      "counts": {
-        "valid_cells": 928,
-        "city_cell_centres": 839,
-        "missing_inside_city": 1,
-        "valid_outside_city": 90,
-        "overlapping_cells": 1042,
-        "source_nodata_within_overlap": 114,
-        "valid_outside_overlap": 0
-      },
-      "minimum": 4.0,
-      "maximum": 6.0,
-      "mask_policy": "positive_area_overlap",
-      "coverage_note": "Whole native cells may cross the outline; sample points must be inside Mati. Genuine source gaps retained.",
-      "categories": {
-        "1": "Excessively drained",
-        "2": "Somewhat excessively drained",
-        "3": "Well drained",
-        "4": "Moderately well drained",
-        "5": "Imperfectly drained",
-        "6": "Poorly drained",
-        "7": "Very poorly drained"
-      },
-      "legend": [
-        {
-          "code": 4,
-          "label": "Moderately well drained",
-          "color": "#edf8fb"
-        },
-        {
-          "code": 6,
-          "label": "Poorly drained",
-          "color": "#b2e2e2"
-        },
-        {
-          "label": "No Data / unavailable",
-          "color": "#a0a0a0"
-        }
-      ],
-      "display_breaks": null,
-      "breaks_method": null,
-      "resampling": "nearest",
-      "style_version": "bba16d3650a5ce19",
-      "bounds": [
-        [
-          6.269284704000086,
-          126.1062542210002
-        ],
-        [
-          7.1072390000001056,
-          126.37553437200017
-        ]
-      ],
-      "image_url": "/api/overlays/drainage.png?release_id=environment-2311a822f7761b7c"
     }
   ],
   "display_products": [
@@ -1187,31 +1115,6 @@
       "key": "texture",
       "checksum": "8f1b11a222cd8b24dafb3cad7b3f7ff273ebb8749f059f7a60f3f0e4738b0ed6",
       "style_version": "1be9032213acb1e0",
-      "bounds": [
-        [
-          6.269284704000086,
-          126.1062542210002
-        ],
-        [
-          7.1072390000001056,
-          126.37553437200017
-        ]
-      ],
-      "projected_bounds": [
-        14038084.005728848,
-        699290.3710639051,
-        14068060.1350189,
-        793211.045052375
-      ],
-      "width": 654,
-      "height": 2048,
-      "display_crs": "EPSG:3857",
-      "resampling": "nearest"
-    },
-    {
-      "key": "drainage",
-      "checksum": "6b33f33a0c9e6c63afb2399ad99bf84699753e90e4ad7e967d893932d0c41ff7",
-      "style_version": "bba16d3650a5ce19",
       "bounds": [
         [
           6.269284704000086,

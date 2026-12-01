@@ -1,5 +1,33 @@
 # Decisions
 
+## 2026-12-01 - Generate trained mock files without fabricating a research model
+
+The user requested how to train/generate mock model files. Provide a working command and actually fit demo estimators using independent synthetic examples and explicitly arbitrary fictional rules. Do not bypass agricultural review or relabel the Mati dataset to manufacture study models. Compare the three requested algorithms per crop with fixed synthetic partitions, train-only preprocessing and validation selection. Export selected pipelines and provenance under the mock folder. Offer opt-in local mock loading while keeping ordinary defaults, real-data inference and production gates. Generated binary files stay local/ignored; no model activation/publishing is performed.
+
+## 2026-12-01 - Separate model folders and files
+
+The user requested dedicated model organization. Move the mock artifact/README from the application package into `models/mock/` and its loader from services into `selecrop/models/mock.py`. Reserve `models/trained/` for future validated artifacts without fabricating a trained model or moving sealed research outputs. Preserve the JSON bytes and resulting mock identity; update all current paths/imports and deployment requirements without altering inference behavior or release activation.
+
+## 2026-12-01 - Supply a temporary mock model now
+
+The user clarified that the app should use a mock model before final trained models exist. Provide a versioned JSON artifact and inference adapter using the existing fictional scenarios. Identify it as deterministic, simulated and not trained; do not invent trained RF/SVM/GB parameters, metrics, probabilities or reviewed thresholds. Keep it in explicit mock mode with real data as the default. Expose available mock metadata separately from final model readiness. Pin content hashes across requests, reject incompatible/missing artifacts and include the file in deployment requirements. Learned-model integration still awaits reviewed labels/evaluation.
+
+## 2026-12-01 - Proceed with research preparation while review is pending
+
+Transcribe supplied requirements without implying agricultural approval. Keep all roles pending, propose the six core factors as required, and leave drainage rules/roles and Heavy clay mapping unresolved. Preserve Robusta ≤20.5°C exactly; observed sampled temperatures (23.57–28.01°C) cannot satisfy it. Actual labels and training require documented review and viable binary classes in all partitions. Code checks review metadata but cannot authenticate qualifications.
+
+Use configurable initial 1 km cells / 5 km blocks / seed 42; retain the same geographic split across algorithms. Do not change thresholds or reshuffle blocks to obtain favorable class balance. Record shared coarse cells and the absence of an exclusion buffer before any generalization claim. Prioritize validation balanced accuracy then F1, lock selection before test scoring, and export research-only pipelines. Preserve six operational factors and isolate the manuscript's seventh research drainage factor. Public integration awaits actual validated artifacts. See [workflow](DATA_MODELING.md).
+
+## 2026-12-01 - Stack soil texture below pH
+
+Follow the requested vertical soil layout using the existing factor-key CSS selectors. The Soil grid uses one column and explicitly places texture below pH, including at mobile breakpoints.
+
+## 2026-12-01 - Remove soil drainage from assessment scope
+
+The user removed soil drainage from the environmental factors, superseding the former seven-factor requirement. A shared six-factor allowlist restricts registry layer reads and draft criteria reads, including existing pinned releases; retired overlays return unknown_layer and filters/criteria imports reject the retired key. Imports select the required six layers from supplied packages without changing original manifests, rasters or checksums. Historical database rows remain intact. Mock fixture versions advance to 002, use texture for the default missing scenario and use a fictional texture mismatch to retain the demonstrated result states. Source records and dated evidence below describe their original scope.
+
+The current six-factor scope supersedes factor counts and drainage references in the dated implementation history below.
+
 ## 2026-11-12 - Activate supplied texture through a new complete release
 
 The user requested applying the incoming texture update. Inspect and reproduce the supplied study-derived 0–30 cm product, keep the original ZIP/package unchanged, prepare a self-contained collection containing the six inherited factors/boundary and the new texture with its own code/depth metadata, validate as a candidate, back up SQLite, build displays and explicitly activate. Never overwrite an active TIFF or silently reinterpret old codes. Preserve old registry rows/source paths and previous audit/reference evidence. Include supplied fraction inputs/QA/methods as support, not extra predictors. Record source gaps, derivation assumptions and lack of field/agricultural validation. Production/model availability remains blocked. No source staging, commit, publication or unrelated old_rasters changes are part of the operation.

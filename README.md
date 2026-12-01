@@ -1,8 +1,16 @@
 ﻿# SELECROP
 
+## Model folders (2026-12-01)
+
+Model artifacts are separate under [`models/`](models/README.md): current simulated placeholders in `models/mock/`, and a reserved `models/trained/` folder for future validated pipelines. Loading/prediction code lives in `selecrop/models/`; offline preparation/training/evaluation stays in `research/pipeline/`. The app's explicit mock mode uses the relocated artifact; actual trained inference remains unavailable. Restart Flask after loading the reorganized modules.
+
+## Current environmental scope (2026-12-01)
+
+Assessments use **six factors: rainfall, temperature, elevation, slope, soil pH and soil texture**. Soil drainage is excluded from the application, including existing pinned releases. Fresh imports select six factors from the supplied packages and generate a distinct release ID; original source bundles and their checksums remain intact. Dated source/update records describe their original scope. Restart Flask and reload the browser to load the updated code.
+
 ## Active texture update (2026-11-12)
 
-The active/fresh-install collection is `environment-2311a822f7761b7c`, package `Mati_Environment_OpenLandMap_Texture_2026-11-12`. It uses supplied study-derived OpenLandMap v02 **0–30 cm** texture with its own dictionary; the six other factors and boundary are unchanged. [Exact steps, assumptions, files and rollback](docs/TEXTURE_UPDATE_2026-11-12.md). Current package checks: 110 hashes, 111 required files, 22.90 MiB. Old sources remain intact; reload the map to use the new pinned release. Models remain unavailable.
+The existing local collection is `environment-2311a822f7761b7c`, package `Mati_Environment_OpenLandMap_Texture_2026-11-12`. It uses supplied study-derived OpenLandMap v02 **0–30 cm** texture with its own dictionary; the five other operational factors and boundary retain their source values. [Exact steps, assumptions, files and rollback](docs/TEXTURE_UPDATE_2026-11-12.md). Current package checks: 110 hashes, 111 required files, 22.90 MiB. Old sources remain intact; reload the map to use the new pinned release. Models remain unavailable.
 
 
 ## Source organization (2026-11-12)
@@ -32,11 +40,11 @@ A fresh database imports the manifest once. Existing databases use their registe
 
 ## What works
 
-The compact logo, collapsible sidebar, full-map workspace, floating Mati search, place/ZIP card, right data panel/mobile bottom sheet and My Location remain. Actual city/barangay outlines appear above one initially active rainfall overlay. Choose one of seven factors, adjust opacity, or independently hide outlines/marker. Legends show actual environmental ranges/classes and No Data. The floating Legend toggle starts enabled; hide/show it independently of the overlay. The Selected Location card and profile both offer Recommend Crops, which opens model availability after validating the point and loading its profile. Display breaks are never crop requirements.
+The compact logo, collapsible sidebar, full-map workspace, floating Mati search, place/ZIP card, right data panel/mobile bottom sheet and My Location remain. Actual city/barangay outlines appear above one initially active rainfall overlay. Choose one of six factors, adjust opacity, or independently hide outlines/marker. Legends show actual environmental ranges/classes and No Data. The floating Legend toggle starts enabled; hide/show it independently of the overlay. The Selected Location card and profile both offer Recommend Crops, which opens model availability after validating the point and loading its profile. Display breaks are never crop requirements.
 
 Selecting a point checks city membership on the server. Exact boundary edges are included; shared barangay edges select the lowest code. Latitude/longitude are named JSON fields; transformations use longitude/x first. Each factor is read from its original containing cell in its own CRS, without interpolation. Values retain native precision, units and grid resolutions. Zero elevation/slope are valid; source NoData and unmapped categories stay nullable. Both climate layers use 2001–2020; slope is percent; pH is already decoded and is not rescaled.
 
-Real assessments extract actual environmental values and show **Trained model unavailable** until a validated trained model is supplied. Draft criteria are references for future dataset generation and never produce real crop recommendations, even if imported. Dataset generation and model training have not been implemented. Missing any of seven factors yields **Insufficient Data** for all three crops. Select Mock in Selection tools for deterministic, clearly simulated fixtures. No predictions, probabilities, rankings or accuracy claims are generated. Production remains disabled.
+Real assessments extract actual environmental values and show **Trained model unavailable** until a validated trained model is supplied. Draft criteria are references for future dataset generation and never produce real crop recommendations, even if imported. Dataset generation and model training have not been implemented. Missing any of six factors yields **Insufficient Data** for all three crops. Select Mock in Selection tools for deterministic, clearly simulated fixtures. No predictions, probabilities, rankings or accuracy claims are generated. Production remains disabled.
 
 ## Data and management
 

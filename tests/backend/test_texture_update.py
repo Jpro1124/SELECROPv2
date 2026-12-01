@@ -15,6 +15,8 @@ from selecrop import create_app
 from selecrop.config import DEFAULT_ENVIRONMENT_MANIFEST, PROJECT_ROOT
 from selecrop.data_import.environment_import import import_environment
 from selecrop.database.registry import Registry
+from selecrop.constants import FACTOR_KEYS
+from selecrop.data_import.criteria_import import import_criteria
 from selecrop.gis import checksum, native_cell
 from scripts.prepare_texture_release import TEXTURE_BASE, TEXTURE_SUBDIR, verify_incoming
 
@@ -43,12 +45,12 @@ class TextureUpdateTests(unittest.TestCase):
     def setUp(self):
         self.registry.activate(self.previous)
 
-    def test_candidate_retains_six_factors_and_boundary_without_activation(self):
+    def test_candidate_retains_five_factors_and_boundary_without_activation(self):
         self.assertNotEqual(self.previous, self.candidate)
         self.assertEqual(self.registry.active(), self.previous)
         self.assertEqual(self.registry.release(self.candidate)["package_id"], "Mati_Environment_OpenLandMap_Texture_2026-11-12")
         self.assertTrue(all(record["match"] for record in self.registry.release(self.candidate)["hash_checks"]))
-        for key in ("boundary", "rainfall", "temperature", "elevation", "slope", "ph", "drainage"):
+        for key in ("boundary", "rainfall", "temperature", "elevation", "slope", "ph"):
             old, new = self.registry.layer(key, self.previous), self.registry.layer(key, self.candidate)
             self.assertEqual(old["checksum"], new["checksum"], key)
             self.assertEqual(old["metadata"], new["metadata"], key)
@@ -164,3 +166,70 @@ class TextureUpdateTests(unittest.TestCase):
         with self.registry.connect() as db:
             for table in ("models", "saved_assessments", "criteria_versions", "crop_criteria"):
                 self.assertEqual(db.execute("SELECT COUNT(*) FROM " + table).fetchone()[0], 0)
+
+    def test_existing_release_excludes_retired_factor_and_criteria_everywhere(self):
+        # Simulate a pre-update database, including an inaccessible retired
+        # raster and an existing draft rule. Neither may affect current output.
+        isolated = Registry(Path(self.temp.name) / "retired-factor.sqlite3")
+        with self.registry.connect() as source, isolated.connect() as destination:
+            source.backup(destination)
+        with isolated.connect() as db:
+            db.execute("INSERT INTO layers VALUES(?,?,?,?,?,?)", (
+                self.previous, "drainage", "missing-retired-raster.tif", "old-checksum", "invalid",
+                json.dumps({"label": "Soil drainage", "legend_checksum": "retired-legend"})))
+            db.execute("INSERT INTO criteria_versions VALUES(?,?,?)", ("old-draft", "draft", "{}"))
+            db.execute("INSERT INTO crop_criteria VALUES(?,?,?,?,?,?)", (
+                "old-draft", "ube", "drainage", "{}", "Historical test fixture", "draft"))
+            db.execute("INSERT INTO settings VALUES('criteria_version','old-draft')")
+        app = create_app({**self.config, "DATABASE": str(isolated.path)})
+        client = app.test_client()
+        for url in ("/api/layers", "/api/sources", "/api/criteria", "/criteria", "/admin/environment", "/help", "/assess", "/"):
+            response = client.get(url)
+            self.assertEqual(response.status_code, 200, url)
+            self.assertNotIn("drainage", response.get_data(as_text=True).lower(), url)
+        for url in ("/api/environment", "/api/assess"):
+            result = client.post(url, json=self.point).get_json()
+            self.assertEqual(tuple(item["key"] for item in result["factors"]), FACTOR_KEYS)
+            self.assertTrue(result["complete"])
+            self.assertNotIn("drainage", json.dumps(result).lower())
+            self.assertTrue(all(len(crop["comparisons"]) == 6 for crop in result["crops"]))
+        self.assertEqual(client.get("/api/overlays/drainage.png").status_code, 404)
+        rejected = client.post("/api/filter-search", json={"release_id": self.previous, "filters": {"drainage": {"codes": [4]}}})
+        self.assertEqual(rejected.status_code, 400)
+        self.assertEqual(rejected.get_json()["error"], "invalid_filter")
+        draft = Path(self.temp.name) / "retired-criteria.json"
+        draft.write_text(json.dumps({"version": "invalid-retired", "status": "draft", "rules": [
+            {"crop": "ube", "factor": "drainage", "rule": {}, "citation": "Test only"}]}))
+        with self.assertRaisesRegex(ValueError, "registered crop/factor"):
+            import_criteria(isolated, draft)
+        self.assertEqual(isolated.criteria()["rules"], [])
+        # The migration is a runtime scope change, preserving historical rows.
+        with isolated.connect() as db:
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM layers WHERE key='drainage'").fetchone()[0], 1)
+
+    def test_new_import_registers_exactly_six_factors(self):
+        with self.registry.connect() as db:
+            keys = {row[0] for row in db.execute("SELECT key FROM layers WHERE release_id=?", (self.candidate,))}
+        self.assertEqual(keys, {*FACTOR_KEYS, "boundary"})
+
+    def test_mock_model_is_explicit_separate_pinned_and_never_used_for_real_values(self):
+        before = checksum(self.registry.path)
+        payload = {**self.point, "release_id": self.candidate, "provider": "mock"}
+        profile = self.client.post("/api/environment", json=payload).get_json()
+        result = self.client.post("/api/assess", json={**payload, "mock_model_version": profile["versions"]["mock_model"]})
+        self.assertEqual(result.status_code, 200)
+        data = result.get_json()
+        self.assertEqual(data["versions"]["environment_release"], self.candidate)
+        self.assertEqual(data["configuration_state"], "mock_only")
+        self.assertEqual(data["recommendation"]["method"], "mock_model")
+        self.assertEqual(data["location"]["city_validity"], "inside")
+        self.assertTrue(data["values_simulated"] and data["results_simulated"])
+        self.assertTrue(all(crop["model"]["available"] and crop["model"]["simulated"] and not crop["model"]["trained"] for crop in data["crops"]))
+        self.assertTrue(all(not factor["verified"] for factor in data["factors"]))
+        with patch("selecrop.models.mock.MODEL_PATH", Path(self.temp.name) / "absent.json"):
+            real = self.client.post("/api/assess", json={**payload, "provider": "draft"})
+            self.assertEqual(real.status_code, 200)
+            self.assertEqual(real.get_json()["configuration_state"], "model_configuration_pending")
+            self.assertTrue(all(not crop["model"]["available"] for crop in real.get_json()["crops"]))
+            self.assertEqual(self.client.post("/api/assess", json=payload).status_code, 503)
+        self.assertEqual(before, checksum(self.registry.path))

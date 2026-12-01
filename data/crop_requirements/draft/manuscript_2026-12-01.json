@@ -1,0 +1,43 @@
+{
+  "version": "manuscript-draft-2026-12-01",
+  "status": "draft",
+  "source": "User-supplied documented requirements, 2026-12-01; no agricultural validation or published citations supplied",
+  "review": {"reviewer": null, "qualification": null, "reviewed_on": null, "evidence": null},
+  "notes": [
+    "All roles await professional review. The six core factors are proposed required; drainage remains undecided.",
+    "Numeric endpoints transcribe the supplied ranges. Cacao and Robusta slope use 0 <= slope < 8 percent; Ube uses 0 <= slope <= 15 percent.",
+    "Robusta temperature <=20.5 degrees Celsius is transcribed exactly and requires review; no lower bound was supplied.",
+    "Texture crosswalks below are proposals based on exact legend labels. Heavy clay has no exact class in the current OpenLandMap legend and remains unresolved.",
+    "No crop drainage thresholds were supplied. Do not treat drainage as required or advisory until reviewed.",
+    "Keep this draft unchanged as a reference. A reviewed version needs a new version identifier and documented review evidence."
+  ],
+  "crops": {
+    "cacao": {
+      "rainfall": {"role": "pending", "proposed_role": "required", "rule": {"kind": "range", "unit": "mm/year", "minimum": 1500, "maximum": 2000, "include_minimum": true, "include_maximum": true}},
+      "temperature": {"role": "pending", "proposed_role": "required", "rule": {"kind": "range", "unit": "degrees Celsius", "minimum": 23, "maximum": 25, "include_minimum": true, "include_maximum": true}},
+      "elevation": {"role": "pending", "proposed_role": "required", "rule": {"kind": "range", "unit": "metres above sea level", "minimum": 300, "maximum": 1200, "include_minimum": true, "include_maximum": true}},
+      "slope": {"role": "pending", "proposed_role": "required", "rule": {"kind": "range", "unit": "percent", "minimum": 0, "maximum": 8, "include_minimum": true, "include_maximum": false}},
+      "ph": {"role": "pending", "proposed_role": "required", "rule": {"kind": "range", "unit": "pH", "minimum": 5.0, "maximum": 6.5, "include_minimum": true, "include_maximum": true}},
+      "texture": {"role": "pending", "proposed_role": "required", "rule": {"kind": "categories", "unit": "categorical code", "allowed_categories": ["Clay loam", "Silty clay loam", "Sandy clay loam", "Sandy clay", "Silty clay", "Clay", "Heavy clay"], "crosswalk": {"Clay loam": "Clay loam", "Silty clay loam": "Silty clay loam", "Sandy clay loam": "Sandy clay loam", "Sandy clay": "Sandy clay", "Silty clay": "Silty clay", "Clay": "Clay", "Heavy clay": null}}},
+      "drainage": {"role": "pending", "proposed_role": null, "rule": null}
+    },
+    "robusta": {
+      "rainfall": {"role": "pending", "proposed_role": "required", "rule": {"kind": "range", "unit": "mm/year", "minimum": 1500, "maximum": 3000, "include_minimum": true, "include_maximum": true}},
+      "temperature": {"role": "pending", "proposed_role": "required", "rule": {"kind": "range", "unit": "degrees Celsius", "minimum": null, "maximum": 20.5, "include_minimum": true, "include_maximum": true}},
+      "elevation": {"role": "pending", "proposed_role": "required", "rule": {"kind": "range", "unit": "metres above sea level", "minimum": 600, "maximum": 1200, "include_minimum": true, "include_maximum": true}},
+      "slope": {"role": "pending", "proposed_role": "required", "rule": {"kind": "range", "unit": "percent", "minimum": 0, "maximum": 8, "include_minimum": true, "include_maximum": false}},
+      "ph": {"role": "pending", "proposed_role": "required", "rule": {"kind": "range", "unit": "pH", "minimum": 5.0, "maximum": 6.5, "include_minimum": true, "include_maximum": true}},
+      "texture": {"role": "pending", "proposed_role": "required", "rule": {"kind": "categories", "unit": "categorical code", "allowed_categories": ["Clay loam", "Silty clay loam", "Sandy clay loam", "Sandy clay", "Silty clay", "Clay", "Heavy clay"], "crosswalk": {"Clay loam": "Clay loam", "Silty clay loam": "Silty clay loam", "Sandy clay loam": "Sandy clay loam", "Sandy clay": "Sandy clay", "Silty clay": "Silty clay", "Clay": "Clay", "Heavy clay": null}}},
+      "drainage": {"role": "pending", "proposed_role": null, "rule": null}
+    },
+    "ube": {
+      "rainfall": {"role": "pending", "proposed_role": "required", "rule": {"kind": "range", "unit": "mm/year", "minimum": 1200, "maximum": 4000, "include_minimum": true, "include_maximum": true}},
+      "temperature": {"role": "pending", "proposed_role": "required", "rule": {"kind": "range", "unit": "degrees Celsius", "minimum": 25, "maximum": 30, "include_minimum": true, "include_maximum": true}},
+      "elevation": {"role": "pending", "proposed_role": "required", "rule": {"kind": "range", "unit": "metres above sea level", "minimum": 0, "maximum": 900, "include_minimum": true, "include_maximum": true}},
+      "slope": {"role": "pending", "proposed_role": "required", "rule": {"kind": "range", "unit": "percent", "minimum": 0, "maximum": 15, "include_minimum": true, "include_maximum": true}},
+      "ph": {"role": "pending", "proposed_role": "required", "rule": {"kind": "range", "unit": "pH", "minimum": 4.8, "maximum": 6.5, "include_minimum": true, "include_maximum": true}},
+      "texture": {"role": "pending", "proposed_role": "required", "rule": {"kind": "categories", "unit": "categorical code", "allowed_categories": ["Sandy loam", "Silt loam", "Clay loam"], "crosswalk": {"Sandy loam": "Sandy loam", "Silt loam": "Silt loam", "Clay loam": "Clay loam"}}},
+      "drainage": {"role": "pending", "proposed_role": null, "rule": null}
+    }
+  }
+}

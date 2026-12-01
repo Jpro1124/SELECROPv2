@@ -1,5 +1,31 @@
 # Design system 0.3.0
 
+## 2026-12-01 - Synthetic trained mock adapter
+
+Keep demo training in `scripts/train_mock_models.py`, outside the reviewed research pipeline. It accepts only generated-row count/seed/output, never a GIS/dataset input. Save pipelines, fictional rules, generated rows, evaluation and a hash-covered manifest together beneath `models/mock/generated/`. The optional `MOCK_TRAINED_BUNDLE` config flows through mock-only provider wiring; real/production paths never instantiate `TrainedMockCropModels`. The adapter validates paths/scope/schema/units/dependencies/hashes before trusted local joblib loading and pins the bundle content version. Missing values skip estimator calls; separate direct reference checks explain fictional labels without claiming model attribution. UI warnings distinguish trained synthetic demos from unfitted JSON placeholders.
+
+## 2026-12-01 - Separate model assets and adapters
+
+Use `models/` for model artifacts and `selecrop/models/` for loading/prediction adapters. `models/mock/crop_models.json` is resolved relative to the adapter's project root, independent of working directory. `models/trained/` currently contains guidance only. Keep HTTP/provider coordination in services and model development in `research/pipeline/`; sealed research outputs remain in their existing runs. Folder placement does not activate inference.
+
+## 2026-12-01 - Mock model inference boundary
+
+`MockProvider` passes fictional factors to `MockCropModels`; the JSON artifact contains per-crop expected vectors and declared units. The loader validates an explicitly simulated/untrained schema and exposes content-addressed versions. The frontend pins `versions.mock_model` as `mock_model_version`, shows simulated predictions/versions and clears them on mode/point/scenario changes. Real extraction and production never load the artifact. Deployment inventory includes it without adding it to GIS manifests, the SQLite model registry or research inputs.
+
+## 2026-12-01 - Research data flow
+
+Offline research reads a pinned validated registry release without writes, retaining native extraction, units, categorical legends, null reasons and source-cell provenance. Manuscript drainage is a separate research factor; no public seventh overlay is restored. Common EPSG:32652 / 250 m derivatives are convenience products; source grids supply authoritative rows. Seeded one-point-per-clipped-cell sampling precedes whole-block splits and any labels. Each later stage verifies parent artifact hashes and writes a new run. Reviewed labels preserve missing-data precedence; fitted preprocessing stays inside each classifier pipeline. Research outputs never activate public inference. See [DATA_MODELING](DATA_MODELING.md).
+
+## 2026-12-01 - Stack soil texture below pH
+
+Use a single column for the modal Soil card, with pH in row one and texture in row two. This replaces the earlier side-by-side soil layout and keeps texture labels free to wrap.
+
+## 2026-12-01 - Six-factor profiles and map controls
+
+Use Climate (rainfall, temperature), Terrain (elevation, slope) and Soil (pH, texture), with two factors in each group. The Soil card has pH beside texture, with no extra row. Compute the completeness denominator from the returned factor collection. Map layers, filters and provenance show the six operational factors. Retain the existing tokens, responsive layout, logo, release pinning and stale-request guards.
+
+The current six-factor scope supersedes factor counts and drainage references in the dated implementation history below.
+
 ## 2026-11-12 - Source-specific texture metadata and immutable replacement
 
 The active texture comes from the new supplied OpenLandMap-derived 0–30 cm class grid. Register its own code dictionary, depth, provenance and matching coverage grid; never reuse HWSD codes or advertise the derived estimate as an official published depth layer. The manifest adapter now supports an explicit checksum-verified validation record and source/depth descriptions. CSV category import supports a declared label column with the legacy class-column default retained. All seven source values still use native containing cells; texture display is nearest-neighbour. Its new checksum/legend create a distinct display/cache identity. Template/CSS/JS/icon/logo bytes, request schemas, states and stale-response behavior are unchanged. Existing tabs retain their pinned release until reload.

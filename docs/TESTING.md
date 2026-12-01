@@ -1,5 +1,47 @@
 # Verification — app/design 0.3.0
 
+## 2026-12-01 - Fitted synthetic mock training verification
+
+- Full backend/research discovery: 92 tests, 77 passed, 15 optional historical-kit skips, no failures (51.233 seconds). Seven new synthetic-training cases cover deterministic generation without coordinates, nine actual fits/three exports, measured confusion totals, train-only scaler state, configured saved-file inference and explicit synthetic metadata, pinning, missing-value prediction suppression, artifact tampering, real/production isolation, overwrite refusal and model-path restriction. Additional manifest-schema validation was checked with the same seven-case targeted suite after the full run.
+- All 37 frontend tests, JavaScript syntax, dependency consistency and whitespace checks passed. The new frontend case distinguishes a fitted synthetic demo warning from the original untrained JSON placeholder. Existing joblib/NumPy deprecation and Git line-ending notices are non-failing.
+- The actual local CLI run generated `models/mock/generated/demo-v1/` from 1,500 fictional rows, seed 42. Saved-file Flask checks return simulated cacao/Robusta matches and Ube failure for the default fixture, all failures for the no-match fixture, and null predictions for all crops with a shared missing value. The three selected `.joblib` files load and execute; no score is reported as agricultural accuracy.
+- Main SQLite SHA256 stayed `e955dd7593b0ee308246801f8e35cec7a9bc2a09265f6bd9b4c91bac58481995`. Real GIS sources/research rows/draft requirements were not training inputs and no guest records or activation were written. Demo files are local/ignored. No new browser/device visual pass or hosted deployment was performed. Set MOCK_TRAINED_BUNDLE and restart Flask only when choosing the documented synthetic mock demo.
+
+## 2026-12-01 - Model folder separation verification
+
+All 27 relevant checks passed: 26 prototype/model, application-CLI structure and deployment regressions, plus the actual GIS release's real/mock isolation check. Updated test imports/patches target `selecrop.models.mock`; deployment inventory requires `models/mock/crop_models.json`. Direct loader verification confirms the moved artifact retains identity `mock-crop-models-001-61293c8342786026`, exists in the inventory and resolves from the project root. The old source/asset locations are absent. Whitespace checks passed with existing line-ending notices.
+
+This was a file/module organization change. No new frontend/browser run, full research-suite rerun, crop training or release activation is claimed. Existing UI code and sealed research outputs were not changed. Restart Flask to load the new imports.
+
+## 2026-12-01 - Temporary mock model verification
+
+- Full backend/research discovery: 85 tests, 70 passed, 15 optional historical-kit skips, no failures (90.861 seconds). New checks cover simulated/untrained metadata, shared-missing prediction suppression, model-content version pinning including reused declared version names, missing/invalid artifacts, feature/schema rejection, deployment inventory and real/mock isolation against the supplied GIS release. Production blocking remains covered.
+- All 36 frontend tests passed, including the new mock-model request-version pin, simulated output/warning/version rendering, escaping and clearing results when returning to real mode. JavaScript syntax and whitespace checks passed. Existing line-ending notices and the research fixture's joblib/NumPy deprecation warning remain non-failing.
+- Fresh Flask client returned HTTP 200 for the Assess page and mock assessment using `mock-crop-models-001-61293c8342786026`. The default fictional scenario predicts simulated meets_all for cacao/Robusta and fails_one_or_more for Ube. This is interface fixture evidence, not crop-model accuracy. All outputs explicitly declare simulated=true and trained=false; missing factors give null model predictions.
+- A missing mock artifact does not affect default real-data assessments; only mock requests report mock_model_unavailable. Actual GIS integration checks preserve real boundary validation and the pinned environmental release while factors/results are simulated in mock mode. The live registry hash remained `e955dd7593b0ee308246801f8e35cec7a9bc2a09265f6bd9b4c91bac58481995`. No source release/model activation or research data write occurred.
+- No new browser visual/device review is claimed for these label/version changes. Restart the normal Flask process and refresh the page, then choose Filter search → Data mode → Temporary mock model · Simulated. Final research-trained models remain unavailable.
+
+## 2026-12-01 - Offline data-modeling verification
+
+- Full `.venv/Scripts/python.exe -m unittest discover -s tests -v`: 80 discovered, 65 passed, 15 optional historical-kit cases skipped; no failures (65.267 seconds). All 12 new research cases passed, including actual fresh six-factor import/research drainage fallback without database mutation, clipped-grid sampling/holes/reproducibility, native zero/NoData/unmapped extraction, aligned/clipped derivatives, review/crosswalk/role gates, spatial block isolation, tamper detection, crop-specific exclusion/one-class refusal and nine artificial candidate fits/serialization/train-only preprocessing.
+- All 35 frontend regressions passed. Research Python compilation, dependency consistency (`pip check`) and `git diff --check` passed; Git reports line-ending conversion notices. Joblib 1.5.2 emits a NumPy 2.5 array-shape deprecation warning during fixture loading; model round trips passed.
+- Real pinned preparation ran twice: 905 points and identical artifact hashes (including rows, seven research rasters and both plots). Current run is `research/runs/mati-grid-2026-12-01-v2/`; its code hashes include the SQLite connection-close correction. All run hashes/source hashes verified. Independent scalar `native_cell` reads matched 84 saved factor samples, including missing values and actual zeros, with matching native indices/reasons.
+- Both PNG plots were visually inspected for legible labels, titles and unclipped axes. No new browser/device visual pass was needed or performed; app UI source files were not changed by this work.
+- Labeling the supplied draft fails explicitly before creating its output directory. No actual crop labels/models/metrics are generated. Nine-model test outputs are temporary artificial fixtures, deleted after testing; they are not agricultural evidence.
+- Main SQLite SHA256 remained `e955dd7593b0ee308246801f8e35cec7a9bc2a09265f6bd9b4c91bac58481995` across verification. Public six-factor/default/pinned behavior, model unavailability, production gating and guest non-persistence are covered by the retained suite. No operational source edit, import/activation or publication was performed.
+
+Limitations: agricultural review and required/advisory decisions are absent; drainage rules and Heavy clay mapping are unresolved. Sampled temperatures exceed the supplied Robusta maximum. The initial geographic plan has shared coarse native cells and no exclusion buffer. Actual crop training, model comparison claims, spatial generalization and web integration remain pending; see [DATA_MODELING](DATA_MODELING.md).
+
+## 2026-12-01 - Stack soil texture below pH
+
+All 35 existing frontend tests passed after the CSS change. Reviewed the cascade: the soil-specific single-column rule takes precedence over the generic mobile two-column factor grid. No new browser visual pass or backend/GIS rerun was performed for this presentation-only change.
+
+## 2026-12-01 - Six-factor scope verification
+
+Added regression coverage for a pre-update database containing an unavailable drainage raster and a historical draft rule: public pages/APIs omit it, complete six-factor assessments remain complete, retired overlay/filter/criteria requests fail explicitly, and historical rows remain intact. Fresh imports must contain exactly the six required factors plus the boundary. Mock tests cover every shared missing factor and the default missing-texture scenario. Frontend coverage checks 6/6 completeness and multiple texture categories. Verification: backend discovery ran 68 tests, with 53 passing and 15 optional historical-kit tests skipped because their original binaries are absent; all 35 frontend tests passed. JavaScript syntax, git diff --check and deployment bundle verification passed (110 original package checksums). Regenerated the active-release GIS audit/reference with six display products, preserving actual zero values and nullable pH gaps. No new browser/device visual pass was performed.
+
+The current six-factor scope supersedes factor counts and drainage references in the dated implementation history below.
+
 ## 2026-11-12 - Texture replacement verification
 
 - Full suite: 65 discovered, 50 passed, 15 optional legacy starter-kit tests skipped because their expected original paths are absent. The versioned November 2/current packages, actual rasters, source integrity, extraction, filters, overlays, restart and local HTTP checks ran. Eight new texture-specific tests also passed separately before activation.

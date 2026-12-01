@@ -1,5 +1,45 @@
 # Progress — 2026-10-08
 
+## 2026-12-01 - Fitted synthetic mock model files generated
+
+Added and ran the synthetic demo training CLI with 1,500 fictional rows/seed 42. Nine actual estimator pipelines were fitted; validation balanced accuracy/F1 selected Gradient Boosting for cacao, Robusta and Ube. Three selected `.joblib` files, nine candidates, generated rows, fictional rules, calculated synthetic scores and checksummed metadata are saved locally in ignored `models/mock/generated/demo-v1/`. This does not claim agronomic validity or fit any real crop study model.
+
+Added optional `MOCK_TRAINED_BUNDLE` app loading restricted to explicit mock mode, with content-version pinning, dependency/source/schema/hash checks and missing-value suppression. The running/default app has not been switched: use the documented terminal setting and restart Flask to select the generated demo. Real data, the 905-point research run, manuscript draft rules, production readiness, GIS assets and registry activation remain separate. No guest rows, commit, push or publication occurred. See [training/use instructions](TRAIN_MOCK_MODELS.md).
+
+Verification: full backend/research discovery passed 77 tests with 15 optional historical-kit skips (92 total); all 37 frontend tests, syntax, dependency consistency and whitespace checks passed. Seven new demo-training tests exercise actual fitting, serialized inference, missing-input suppression, integrity/schema gates, preprocessing isolation and real/production exclusion. Saved-file smoke checks pass for all three standard mock scenarios; the live database hash is unchanged. No browser/device visual review is claimed.
+
+## 2026-12-01 - Model folders separated
+
+Moved mock assets into `models/mock/`, moved the inference adapter into `selecrop/models/mock.py` and added a reserved `models/trained/` folder with honest pending status. Updated imports, deployment requirements, test patches and current documentation links. The mock artifact content/version remains unchanged. Research runs, source rasters, the live registry and public UI remain untouched by this organization; no commit, push or activation occurred.
+
+All 27 relevant model/application/deployment checks passed, including actual real/mock GIS isolation. Direct loader/version/deployment-path verification and whitespace checks passed. No new browser/full-suite rerun was needed for these path changes. Restart Flask to load the relocated modules.
+
+## 2026-12-01 - Temporary mock models available in the app
+
+Added three-crop artifact `models/mock/crop_models.json` and connected it to explicit mock mode. It supplies deterministic simulated predictions, comparisons and content versions, with no training or performance claim. Mock profile/assessment requests pin the artifact. The UI identifies the placeholder; missing factors suppress predictions. Real profiles and production never use it. Deployment inventory includes the file. See [usage](../models/mock/README.md).
+
+The offline data-modeling run and draft requirements remain separate. This adds temporary mock inference only; no agricultural approval, actual crop training, operational release activation, research logging, commit, push, merge or publication occurred.
+
+Verification: 85 backend/research tests discovered, 70 passed and 15 historical-kit skips; all 36 frontend tests, syntax and whitespace checks passed. Fresh-client assessment/page responses are HTTP 200, content version pinning and real/mock isolation pass, and the live registry hash is unchanged. No new browser visual pass is claimed. Restart the normal Flask process and refresh before selecting the new mock mode label.
+
+## 2026-12-01 - Data-modeling preparation completed; crop training awaits review
+
+Implemented offline preparation, reviewed-label generation and nine-candidate classifier comparison/export. Current local run `research/runs/mati-grid-2026-12-01-v2/` has seven aligned/clipped research rasters, 905 unlabelled real-source points, 67 geographic blocks (525/179/201 train/validation/test rows), provenance/missing reasons, a correlation heatmap and a factor dendrogram. Both plots were visually inspected. The earlier run is retained; the current run includes a read-only SQLite connection-close fix. Generated files are ignored by Git and have artifact/source/code hashes.
+
+Actual crop labeling/training/integration remain pending professional review, role decisions, drainage criteria and the Heavy clay crosswalk. Sampled temperatures all exceed the supplied Robusta maximum; single-class partitions explicitly block training. Full spatial-independence claims are also pending: 31 coarse climate cells per factor cross split boundaries, as documented in [DATA_MODELING](DATA_MODELING.md). No agricultural approval, study performance or actual crop-trained model is claimed. Artificial test models are isolated temporary fixtures. No public UI, source raster, live registry, activation, commit, push, merge or publication change is part of this work.
+
+Final verification: 80 backend/research tests discovered, 65 passed and 15 optional historical-kit cases skipped; all 35 frontend tests passed. All 12 new research cases pass. Independent native samples, identical repeated-run artifact hashes, plot inspection, compilation, pip consistency and whitespace checks passed. The main database hash is unchanged. Full details and dependency-warning limitations are in TESTING.md.
+
+## 2026-12-01 - Stack soil texture below pH
+
+Completed the requested Soil card layout: texture appears below pH in the selected-point profile modal. All 35 existing frontend checks passed.
+
+## 2026-12-01 - Six-factor assessment implemented
+
+Removed soil drainage from the operational environment and interface. Both current and historical pinned releases now expose only rainfall, temperature, elevation, slope, pH and texture. Fresh imports register six factors plus the boundary. Existing draft references are filtered, and new retired-factor requests are rejected. Verified 53 backend and 35 frontend tests passing, with 15 optional historical-kit tests skipped. Regenerated the active-release audit and raw references for six factors. Original GIS packages, historical database records and research evidence are preserved; no release activation, model training, guest-point persistence or publication was performed.
+
+The current six-factor scope supersedes factor counts and drainage references in the dated implementation history below.
+
 ## 2026-11-12 - Texture update completed
 
 Safely extracted and verified the incoming OpenLandMap-derived texture, reproduced all four output arrays, prepared/registered a new collection, built its seven displays and activated environment-2311a822f7761b7c. Updated the default manifest for fresh installations and refreshed current audits/references. SQLite backup and previous audit files are retained; old release pinning and original source/UI hashes were verified. The dataset defines texture at 0–30 cm with new codes; six other factors are identical. All 50 runnable backend checks passed; 15 optional starter-kit tests were skipped because their expected legacy paths are absent. All 35 frontend checks passed. Full process/rollback: TEXTURE_UPDATE_2026-11-12.md. No model, criterion approval, staging, commit, push or publication. Reload the map for the new pinned collection and restart Flask for code/default changes.

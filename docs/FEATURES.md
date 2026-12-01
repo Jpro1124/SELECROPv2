@@ -1,5 +1,31 @@
 # Feature register — app/design 0.3.0
 
+## 2026-12-01 - Train/export synthetic demo classifiers
+
+Added `python -m scripts.train_mock_models` to generate fictional rows, fit RF/SVM/Gradient Boosting per crop, compare validation/test scores and export three selected pipelines plus nine candidates. The completed local 1,500-row run is in `models/mock/generated/demo-v1/`. `MOCK_TRAINED_BUNDLE` optionally connects those files to explicit mock mode with integrity/schema/version checks, trained-but-synthetic metadata and missing-input suppression. Default JSON mocks, real extraction, scientific research gates and production blocking remain separate. See [commands](TRAIN_MOCK_MODELS.md).
+
+## 2026-12-01 - Dedicated model folders
+
+Model artifacts now live under top-level `models/mock/` and reserved `models/trained/`. Model loading/prediction code is separate in `selecrop/models/mock.py`; service orchestration and offline research keep their own locations. Imports, deployment inventory, tests and current model links follow the new paths. Mock artifact bytes/content versions and application behavior are unchanged. See [model folder guide](../models/README.md).
+
+## 2026-12-01 - Temporary mock models connected to the app
+
+Added `models/mock/crop_models.json` with three deterministic placeholders and a dedicated loader/predictor. The existing mock selection now shows Temporary mock model · Simulated and returns versioned simulated predictions. Missing shared values suppress predictions; artifact failures are configuration errors. Content hashes are pinned from profile to assessment. This is mock interface integration, not trained inference or application of unreviewed rules to real GIS values. Default real mode and production gates remain unchanged. See [artifact and usage](../models/mock/README.md).
+
+## 2026-12-01 - Offline data modeling
+
+Added the isolated `research.pipeline` prepare/label/train CLI. Real preparation generated 905 random grid samples, seven research-only aligned/clipped GIS derivatives, fixed geographic splits, a correlation heatmap and factor dendrogram. Recorded the user's crop ranges as a pending-review draft. Reviewed labeling and nine-candidate RF/SVM/Gradient Boosting comparison/export are implemented and tested with artificial fixtures; actual crop labels/training and web integration remain gated. The public six-factor scope and model-unavailable behavior remain unchanged. See [methods, outputs and blockers](DATA_MODELING.md).
+
+## 2026-12-01 - Stack soil texture below pH
+
+The selected-point Environmental Profile modal now stacks soil texture below soil pH in the Soil card at all screen widths.
+
+## 2026-12-01 - Six environmental factors
+
+The assessment now uses rainfall, temperature, elevation, slope, soil pH and soil texture. Removed soil drainage from profiles, completeness checks, crop comparisons, overlays, legends, filters, source tables and mock scenarios. New imports register only these six factors. Existing releases and draft criteria are restricted to the same scope at runtime. Any missing required factor still makes all three crops insufficient; complete real profiles still await a trained model.
+
+The current six-factor scope supersedes factor counts and drainage references in the dated implementation history below.
+
 ## 2026-11-12 - OpenLandMap 0–30 cm texture activated
 
 Replaced the active texture source through a new immutable complete collection, environment-2311a822f7761b7c. The supplied study-derived OpenLandMap v02 raster, twelve-class legend and native 0.002083333° grid replace HWSD D1 texture; the six other factors and boundary retain identical source hashes/metadata. Missing source cells stay null. Added a reproducible release-preparation command and eight actual-data regressions; existing filter tests resolve source-specific codes by label. Current/fresh-install defaults agree, older release pinning works, and UI source files remain unchanged. See TEXTURE_UPDATE_2026-11-12.md and texture_update_validation.json. No model or agricultural approval was added.

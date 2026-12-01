@@ -9,6 +9,7 @@ DEFAULT_ENVIRONMENT_MANIFEST = PROJECT_ROOT / "data/releases/Mati_Environment_Op
 def default_config():
     return {
         "ASSESSMENT_MODE": os.getenv("ASSESSMENT_MODE", "draft"),
+        "MOCK_TRAINED_BUNDLE": os.getenv("MOCK_TRAINED_BUNDLE") or None,
         "ENABLE_USER_ACCOUNTS": False,
         "MAX_CONTENT_LENGTH": 16384,
         "DATABASE": str(PROJECT_ROOT / "instance/selecrop.sqlite3"),

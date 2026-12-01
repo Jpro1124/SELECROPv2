@@ -53,3 +53,4 @@ class StructureTests(unittest.TestCase):
         nested.parent.mkdir(parents=True)
         nested.write_text("# engineering fixture\n", encoding="utf-8")
         self.assertIn(nested, required_project_files(self.root))
+        self.assertIn(self.root / "models/mock/crop_models.json", required_project_files(self.root))

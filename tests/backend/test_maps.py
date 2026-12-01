@@ -43,7 +43,7 @@ class MapServicesTests(unittest.TestCase):
         self.assertNotIn("private", str(caught.exception))
 
     def test_layers_require_verified_tiles_versions_attribution_and_legend(self):
-        self.assertEqual(len(environmental_layers({})), 7)
+        self.assertEqual(len(environmental_layers({})), 6)
         self.assertTrue(all(not layer["available"] for layer in environmental_layers({})))
         valid = {"verified": True, "tile_url": "https://example.org/{z}/{x}/{y}.png", "version": "test-layer",
                  "attribution": "Test source", "legend": [{"color": "#24583c", "label": "Test class"}]}
@@ -60,4 +60,4 @@ class MapServicesTests(unittest.TestCase):
         self.assertEqual(client.get("/api/places?q=x").status_code, 400)
         with patch.object(PlaceSearch, "search", return_value={"places": [], "source": "Photon / OpenStreetMap"}):
             self.assertEqual(client.get("/api/places?q=Dahican").get_json()["places"], [])
-        self.assertEqual(len(client.get("/api/layers").get_json()["layers"]), 7)
+        self.assertEqual(len(client.get("/api/layers").get_json()["layers"]), 6)

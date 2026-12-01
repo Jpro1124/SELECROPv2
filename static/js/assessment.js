@@ -117,7 +117,7 @@
     contexts();
     if ($('profile-kind')) $('profile-kind').textContent = profile.values_simulated ? 'Simulated values' : 'Real raster values';
     const missing = profile.factors.filter(factor => !factor.available).map(factor => factor.label);
-    const warning = '<p class="profile-completeness">' + profile.factors.filter(f => f.available).length + '/7 factors available</p>' + (missing.length ? '<p class="message">Unavailable factors: ' + esc(missing.join(', ')) + '. All three crop outcomes will be Insufficient Data.</p>' : '');
+    const warning = '<p class="profile-completeness">' + profile.factors.filter(f => f.available).length + '/' + profile.factors.length + ' factors available</p>' + (missing.length ? '<p class="message">Unavailable factors: ' + esc(missing.join(', ')) + '. All three crop outcomes will be Insufficient Data.</p>' : '');
     $('profile-content').innerHTML = warning + ['Climate','Terrain','Soil'].map(group => '<section class="factor-group factor-group-' + group.toLowerCase() + '"><h3>' + group + '</h3><div class="factor-grid">' + profile.factors.filter(factor => factor.group === group).map(factor => '<div data-factor="' + esc(factor.key) + '"><div class="factor-label">' + esc(factor.label) + '</div><div class="factor-value ' + (factor.available ? '' : 'factor-missing') + '">' + (factor.available ? esc(typeof factor.value === 'number' ? Number(factor.value.toFixed(4)) : factor.value) : 'Unavailable') + '<span class="factor-unit">' + esc(factor.available ? factor.unit : factor.missing_reason) + (factor.code !== null && factor.code !== undefined ? ' · Code ' + esc(factor.code) : '') + '</span></div></div>').join('') + '</div><details><summary>Source & version details</summary>' + profile.factors.filter(f => f.group === group).map(provenance).join('') + '</details></section>').join('');
   }
   function renderResults() {
@@ -131,10 +131,13 @@
     }
     const recommended = results.crops.filter(crop => results.recommended_crop_ids.includes(crop.id));
     const summary = !results.complete ? 'Insufficient Data for all three crops' : recommended.length ? 'Demonstration matches: ' + recommended.map(c => c.name).join(' and ') : 'No crops meet all fictional fixture checks';
-    const qualifier = 'Prototype — crop results are simulated. Environmental values are also simulated. These fixtures are not training data or model predictions.';
+    const qualifier = results.crops.some(crop => crop.model?.trained === true)
+      ? 'Temporary mock model — predictions and environmental values are simulated. Demo classifiers were trained only on synthetic data and are not agriculturally validated.'
+      : 'Temporary mock model — predictions and environmental values are simulated. This placeholder is not trained or agriculturally validated.';
+    const mockVersions = Object.values(results.versions.models || {}).filter(Boolean).join(', ') || 'Unavailable';
     const warning = document.querySelector('.results-warning');
     if (warning) warning.textContent = qualifier;
-    $('results-content').innerHTML = '<div class="result-summary"><h3>' + esc(summary) + '</h3></div><div class="crop-grid">' + results.crops.map(crop => '<article class="result-card"><h3>' + esc(crop.name) + '</h3><div class="scientific">' + esc(crop.scientific_name) + '</div><span class="status-badge ' + esc(crop.criteria_status || 'pending') + '">' + esc(statuses[crop.criteria_status] || 'Criteria configuration pending') + '</span><p>' + esc(crop.explanation) + '</p><details><summary>View Factor Details</summary>' + crop.comparisons.map(c => '<div class="factor-details"><strong>' + esc(c.label) + '</strong><span>Value: ' + (c.value === null ? 'Unavailable' : esc(c.value) + ' ' + esc(c.unit)) + '</span><span>' + esc(c.requirement) + '</span><span class="comparison-state">' + ({match:'✓ Match', fail:'× Fail', unavailable:'— Unavailable', configuration_pending:'Pending rule'}[c.state] || 'Pending rule') + '</span><span>Source: ' + esc(c.source) + '</span>' + (c.citation ? '<span>Citation: ' + esc(c.citation) + '</span>' : '') + '</div>').join('') + '</details></article>').join('') + '</div><details class="version-info"><summary>Assessment versions & limitations</summary><p>Release: ' + esc(results.versions.release) + ' · Criteria: ' + esc(results.versions.criteria || 'Not supplied') + ' · Models: unavailable.</p><p>' + esc(qualifier) + ' Selected-point screening cannot guarantee survival, yield, or profitability.</p></details>';
+    $('results-content').innerHTML = '<div class="result-summary"><h3>' + esc(summary) + '</h3><p>Temporary mock model · Simulated predictions</p></div><div class="crop-grid">' + results.crops.map(crop => '<article class="result-card"><h3>' + esc(crop.name) + '</h3><div class="scientific">' + esc(crop.scientific_name) + '</div><span class="status-badge ' + esc(crop.criteria_status || 'pending') + '">' + esc(statuses[crop.criteria_status] || 'Criteria configuration pending') + '</span><p>' + esc(crop.explanation) + '</p><details><summary>View Factor Details</summary>' + crop.comparisons.map(c => '<div class="factor-details"><strong>' + esc(c.label) + '</strong><span>Value: ' + (c.value === null ? 'Unavailable' : esc(c.value) + ' ' + esc(c.unit)) + '</span><span>' + esc(c.requirement) + '</span><span class="comparison-state">' + ({match:'✓ Match', fail:'× Fail', unavailable:'— Unavailable', configuration_pending:'Pending rule'}[c.state] || 'Pending rule') + '</span><span>Source: ' + esc(c.source) + '</span>' + (c.citation ? '<span>Citation: ' + esc(c.citation) + '</span>' : '') + '</div>').join('') + '</details></article>').join('') + '</div><details class="version-info"><summary>Assessment versions & limitations</summary><p>Release: ' + esc(results.versions.release) + ' · Criteria: ' + esc(results.versions.criteria || 'Not supplied') + '</p><p>Temporary mock models: ' + esc(mockVersions) + '</p><p>' + esc(qualifier) + ' Selected-point screening cannot guarantee survival, yield, or profitability.</p></details>';
   }
   async function load(kind) {
     if (!selected || busy || (realGIS && cityState !== 'inside') || (kind === 'assess' && !profile)) return;
@@ -143,6 +146,7 @@
     busy = true; updateButtons();
     message(kind === 'environment' ? 'Loading environmental profile…' : 'Checking crop recommendation availability…');
     const payload = {latitude:selected.latitude, longitude:selected.longitude, scenario: $('scenario').value};
+    if (kind === 'assess' && profile?.versions.mock_model) payload.mock_model_version = profile.versions.mock_model;
     if (realGIS) { payload.provider = $('assessment-provider').value; payload.release_id = mapRelease; }
     if (profile) { payload.release_id = profile.versions.release; payload.criteria_version = profile.versions.criteria; }
     try {
@@ -633,7 +637,7 @@
     invalidateFilters('Filters cleared after changing data mode. Filter search is available in real-data mode only.');
     const mock = $('assessment-provider').value === 'mock';
     $('mock-tools').hidden = !mock;
-    $('provider-note').textContent = mock ? 'Mock fixtures: both values and crop results are simulated. Map overlays remain real.' : 'Seven raster factors. Recommendations require a trained model; draft criteria support dataset preparation.';
+    $('provider-note').textContent = mock ? 'Temporary mock model: both values and predictions are simulated. Map overlays remain real.' : 'Six raster factors. Recommendations require a trained model; draft criteria support dataset preparation.';
   }
   $('assessment-provider')?.addEventListener('change', providerChanged);
   $('layer-opacity')?.addEventListener('input', () => {

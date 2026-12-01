@@ -11,7 +11,7 @@ from shapely.ops import unary_union
 from ..gis import checksum, read_boundaries, project_geometry
 from .manifest_validation import normalize_manifest, validate_coverage
 
-KEYS = {"annual_rainfall": "rainfall", "mean_annual_air_temperature": "temperature", "elevation": "elevation", "slope": "slope", "soil_ph": "ph", "soil_texture": "texture", "soil_drainage": "drainage"}
+KEYS = {"annual_rainfall": "rainfall", "mean_annual_air_temperature": "temperature", "elevation": "elevation", "slope": "slope", "soil_ph": "ph", "soil_texture": "texture"}
 COLORS = ["#edf8fb", "#b2e2e2", "#66c2a4", "#2ca25f", "#006d2c"]
 
 
@@ -62,7 +62,11 @@ def import_environment(registry, manifest, activate=False):
                      "area_km2": project_geometry(city, 4326, 32652).area / 1e6}
     records = [("boundary", str(boundary_path), checksum(boundary_path), "validated", boundary_meta)]
     coverage_cache = {}
+    if not set(KEYS).issubset({layer["id"] for layer in seed["primary_layers"]}):
+        raise ValueError("Expected all six required environmental factors")
     for layer in seed["primary_layers"]:
+        if layer["id"] not in KEYS:
+            continue
         key = KEYS[layer["id"]]
         path = safe_path(root, layer["path"])
         meta = {"label": layer["name"], "type": layer["type"], "unit": layer["units"], "source": layer["source_description"],
@@ -144,7 +148,7 @@ def import_environment(registry, manifest, activate=False):
         except (ValueError, OSError, rasterio.errors.RasterioError) as error:
             meta["validation_error"] = str(error)
         records.append((key, str(path), actual_hash, status, meta))
-    alternative = {"status": "unavailable", "units": "degrees", "use": "alternative only, not an eighth factor"}
+    alternative = {"status": "unavailable", "units": "degrees", "use": "alternative slope only, not an additional factor"}
     try:
         alternative_path = safe_path(root, seed["alternative_slope"]["path"])
         if not any(item["file"] == seed["alternative_slope"]["path"] and item["match"] for item in hashes):

@@ -204,12 +204,10 @@
 .assessment-modal .factor-group h3 { font-size: 15px; margin-bottom: 10px; }
 .assessment-modal .factor-grid { grid-template-columns: 1fr; gap: 10px; }
 .assessment-modal .factor-grid > div { min-width: 0; }
-.assessment-modal .factor-group-soil .factor-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
+.assessment-modal .factor-group-soil .factor-grid { grid-template-columns: minmax(0, 1fr); }
 .assessment-modal [data-factor="ph"] { grid-column: 1; grid-row: 1; }
-.assessment-modal [data-factor="texture"] { grid-column: 2; grid-row: 1; }
-.assessment-modal [data-factor="drainage"] { grid-column: 1 / -1; grid-row: 2; }
-.assessment-modal [data-factor="texture"] .factor-value,
-.assessment-modal [data-factor="drainage"] .factor-value { font-size: 16px; overflow-wrap: anywhere; }
+.assessment-modal [data-factor="texture"] { grid-column: 1; grid-row: 2; }
+.assessment-modal [data-factor="texture"] .factor-value { font-size: 16px; overflow-wrap: anywhere; }
 .assessment-modal .factor-group > details { margin-top: auto; padding-top: 10px; }
 .assessment-modal .factor-group .factor-grid { margin-bottom: 10px; }
 .assessment-modal .factor-label { margin-bottom: 2px; }

@@ -1,0 +1,14 @@
+{
+  "version": "mock-crop-models-001",
+  "kind": "deterministic_fixture_model",
+  "simulated": true,
+  "trained": false,
+  "purpose": "Temporary interface demonstration only; no agricultural rules or learned parameters",
+  "feature_order": ["rainfall", "temperature", "elevation", "slope", "ph", "texture"],
+  "units": {"rainfall": "mm/year", "temperature": "degrees Celsius", "elevation": "m above sea level", "slope": "percent", "ph": "pH", "texture": "category"},
+  "crops": {
+    "cacao": {"expected": [2200, 26, 180, 8, 6.2, "Loam"]},
+    "robusta": {"expected": [2200, 26, 180, 8, 6.2, "Loam"]},
+    "ube": {"expected": [2200, 26, 180, 8, 6.2, "Clay"]}
+  }
+}

@@ -1,7 +1,13 @@
 import unittest
+import json
 from copy import deepcopy
+from pathlib import Path
+import tempfile
+from unittest.mock import patch
 from selecrop import create_app
 from selecrop.services.mock_provider import MockProvider
+from selecrop.models.mock import MockCropModels, MODEL_PATH
+from selecrop.errors import AssessmentError
 
 
 class PrototypeTests(unittest.TestCase):
@@ -25,7 +31,7 @@ class PrototypeTests(unittest.TestCase):
         data = self.post().get_json()
         self.assertEqual(data["recommended_crop_ids"], ["cacao", "robusta"])
         self.assertEqual(len(data["crops"]), 3)
-        self.assertTrue(all(len(crop["comparisons"]) == 7 for crop in data["crops"]))
+        self.assertTrue(all(len(crop["comparisons"]) == 6 for crop in data["crops"]))
         self.assertEqual(data["location"]["city_validity"], "unverified")
         self.assertTrue(data["values_simulated"] and data["results_simulated"])
         self.assertIn("Prototype", data["warning"])
@@ -41,6 +47,12 @@ class PrototypeTests(unittest.TestCase):
                 factor = next(f for f in data["factors"] if f["key"] == key)
                 self.assertIsNone(factor["value"])
                 self.assertTrue(factor["missing_reason"])
+
+    def test_default_missing_scenario_uses_texture_and_retired_factor_is_rejected(self):
+        self.assertEqual(self.post(scenario="missing").get_json()["missing_factors"], ["texture"])
+        response = self.post(scenario="missing", missing_factor="drainage")
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(response.get_json()["error"], "invalid_factor")
 
     def test_zero_is_a_valid_value_and_no_crop_passes(self):
         data = self.post(scenario="none").get_json()
@@ -94,12 +106,66 @@ class PrototypeTests(unittest.TestCase):
         self.assertEqual(response.get_json()["error"], "configuration_not_ready")
         self.assertNotIn("factors", response.get_json())
 
-    def test_criteria_are_draft_and_models_are_unavailable(self):
+    def test_criteria_are_draft_and_mock_models_are_explicitly_simulated(self):
         data = self.client.get("/api/criteria").get_json()
         self.assertEqual(data["status"], "not_reviewed")
         self.assertTrue(all(crop["rules"] is None for crop in data["crops"]))
-        self.assertTrue(all(not crop["model"]["available"] for crop in self.post().get_json()["crops"]))
+        result = self.post().get_json()
+        self.assertEqual(result["recommendation"]["method"], "mock_model")
+        for crop in result["crops"]:
+            self.assertTrue(crop["model"]["available"])
+            self.assertTrue(crop["model"]["simulated"])
+            self.assertFalse(crop["model"]["trained"])
+            self.assertEqual(crop["model"]["prediction"], crop["criteria_status"])
+            self.assertEqual(crop["model"]["version"], result["versions"]["models"][crop["id"]])
         self.assertEqual(self.client.post("/admin").status_code, 405)
+
+    def test_missing_shared_values_suppress_every_mock_prediction(self):
+        for key, *_ in MockProvider.FACTORS:
+            data = self.post(scenario="missing", missing_factor=key).get_json()
+            self.assertTrue(all(crop["model"]["prediction"] is None for crop in data["crops"]))
+            self.assertTrue(all(crop["model"]["simulated"] for crop in data["crops"]))
+
+    def test_mock_model_version_is_pinned_and_changed_model_requires_refresh(self):
+        profile = self.client.post("/api/environment", json=self.point).get_json()
+        version = profile["versions"]["mock_model"]
+        response = self.post(mock_model_version=version)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.get_json()["versions"]["mock_model"], version)
+        response = self.post(mock_model_version="outdated-mock")
+        self.assertEqual(response.status_code, 409)
+        self.assertEqual(response.get_json()["error"], "refresh_required")
+
+        # Content changes are rejected even if the declared version name is reused.
+        with tempfile.TemporaryDirectory() as folder:
+            spec = json.loads(MODEL_PATH.read_text())
+            spec["crops"]["cacao"]["expected"][0] = 999
+            path = Path(folder) / "changed.json"
+            path.write_text(json.dumps(spec))
+            with patch("selecrop.models.mock.MODEL_PATH", path):
+                self.assertNotEqual(MockCropModels().version, version)
+                response = self.post(mock_model_version=version)
+                self.assertEqual(response.status_code, 409)
+
+    def test_missing_mock_artifact_is_a_configuration_error_without_fallback(self):
+        with tempfile.TemporaryDirectory() as folder, patch("selecrop.models.mock.MODEL_PATH", Path(folder) / "absent.json"):
+            response = self.post()
+        self.assertEqual(response.status_code, 503)
+        self.assertEqual(response.get_json()["error"], "mock_model_unavailable")
+        self.assertNotIn("crops", response.get_json())
+
+    def test_model_checks_feature_schema_and_artifact_is_not_accepted_as_trained(self):
+        model = MockCropModels()
+        data = self.post().get_json()
+        with self.assertRaisesRegex(AssessmentError, "features do not match"):
+            model.predict("cacao", data["factors"][::-1])
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "invalid.json"
+            path.write_text('{"trained":true,"simulated":false}')
+            with patch("selecrop.models.mock.MODEL_PATH", path):
+                response = self.post()
+        self.assertEqual(response.status_code, 503)
+        self.assertEqual(response.get_json()["error"], "mock_model_unavailable")
 
 
 if __name__ == "__main__":

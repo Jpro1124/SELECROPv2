@@ -31,7 +31,7 @@ def create_app(config=None):
     app.extensions.update(
         registry=registry, environment=environment, displays=displays,
         raster_filters=RasterFilters(registry, displays),
-        recommendations=PracticeAssessment(registry, environment),
+        recommendations=PracticeAssessment(registry, environment, app.config["MOCK_TRAINED_BUNDLE"]),
         place_search=PlaceSearch(app.config["PHOTON_ENDPOINT"]),
     )
 

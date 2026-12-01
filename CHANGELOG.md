@@ -1,5 +1,39 @@
 # Changelog
 
+## 2026-12-01 - Trained synthetic mock model generation
+
+- Added a synthetic-only training CLI that fits nine RF/SVM/Gradient Boosting pipelines and exports three selected model files with real calculated demo metrics/provenance.
+- Generated a local 1,500-row demo bundle under `models/mock/generated/demo-v1/`; files are isolated and ignored by Git.
+- Added optional mock-only bundle inference, schema/integrity/version checks, missing-input suppression and accurate trained-synthetic UI labels. Real/scientific training and production gates remain unchanged.
+
+## 2026-12-01 - Model file organization
+
+- Separated top-level `models/mock/` and reserved `models/trained/` artifacts from `selecrop/models/` loading/prediction code.
+- Updated loader paths, imports, deployment inventory, tests and documentation. Preserved the mock artifact bytes/version and existing inference behavior.
+
+## 2026-12-01 - Temporary mock model integration
+
+- Added a JSON artifact with three deterministic mock models and a schema/unit-checked prediction service.
+- Connected explicit mock mode to simulated predictions, model versions and profile-to-assessment hash pinning. Missing factors suppress predictions; missing/malformed models fail separately.
+- Updated mode selection/warnings and deployment inventory. Kept real profiles, research/criteria gates and production blocking separate from untrained mock inference.
+
+## 2026-12-01 - Offline GIS dataset and gated modeling workflow
+
+- Added reproducible seven-factor research preparation, native extraction, missing reasons, source/code hashes, whole-block splits and numeric factor plots; completed a 905-point local run.
+- Recorded supplied unvalidated crop requirements, explicit pending roles, slope endpoints, unchanged Robusta temperature maximum and unresolved Heavy clay mapping/drainage decisions.
+- Added reviewed-label gates, crop-specific insufficient-data exclusion, train-only preprocessing, RF/SVM/Gradient Boosting comparisons, validation selection, required metrics and research-only pipeline export. Exercised model mechanics with artificial engineering fixtures only.
+- Documented source-resolution/split limitations, review prerequisites and deferred actual training/public integration. Kept the public six-factor workflow and explicit model/production gates.
+
+## 2026-12-01 - Stack soil texture below pH
+
+Stacked soil texture below soil pH in the selected-point Environmental Profile modal, including the mobile layout.
+
+## 2026-12-01 - Removed soil drainage
+
+Removed soil drainage from operational environmental factors, map layers, legends, filters, profiles, comparisons, completeness and draft criteria. The system now uses six factors: rainfall, temperature, elevation, slope, soil pH and soil texture. Updated mock fixtures, imports, existing-release compatibility, project instructions, user help and regression coverage. Original GIS bundles and dated evidence remain preserved.
+
+The current six-factor scope supersedes factor counts and drainage references in the dated implementation history below.
+
 ## 2026-11-12 - Updated active soil texture
 
 - Activated environment-2311a822f7761b7c using the supplied study-derived OpenLandMap v02 0–30 cm categorical raster and its own legend/coverage.

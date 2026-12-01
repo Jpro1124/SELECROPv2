@@ -89,7 +89,7 @@ Once Render reports Live, open its generated HTTPS URL followed by `/assess`.
 
 Check:
 
-- `/api/layers` returns a release and seven available factors, not an empty collection.
+- `/api/layers` returns a release and six available factors, not an empty collection.
 - `/api/boundary` loads; the rainfall overlay appears inside the city outline.
 - The legend starts enabled, can be hidden and remains independent of the overlay.
 - Select a point inside Mati; the profile shows actual factors and provenance.

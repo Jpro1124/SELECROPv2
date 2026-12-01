@@ -66,6 +66,7 @@ def required_project_files(project):
                                          ".python-version", ".github/workflows/checks.yml", "scripts/check_deployment.py",
                                          "selecrop_logo-removebg-preview.png")}
     files.update((project / "selecrop").rglob("*.py"))
+    files.add(project / "models/mock/crop_models.json")
     for folder in ("static", "templates"):
         files.update(path for path in (project / folder).rglob("*") if path.is_file())
     return files
