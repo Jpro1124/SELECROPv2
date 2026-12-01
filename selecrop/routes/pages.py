@@ -18,7 +18,9 @@ def assess():
 
 @bp.get("/criteria")
 def criteria():
-    return render_template("criteria.html", active="criteria", title="Criteria & Sources", collection=collection(), criteria=current_app.extensions["registry"].criteria())
+    data = (current_app.extensions["recommendations"].criteria_reference() if current_app.config["ASSESSMENT_MODE"] == "draft"
+            else current_app.extensions["registry"].criteria())
+    return render_template("criteria.html", active="criteria", title="Criteria & Sources", collection=collection(), criteria=data)
 
 
 @bp.get("/help")

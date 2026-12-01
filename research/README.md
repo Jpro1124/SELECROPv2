@@ -1,5 +1,7 @@
 # Offline data-modeling workspace
 
+The user's current requirements are now applied in a separate **provisional real-data** path: 12,178 labeled Mati samples, buffered geographic validation, Ube RF/SVM/GB comparison and local Ube model integration. Cacao and Robusta cannot support both classes across the fixed partitions. Read [current results and CSV paths](../docs/PROVISIONAL_MODELING_2026-12-02.md). The reviewed-criteria gate remains strict; earlier pending-label statements below describe that original reviewed workflow, not the explicitly provisional extension.
+
 The reproducible pipeline is in `pipeline/`. See [workflow, evidence and review gates](../docs/DATA_MODELING.md). `python -m research.pipeline --help` lists prepare, label and train. Use the project virtual environment and `requirements-research.txt`.
 
 The 2026-12-01 preparation produced 905 unlabelled points, geographic partitions, seven aligned/clipped research derivatives, a correlation heatmap and a factor dendrogram in `runs/mati-grid-2026-12-01-v2/`. Run files are local and ignored by Git; manifests contain artifact/source/code hashes. The earlier local run is retained as historical output. These are generated grid points, never guest selections or fictional mock fixtures.

@@ -1,6 +1,14 @@
 ﻿# API 1.1 — environmental integration
 
+## 2026-12-02 - Provisional real-data criteria/model selection
+
+When SQLite has a trusted `provisional_model_bundle` selection, real `provider: draft` responses include `provisional: true`, configuration_state `provisional_rule_agreement`, real (not simulated) values/results and explicit unvalidated warnings. `versions.criteria` is content-addressed; `versions.model_bundle` identifies the selected bundle. Clients echo `criteria_version` and `model_bundle_version` from the profile, alongside the environmental release. A changed identity gives 409 refresh_required; incompatible sources/artifacts/dependencies give 503 provisional_configuration_error without mock fallback.
+
+Each crop retains exact public `criteria_status` from all six required direct provisional checks, plus a separate model prediction/availability/algorithm. Models with insufficient class support return available=false, prediction=null and an explanation; this is not environmental insufficient_data. Required missing values still make every shared-factor crop insufficient and skip inference. Only a required-rule match plus a selected model match enters recommended_crop_ids. GET /api/criteria and /criteria show active provisional requirements only in real draft mode; absent selection preserves the earlier pending behavior. Production remains configuration_not_ready. This extension supersedes the blanket real-model-pending statements below only when explicitly selected locally.
+
 ## 2026-12-01 - Temporary mock models
+
+Mock requests that supply `criteria_version` must echo the profile's fictional criteria ID (`fictional-fixture-003`). It is validated by the mock provider and is never resolved or inserted in SQLite's real criteria registry. A stale mock ID gives 409 `refresh_required` with a mock-specific message. Real provider requests retain their existing registered-version/null-pinning behavior. This fixes the false criteria-unavailable response when the browser recommends from an otherwise valid mock profile.
 
 Optional server config `MOCK_TRAINED_BUNDLE=models/mock/generated/<run>` now selects fitted synthetic demo pipelines for the same explicit mock provider. These return `kind: synthetic_trained_mock`, `trained: true`, `simulated: true`, `training_scope: synthetic_demo_only`, `agriculturally_validated: false`, algorithm and bundle/crop versions. Missing required factors suppress estimator calls and return null prediction. `reference_status` describes the separate direct fictional checks, and `agrees_with_demo_reference` records agreement without implying model attribution. No public request selects a bundle/path or starts training. The default JSON placeholder remains `trained: false`. Real/production behavior is unchanged. See [training/use commands](TRAIN_MOCK_MODELS.md).
 

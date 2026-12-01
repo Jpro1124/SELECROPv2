@@ -2,6 +2,8 @@
 
 ## Dedicated model structure (2026-12-01)
 
+Current extension: `models/provisional/mati-current-v2/` holds the real-data provisional criteria, Ube RF pipeline and evaluation/source metadata. `research/runs/mati-250m-provisional-analysis-v2/` holds its full labeled CSV and algorithm comparison. These are separate from mock artifacts and final reviewed models; see PROVISIONAL_MODELING_2026-12-02.md.
+
 ```text
 models/
   README.md

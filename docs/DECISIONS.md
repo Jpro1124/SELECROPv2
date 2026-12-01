@@ -1,5 +1,19 @@
 # Decisions
 
+## 2026-12-02 - Copy coordinates without changing the assessment
+
+The user requested right-click coordinates and click-to-copy. Use a small Leaflet popup on the clicked map position, with explicit latitude and longitude labels, and copy latitude first to match the existing search input. Do not reinterpret a right-click as a new selected point or infer city membership/address/ZIP. Copy only on the user's button click, keep coordinates local, preserve the existing workflow and give accurate clipboard success/failure feedback.
+
+## 2026-12-02 - Honor the requested real-data use without claiming validated criteria
+
+The user explicitly requested using the current crop requirements for real profiles/models, more Mati samples, CSV labels and spatial algorithm comparison. This authorizes a clearly named provisional path; it does not authorize inventing expert review. Preserve six supplied required rules and all numeric endpoints, keep Heavy clay literal without a fabricated crosswalk and exclude ancillary drainage from labels/model features. Leave the strict reviewed workflow intact.
+
+Use 250 m sampling cells with fixed 5 km geographic blocks, per-side 1 km buffers and label-independent native-cell purging. Preserve excluded rows in the CSV with reasons. Select on validation balanced accuracy/F1 before test scoring; never change splits/thresholds to manufacture both classes. Ube is evaluable; Cacao has three positives only in validation and Robusta has none. Therefore select only the Ube RF and report the other models unavailable. Enable provisional checks/available predictions locally after backing up SQLite; production remains blocked. These findings supersede earlier blanket draft-only limitations for this explicitly provisional branch.
+
+## 2026-12-01 - Fix fictional criteria being queried as a real version
+
+The browser correctly resends fictional-fixture-003 from the mock profile, but assessment coordination previously looked it up in SQLite before selecting the mock branch, causing a false refresh_required error. Move real criteria resolution below the mock return and validate explicit fictional versions in MockProvider. Preserve rejection of stale real criteria and stale mock criteria separately. Extend tests with the complete browser request payload; do not register fictional criteria, retrain models or suppress all version validation.
+
 ## 2026-12-01 - Generate trained mock files without fabricating a research model
 
 The user requested how to train/generate mock model files. Provide a working command and actually fit demo estimators using independent synthetic examples and explicitly arbitrary fictional rules. Do not bypass agricultural review or relabel the Mati dataset to manufacture study models. Compare the three requested algorithms per crop with fixed synthetic partitions, train-only preprocessing and validation selection. Export selected pipelines and provenance under the mock folder. Offer opt-in local mock loading while keeping ordinary defaults, real-data inference and production gates. Generated binary files stay local/ignored; no model activation/publishing is performed.

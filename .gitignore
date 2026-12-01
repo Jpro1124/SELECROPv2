@@ -15,6 +15,7 @@ data/boundaries/*.gpkg
 /output/
 /research/runs/
 /models/mock/generated/
+/models/provisional/*/
 # Reversible local cleanup: keep its guide/inventory, exclude the reviewed payload.
 /review_trash/*
 !/review_trash/README.md

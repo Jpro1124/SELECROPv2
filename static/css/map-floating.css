@@ -261,3 +261,12 @@
 @media (max-width: 380px) {
   .selection-dock .location-card-icon { display: none; }
 }
+
+.coordinate-popup-content { min-width: 205px; color: var(--ink); }
+.coordinate-copy { display: grid; gap: 5px; width: 100%; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: inherit; text-align: left; cursor: pointer; font: inherit; }
+.coordinate-copy span:first-child { font-weight: 700; margin-bottom: 3px; }
+.coordinate-copy span:not(:first-child) { font-variant-numeric: tabular-nums; font-size: 12px; }
+.coordinate-copy:hover { background: var(--paper); }
+.coordinate-copy:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.coordinate-popup .coordinate-copy-status { margin: 8px 0 0; font-size: 11px; line-height: 1.45; overflow-wrap: anywhere; user-select: text; }
+.coordinate-copy-fallback { position: fixed; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }

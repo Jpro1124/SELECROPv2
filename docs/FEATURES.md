@@ -1,5 +1,17 @@
 # Feature register — app/design 0.3.0
 
+## 2026-12-02 - Right-click coordinate copying
+
+Right-clicking the Leaflet map opens a coordinate popup with separate latitude/longitude labels and a Copy coordinates button. Clicking copies a six-decimal latitude, longitude pair, with success feedback or selectable manual-copy text if clipboard access fails. This inspection action does not replace the selected assessment point, request environmental values or save a location. Existing search can accept the copied pair.
+
+## 2026-12-02 - Current requirements on real profiles and a larger labeled CSV
+
+Added explicitly provisional use of the supplied six-factor crop requirements against real native GIS values. Generated 12,178 points (one per clipped 250 m grid cell), labeled CSV/JSONL, factor checks and class counts. Buffered 5 km geographic partitions exclude 4,675 rows and retain zero shared core native cells. Compared all three algorithms for Ube and selected RF on validation balanced accuracy/F1 with a deterministic tie-break; Cacao/Robusta have honest not-evaluable entries due to class shortages. The local real-profile workflow now shows provisional checks and selected model output separately. Source assets, mocks, reviewed criteria and production gates remain separate. See [results/files](PROVISIONAL_MODELING_2026-12-02.md).
+
+## 2026-12-01 - Mock profile recommendation round-trip fix
+
+Mock assessments now resolve their fictional criteria version inside the mock provider, without looking it up in the real criteria registry. Browser requests can echo the profile's criteria/model/environment versions and receive simulated recommendations for either JSON or trained-synthetic mocks. Unknown mock criteria still require refresh; real criteria validation is unchanged. No criteria registration or retraining is needed.
+
 ## 2026-12-01 - Train/export synthetic demo classifiers
 
 Added `python -m scripts.train_mock_models` to generate fictional rows, fit RF/SVM/Gradient Boosting per crop, compare validation/test scores and export three selected pipelines plus nine candidates. The completed local 1,500-row run is in `models/mock/generated/demo-v1/`. `MOCK_TRAINED_BUNDLE` optionally connects those files to explicit mock mode with integrity/schema/version checks, trained-but-synthetic metadata and missing-input suppression. Default JSON mocks, real extraction, scientific research gates and production blocking remain separate. See [commands](TRAIN_MOCK_MODELS.md).

@@ -6,6 +6,30 @@ from .data_import.environment_import import import_environment
 
 
 def register_commands(app):
+    @app.cli.command("activate-provisional-models")
+    @click.argument("directory", type=click.Path(exists=True, file_okay=False))
+    def provisional_command(directory):
+        import json
+        from datetime import datetime, timezone
+        from pathlib import Path
+        from .config import PROJECT_ROOT
+        from .models.provisional import ProvisionalModels
+        from .gis import checksum
+        registry = current_app.extensions["registry"]
+        root = Path(directory).resolve()
+        model = ProvisionalModels(registry, registry.active(), root)
+        backup_root = PROJECT_ROOT / "instance/backups"
+        backup_root.mkdir(parents=True, exist_ok=True)
+        backup = backup_root / ("before-provisional-" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ") + ".sqlite3")
+        import sqlite3
+        from contextlib import closing
+        with registry.connect() as source, closing(sqlite3.connect(backup)) as target:
+            source.backup(target)
+        selection = {"path": str(root), "sha256": checksum(root / "bundle.json"), "id": model.version, "status": "provisional"}
+        with registry.connect() as db:
+            db.execute("INSERT INTO settings VALUES('provisional_model_bundle',?) ON CONFLICT(name) DO UPDATE SET value=excluded.value", (json.dumps(selection),))
+        click.echo(f"Selected unvalidated provisional rules/models locally: {model.version}. Production remains blocked. Backup: {backup}")
+
     @app.cli.command("import-environment")
     @click.argument("manifest", type=click.Path(exists=True))
     @click.option("--activate", is_flag=True)

@@ -216,7 +216,8 @@ class TextureUpdateTests(unittest.TestCase):
         before = checksum(self.registry.path)
         payload = {**self.point, "release_id": self.candidate, "provider": "mock"}
         profile = self.client.post("/api/environment", json=payload).get_json()
-        result = self.client.post("/api/assess", json={**payload, "mock_model_version": profile["versions"]["mock_model"]})
+        result = self.client.post("/api/assess", json={**payload, "mock_model_version": profile["versions"]["mock_model"],
+                                                    "criteria_version": profile["versions"]["criteria"]})
         self.assertEqual(result.status_code, 200)
         data = result.get_json()
         self.assertEqual(data["versions"]["environment_release"], self.candidate)
@@ -226,6 +227,11 @@ class TextureUpdateTests(unittest.TestCase):
         self.assertTrue(data["values_simulated"] and data["results_simulated"])
         self.assertTrue(all(crop["model"]["available"] and crop["model"]["simulated"] and not crop["model"]["trained"] for crop in data["crops"]))
         self.assertTrue(all(not factor["verified"] for factor in data["factors"]))
+        stale = self.client.post("/api/assess", json={**payload, "criteria_version": "old-fictional-version"})
+        self.assertEqual(stale.status_code, 409)
+        real_stale = self.client.post("/api/assess", json={**payload, "provider": "draft", "criteria_version": profile["versions"]["criteria"]})
+        self.assertEqual(real_stale.status_code, 409)
+        self.assertEqual(real_stale.get_json()["message"], "Criteria version is no longer available. Reload the profile.")
         with patch("selecrop.models.mock.MODEL_PATH", Path(self.temp.name) / "absent.json"):
             real = self.client.post("/api/assess", json={**payload, "provider": "draft"})
             self.assertEqual(real.status_code, 200)

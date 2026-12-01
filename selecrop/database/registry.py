@@ -72,6 +72,11 @@ class Registry:
         with self.connect() as db:
             db.execute("INSERT INTO settings VALUES('environment_release',?) ON CONFLICT(name) DO UPDATE SET value=excluded.value", (release,))
 
+    def provisional_selection(self):
+        with self.connect() as db:
+            row = db.execute("SELECT value FROM settings WHERE name='provisional_model_bundle'").fetchone()
+        return json.loads(row[0]) if row else None
+
     def criteria(self, version=None):
         if version is not None and (not isinstance(version, str) or not version or len(version) > 120):
             raise AssessmentError("invalid_criteria_version", "Select a registered criteria version.")

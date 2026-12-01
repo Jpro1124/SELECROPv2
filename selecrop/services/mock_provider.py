@@ -12,6 +12,7 @@ class MockProvider:
         self.trained_bundle = trained_bundle
 
     RELEASE = "prototype-003"
+    CRITERIA_VERSION = "fictional-fixture-003"
     CROPS = CROPS
     FACTORS = [
         ("rainfall", "Annual rainfall", "Climate", "mm/year", 2200),
@@ -33,6 +34,8 @@ class MockProvider:
         release = payload.get("release_id", self.RELEASE)
         if release != self.RELEASE:
             raise AssessmentError("refresh_required", "This release is unavailable. Reload the environmental profile.", 409)
+        if "criteria_version" in payload and payload["criteria_version"] != self.CRITERIA_VERSION:
+            raise AssessmentError("refresh_required", "The fictional mock criteria changed. Reload the environmental profile.", 409)
         scenario = payload.get("scenario", "multiple")
         if scenario not in ("multiple", "none", "missing", "outside", "error"):
             raise AssessmentError("invalid_scenario", "Select a supported demonstration scenario.")
@@ -81,7 +84,7 @@ class MockProvider:
                 "factors": factors, "complete": not missing, "missing_factors": missing, "crops": crops,
                 "recommended_crop_ids": [crop["id"] for crop in crops if crop["criteria_status"] == "meets_all"],
                 "versions": {"app": "0.2.0", "design": "0.2.0", "release": self.RELEASE,
-                             "data": "demo-values-003", "criteria": "fictional-fixture-003", "crosswalk": None,
+                             "data": "demo-values-003", "criteria": self.CRITERIA_VERSION, "crosswalk": None,
                              "mock_model": models.version,
                              "models": {crop[0]: models.version + "/" + crop[0] for crop in self.CROPS}}, "error": None}
 

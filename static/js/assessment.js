@@ -113,15 +113,74 @@
     const grid = factor.resolution ? JSON.stringify(factor.resolution) : '';
     return '<p><strong>' + esc(factor.label) + '</strong><br>' + esc(factor.source) + '<br>' + esc([period, factor.depth, grid, factor.crs].filter(Boolean).join(' · ')) + '<br>Version: <code class="checksum">' + esc(factor.version) + '</code><br>' + esc(factor.extraction_method || 'Simulated fixture; no raster extraction') + '</p>';
   }
+  async function copyCoordinates(text) {
+    if (navigator.clipboard?.writeText) {
+      try { await navigator.clipboard.writeText(text); return true; }
+      catch (_) { /* Try the browser's local selection-copy fallback. */ }
+    }
+    const previousFocus = document.activeElement;
+    const field = document.createElement('textarea');
+    field.value = text;
+    field.setAttribute('readonly', '');
+    field.className = 'coordinate-copy-fallback';
+    document.body.appendChild(field);
+    try {
+      field.focus({preventScroll:true}); field.select();
+      return document.execCommand?.('copy') === true;
+    } catch (_) { return false; }
+    finally { field.remove(); previousFocus?.focus({preventScroll:true}); }
+  }
+  function coordinatePopup(event) {
+    const latitude = event.latlng?.lat;
+    let longitude = event.latlng?.lng;
+    if (!Number.isFinite(latitude) || !Number.isFinite(longitude) || Math.abs(latitude) > 90) return;
+    if (longitude < -180 || longitude > 180) longitude = ((longitude + 180) % 360 + 360) % 360 - 180;
+    const lat = latitude.toFixed(6), lng = longitude.toFixed(6);
+    const text = `${lat}, ${lng}`;
+    const content = document.createElement('div');
+    content.className = 'coordinate-popup-content';
+    content.addEventListener('click', click => click.stopPropagation());
+    const button = document.createElement('button');
+    button.type = 'button'; button.className = 'coordinate-copy';
+    button.setAttribute('aria-label', `Copy latitude ${lat}, longitude ${lng}`);
+    for (const label of ['Copy coordinates', `Latitude: ${lat}`, `Longitude: ${lng}`]) {
+      const line = document.createElement('span'); line.textContent = label; button.appendChild(line);
+    }
+    const status = document.createElement('p');
+    status.className = 'coordinate-copy-status';
+    status.setAttribute('role', 'status'); status.setAttribute('aria-live', 'polite');
+    status.textContent = 'Click to copy latitude, longitude.';
+    button.addEventListener('click', async click => {
+      click.stopPropagation();
+      status.textContent = await copyCoordinates(text) ? `Copied: ${text}` : `Copy unavailable. Select and copy: ${text}`;
+    });
+    content.appendChild(button); content.appendChild(status);
+    L.popup({className:'coordinate-popup', maxWidth:260}).setLatLng(event.latlng).setContent(content).openOn(map);
+  }
   function renderProfile() {
     contexts();
     if ($('profile-kind')) $('profile-kind').textContent = profile.values_simulated ? 'Simulated values' : 'Real raster values';
+    if (profile.provisional && $('provider-note')) $('provider-note').textContent = profile.warning;
     const missing = profile.factors.filter(factor => !factor.available).map(factor => factor.label);
     const warning = '<p class="profile-completeness">' + profile.factors.filter(f => f.available).length + '/' + profile.factors.length + ' factors available</p>' + (missing.length ? '<p class="message">Unavailable factors: ' + esc(missing.join(', ')) + '. All three crop outcomes will be Insufficient Data.</p>' : '');
     $('profile-content').innerHTML = warning + ['Climate','Terrain','Soil'].map(group => '<section class="factor-group factor-group-' + group.toLowerCase() + '"><h3>' + group + '</h3><div class="factor-grid">' + profile.factors.filter(factor => factor.group === group).map(factor => '<div data-factor="' + esc(factor.key) + '"><div class="factor-label">' + esc(factor.label) + '</div><div class="factor-value ' + (factor.available ? '' : 'factor-missing') + '">' + (factor.available ? esc(typeof factor.value === 'number' ? Number(factor.value.toFixed(4)) : factor.value) : 'Unavailable') + '<span class="factor-unit">' + esc(factor.available ? factor.unit : factor.missing_reason) + (factor.code !== null && factor.code !== undefined ? ' · Code ' + esc(factor.code) : '') + '</span></div></div>').join('') + '</div><details><summary>Source & version details</summary>' + profile.factors.filter(f => f.group === group).map(provenance).join('') + '</details></section>').join('');
   }
   function renderResults() {
     contexts();
+    if (results.provisional) {
+      const warning = document.querySelector('.results-warning');
+      if (warning) warning.textContent = results.warning;
+      const matches = results.crops.filter(crop => results.recommended_crop_ids.includes(crop.id));
+      const title = !results.complete ? 'Insufficient Data for all three crops' : matches.length
+        ? 'Provisional matches: ' + matches.map(crop => crop.name).join(', ') : 'No provisional rule-and-model matches';
+      $('results-content').innerHTML = '<div class="result-summary"><h3>' + esc(title) + '</h3><p>Real environmental data · Unvalidated crop requirements · Model agreement with rule-generated labels</p></div><div class="crop-grid">' + results.crops.map(crop => {
+        const modelText = crop.model.available
+          ? crop.model.prediction ? 'Selected ' + crop.model.algorithm + ': ' + (statuses[crop.model.prediction] || crop.model.prediction) : 'Model prediction withheld: required data are missing.'
+          : 'Model unavailable: both passing and failing examples are needed in every geographic partition.';
+        return '<article class="result-card"><h3>' + esc(crop.name) + '</h3><div class="scientific">' + esc(crop.scientific_name) + '</div><span class="status-badge ' + esc(crop.criteria_status) + '">' + esc(statuses[crop.criteria_status]) + '</span><p>' + esc(modelText) + '</p><p>' + esc(crop.explanation) + '</p><details><summary>View Provisional Factor Checks</summary>' + crop.comparisons.map(item => '<div class="factor-details"><strong>' + esc(item.label) + '</strong><span>Value: ' + (item.value === null ? 'Unavailable: ' + esc(item.missing_reason) : esc(item.value) + ' ' + esc(item.unit)) + '</span><span>' + esc(item.requirement) + '</span><span class="comparison-state">' + esc({match:'Pass',fail:'Fail',unavailable:'Missing'}[item.state]) + '</span></div>').join('') + '</details></article>';
+      }).join('') + '</div><details class="version-info"><summary>Sources, criteria and model versions</summary><p>Environmental release: ' + esc(results.versions.release) + '</p><p>Provisional criteria: ' + esc(results.versions.criteria) + '</p><p>Model bundle: ' + esc(results.versions.model_bundle) + '</p><p>Requirements await agricultural review. These predictions measure agreement with supplied rules, not observed survival, yield or profitability.</p></details>';
+      return;
+    }
     if (!results.results_simulated && realGIS) {
       const qualifier = 'Recommendations require a validated trained model. Draft crop criteria are being prepared as references for generating a training dataset.';
       const warning = document.querySelector('.results-warning');
@@ -147,6 +206,7 @@
     message(kind === 'environment' ? 'Loading environmental profile…' : 'Checking crop recommendation availability…');
     const payload = {latitude:selected.latitude, longitude:selected.longitude, scenario: $('scenario').value};
     if (kind === 'assess' && profile?.versions.mock_model) payload.mock_model_version = profile.versions.mock_model;
+    if (kind === 'assess' && profile?.versions.model_bundle) payload.model_bundle_version = profile.versions.model_bundle;
     if (realGIS) { payload.provider = $('assessment-provider').value; payload.release_id = mapRelease; }
     if (profile) { payload.release_id = profile.versions.release; payload.criteria_version = profile.versions.criteria; }
     try {
@@ -575,6 +635,7 @@
     $('map').querySelector('.map-loading')?.remove();
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map).on('tileerror', () => message('Some map tiles could not load. Your selection remains available; you can enter coordinates.'));
     map.on('click', event => selectPoint(event.latlng.lat,event.latlng.lng));
+    map.on('contextmenu', coordinatePopup);
   } else $('map').innerHTML = '<p class="map-loading">Map library unavailable. Enter (latitude, longitude) in the search bar to continue.</p>';
   $('scenario').addEventListener('change', () => { invalidate(); persist(); });
   $('clear-selection').addEventListener('click', () => {

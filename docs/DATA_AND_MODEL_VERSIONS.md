@@ -1,5 +1,9 @@
 ﻿# Data and model versions
 
+## Provisional real-data selection (2026-12-02)
+
+Local selected bundle: `models/provisional/mati-current-v2/`, identity `mati-provisional-001-0dff5311ff64744a`, configured in SQLite's separate `provisional_model_bundle` setting after a backup. It binds the user-supplied requirements as explicitly provisional content-addressed criteria, the original six native source hashes/boundary, dependency versions, spatial evaluation and available selected artifacts. Ube Random Forest is the only selected model; Cacao/Robusta have not-evaluable records because their fixed spatial partitions lack both classes. Expert review and production approval remain absent. No environmental release, source, reviewed criterion/model record or guest row was changed. See PROVISIONAL_MODELING_2026-12-02.md for the CSV, full metrics and limits.
+
 ## Temporary mock model versions (2026-12-01)
 
 Fitted synthetic demo bundle added separately at `models/mock/generated/demo-v1/`, content identity `synthetic-mock-001-3ad0a4035f1b6a06`. Actual fitting used 1,500 generated fictional rows and nine candidate estimators; three selected Gradient Boosting pipelines are available for opt-in mock-only loading. Bundle metadata records seed, source fixture identity, training code hash, dependency versions and all artifacts. This version is not a scientific crop-model release and does not alter the JSON placeholder or operational registry. See TRAIN_MOCK_MODELS.md.

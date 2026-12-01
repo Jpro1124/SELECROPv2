@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-02 - Copy coordinates from a map right-click
+
+- Added a latitude/longitude popup with click-to-copy, six-decimal latitude-first output, clipboard fallback and accessible status feedback.
+- Preserved the selected assessment point and existing data/model workflows; added five frontend regressions and Help instructions.
+
+## 2026-12-02 - Real-data provisional rules and spatial model comparison
+
+- Applied current unvalidated requirements explicitly provisionally to 12,178 real Mati grid samples; exported labeled CSV, factor states, null reasons and class distributions.
+- Added buffered geographic evaluation with no shared retained source cells, partial per-crop training/reporting, comparison CSV and confusion figures. Selected Ube RF; Cacao/Robusta remain not-evaluable due to class shortages.
+- Added a hash-pinned local provisional model/criteria adapter and backed-up SQLite selection. Real profile UI and Criteria & Sources now show supplied requirements and available model output with unvalidated status. Production, reviewed workflows and synthetic mocks remain separate.
+
+## 2026-12-01 - Fix mock recommendations rejecting their profile's criteria
+
+- Fixed fictional mock criteria IDs being looked up in the real registry before provider selection.
+- Preserved mock criteria/model pinning and real criteria validation; added full profile-to-assessment regression payloads for both mock implementations.
+
 ## 2026-12-01 - Trained synthetic mock model generation
 
 - Added a synthetic-only training CLI that fits nine RF/SVM/Gradient Boosting pipelines and exports three selected model files with real calculated demo metrics/provenance.

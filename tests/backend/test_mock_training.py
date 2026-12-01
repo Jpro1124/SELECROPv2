@@ -63,7 +63,8 @@ class MockTrainingTests(unittest.TestCase):
 
     def test_configured_app_uses_saved_classifiers_with_explicit_synthetic_metadata(self):
         profile = self.client.post("/api/environment", json=self.point).get_json()
-        response = self.client.post("/api/assess", json={**self.point, "mock_model_version": profile["versions"]["mock_model"]})
+        response = self.client.post("/api/assess", json={**self.point, "mock_model_version": profile["versions"]["mock_model"],
+                                                       "criteria_version": profile["versions"]["criteria"]})
         self.assertEqual(response.status_code, 200)
         data = response.get_json()
         self.assertTrue(data["values_simulated"] and data["results_simulated"])
@@ -75,6 +76,26 @@ class MockTrainingTests(unittest.TestCase):
             self.assertIn(crop["model"]["prediction"], ("meets_all", "fails_one_or_more"))
         stale = self.client.post("/api/assess", json={**self.point, "mock_model_version": "old"})
         self.assertEqual(stale.status_code, 409)
+
+    def test_draft_app_mock_profile_roundtrip_does_not_lookup_fictional_criteria_in_registry(self):
+        from unittest.mock import Mock
+        app = create_app({**self.config, "ASSESSMENT_MODE": "draft"})
+        registry, environment = Mock(), Mock()
+        registry.release.return_value = {"id": "engineering-environment"}
+        registry.criteria.side_effect = AssertionError("Mock criteria must not enter the real registry")
+        environment.location.return_value = {**self.point, "city_validity": "inside"}
+        service = app.extensions["recommendations"]
+        service.registry, service.environment = registry, environment
+        client = app.test_client()
+        payload = {**self.point, "provider": "mock", "release_id": "engineering-environment"}
+        profile_response = client.post("/api/environment", json=payload)
+        self.assertEqual(profile_response.status_code, 200)
+        profile = profile_response.get_json()
+        result = client.post("/api/assess", json={**payload,
+            "criteria_version": profile["versions"]["criteria"], "mock_model_version": profile["versions"]["mock_model"]})
+        self.assertEqual(result.status_code, 200)
+        self.assertTrue(all(crop["model"]["trained"] and crop["model"]["simulated"] for crop in result.get_json()["crops"]))
+        registry.criteria.assert_not_called()
 
     def test_missing_factors_never_call_predict_or_impute(self):
         from selecrop.models.trained_mock import TrainedMockCropModels
@@ -116,6 +137,7 @@ class MockTrainingTests(unittest.TestCase):
             factor["code"] = None
         registry, environment = Mock(), Mock()
         registry.release.return_value = {"id": "engineering"}
+        registry.provisional_selection.return_value = None
         registry.criteria.return_value = {"version": None}
         registry.layers.return_value = []
         environment.extract.return_value = ({**self.point, "city_validity": "inside"}, factors)

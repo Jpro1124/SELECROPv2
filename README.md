@@ -1,5 +1,9 @@
 ﻿# SELECROP
 
+## Provisional real-data analysis (2026-12-02)
+
+Current supplied requirements now drive real provisional checks and available rule-agreement models. The labeled CSV has 12,178 Mati locations. Ube has a selected Random Forest; Cacao/Robusta lack both classes across geographic partitions and have no selected model. Agricultural review is pending and production remains blocked. See [dataset, comparisons and usage](docs/PROVISIONAL_MODELING_2026-12-02.md). Restart Flask to load the updated real-profile workflow.
+
 ## Model folders (2026-12-01)
 
 Model artifacts are separate under [`models/`](models/README.md): current simulated placeholders in `models/mock/`, and a reserved `models/trained/` folder for future validated pipelines. Loading/prediction code lives in `selecrop/models/`; offline preparation/training/evaluation stays in `research/pipeline/`. The app's explicit mock mode uses the relocated artifact; actual trained inference remains unavailable. Restart Flask after loading the reorganized modules.
@@ -10,7 +14,7 @@ Assessments use **six factors: rainfall, temperature, elevation, slope, soil pH 
 
 ## Active texture update (2026-11-12)
 
-The existing local collection is `environment-2311a822f7761b7c`, package `Mati_Environment_OpenLandMap_Texture_2026-11-12`. It uses supplied study-derived OpenLandMap v02 **0–30 cm** texture with its own dictionary; the five other operational factors and boundary retain their source values. [Exact steps, assumptions, files and rollback](docs/TEXTURE_UPDATE_2026-11-12.md). Current package checks: 110 hashes, 111 required files, 22.90 MiB. Old sources remain intact; reload the map to use the new pinned release. Models remain unavailable.
+The existing local collection is `environment-2311a822f7761b7c`, package `Mati_Environment_OpenLandMap_Texture_2026-11-12`. It uses supplied study-derived OpenLandMap v02 **0–30 cm** texture with its own dictionary; the five other operational factors and boundary retain their source values. [Exact steps, assumptions, files and rollback](docs/TEXTURE_UPDATE_2026-11-12.md). Current package checks: 110 hashes, 111 required files, 22.90 MiB. Old sources remain intact; reload the map to use the new pinned release. Final reviewed models remain unavailable; local provisional models are documented above.
 
 
 ## Source organization (2026-11-12)
@@ -44,7 +48,7 @@ The compact logo, collapsible sidebar, full-map workspace, floating Mati search,
 
 Selecting a point checks city membership on the server. Exact boundary edges are included; shared barangay edges select the lowest code. Latitude/longitude are named JSON fields; transformations use longitude/x first. Each factor is read from its original containing cell in its own CRS, without interpolation. Values retain native precision, units and grid resolutions. Zero elevation/slope are valid; source NoData and unmapped categories stay nullable. Both climate layers use 2001–2020; slope is percent; pH is already decoded and is not rescaled.
 
-Real assessments extract actual environmental values and show **Trained model unavailable** until a validated trained model is supplied. Draft criteria are references for future dataset generation and never produce real crop recommendations, even if imported. Dataset generation and model training have not been implemented. Missing any of six factors yields **Insufficient Data** for all three crops. Select Mock in Selection tools for deterministic, clearly simulated fixtures. No predictions, probabilities, rankings or accuracy claims are generated. Production remains disabled.
+Real assessments use the locally selected provisional criteria/model bundle when configured. Direct six-factor rule checks and classifier predictions are shown separately; the current selected Ube model measures rule agreement, while Cacao and Robusta lack enough spatially distributed passing examples. All requirements remain unvalidated. Without a selected provisional bundle, real mode reports final model availability. Shared missing data yield Insufficient Data for every crop. Mock mode remains a separate simulated workflow; production remains disabled.
 
 ## Data and management
 

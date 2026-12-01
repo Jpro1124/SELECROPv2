@@ -1,5 +1,19 @@
 # Design system 0.3.0
 
+## 2026-12-02 - Map coordinate popup
+
+Use a Leaflet contextmenu popup with DOM text nodes, a native button and a polite status announcement. Normalize wrapped-world longitude while preserving signs/zero, and present six-decimal latitude, longitude order consistently with coordinate search. Keep this local inspection separate from selectPoint and assessment state. Stop popup click propagation, use the Clipboard API on the explicit user click, fall back to temporary textarea selection-copy with cleanup/focus restoration and report failure without claiming success. Each popup owns its feedback so an old clipboard promise cannot overwrite a newer popup. Reuse the existing map/design tokens.
+
+## 2026-12-02 - Provisional real-data criteria/model branch
+
+Keep reviewed import/training gates unchanged and add an explicit provisional adapter for the user's supplied requirements. Content-address the criteria source and bundle, preserve thresholds and use literal texture labels without invented mappings. Generate independent offline grid points, apply label-independent geographic buffers/native-cell purging and fit only crops with both classes in all retained partitions. Report unsupported crops without metrics or placeholder classifiers.
+
+SQLite's separate provisional selection setting pins a trusted local bundle path/hash after a backup; it does not set agricultural approval or production readiness. Real draft-mode requests validate source/feature/dependency/model compatibility and pin environment, criteria and bundle versions. Direct rules determine criteria_status; selected classifier predictions are separate. Recommendations require both to pass. Missing required values bypass inference. The frontend renders real provisional states with an unvalidated warning, while mock rendering/persistence protections stay independent. See PROVISIONAL_MODELING_2026-12-02.md.
+
+## 2026-12-01 - Keep mock criteria lookup isolated
+
+Branch on the validated provider before resolving registry criteria. The mock branch retains real environmental-release and city validation but delegates fictional criteria pinning to MockProvider.CRITERIA_VERSION. Only the real branch resolves crop-criteria registry IDs or pins their absence. The browser continues echoing both model and criteria versions; no fictional row is inserted to satisfy a real registry lookup.
+
 ## 2026-12-01 - Synthetic trained mock adapter
 
 Keep demo training in `scripts/train_mock_models.py`, outside the reviewed research pipeline. It accepts only generated-row count/seed/output, never a GIS/dataset input. Save pipelines, fictional rules, generated rows, evaluation and a hash-covered manifest together beneath `models/mock/generated/`. The optional `MOCK_TRAINED_BUNDLE` config flows through mock-only provider wiring; real/production paths never instantiate `TrainedMockCropModels`. The adapter validates paths/scope/schema/units/dependencies/hashes before trusted local joblib loading and pins the bundle content version. Missing values skip estimator calls; separate direct reference checks explain fictional labels without claiming model attribution. UI warnings distinguish trained synthetic demos from unfitted JSON placeholders.

@@ -26,7 +26,7 @@ def metrics(actual, predicted):
 def eligible_partitions(rows, crop):
     result = {}
     for split in ("train", "validation", "test"):
-        selected = [row for row in rows if row["split"] == split and row[f"{crop}_label"] != "insufficient_data"]
+        selected = [row for row in rows if row["split"] == split and row.get("spatial_eligible", True) and row[f"{crop}_label"] != "insufficient_data"]
         labels = {row[f"{crop}_label"] for row in selected}
         if labels != set(STATES[:2]):
             raise ValueError(f"Training blocked: {crop}/{split} needs both classes after excluding insufficient_data; counts={dict(Counter(row[f'{crop}_label'] for row in selected))}")
@@ -45,7 +45,7 @@ def assert_spatial_splits(rows):
             raise ValueError("Geographic block crosses partitions")
 
 
-def train(rows, criteria, output, seed=42):
+def train(rows, criteria, output, seed=42, allow_partial=False):
     import joblib
     import sklearn
     from sklearn.compose import ColumnTransformer
@@ -57,14 +57,29 @@ def train(rows, criteria, output, seed=42):
 
     assert_spatial_splits(rows)
     # Check every crop before fitting anything; do not silently stratify/reassign blocks.
-    partitions = {crop: eligible_partitions(rows, crop) for crop, _, _ in CROPS}
+    partitions, unavailable = {}, {}
+    for crop, _, _ in CROPS:
+        try:
+            partitions[crop] = eligible_partitions(rows, crop)
+        except ValueError as error:
+            if not allow_partial:
+                raise
+            unavailable[crop] = str(error)
     report = {"status": "research_candidates_only", "seed": seed, "python": platform.python_version(),
               "sklearn": sklearn.__version__, "numpy": np.__version__, "joblib": joblib.__version__,
               "selection": "validation balanced accuracy first; validation F1 tie-break; fixed algorithm order final tie-break",
               "test_policy": "selection locked before test scoring; no refit or tuning on test data",
               "target": "Reviewed criteria agreement, not observed yield, crop success or field suitability",
               "activation": "disabled; these artifacts cannot activate the web application", "crops": {}}
+    if allow_partial:
+        report.update(status="provisional_rule_agreement", target="Agreement with user-supplied unvalidated rules, not field outcomes",
+                      criteria_status="provisional", expert_reviewed=False)
     for crop, _, _ in CROPS:
+        if crop in unavailable:
+            report["crops"][crop] = {"status": "not_evaluable", "selected": None, "reason": unavailable[crop],
+                "split_counts": {split: dict(Counter(row[f"{crop}_label"] for row in rows if row["split"] == split and row.get("spatial_eligible", True))) for split in ("train", "validation", "test")},
+                "candidates": {name: {"status": "not_trained", "validation": None, "test": None, "reason": unavailable[crop]} for name in ("random_forest", "svm", "gradient_boosting")}}
+            continue
         features = [key for key, item in criteria["crops"][crop].items() if item["role"] == "required"]
         categorical = [i for i, key in enumerate(features) if key in ("texture", "drainage")]
         numeric = [i for i in range(len(features)) if i not in categorical]
@@ -94,7 +109,7 @@ def train(rows, criteria, output, seed=42):
             results[name]["test"] = metrics(y["test"], pipeline.predict(x["test"]))
         target = output / f"{crop}_selected.joblib"
         joblib.dump(fitted[winner], target)
-        report["crops"][crop] = {"selected": winner, "features": features,
+        report["crops"][crop] = {"status": "evaluated", "selected": winner, "features": features,
                                  "split_counts": {split: dict(Counter(row[f"{crop}_label"] for row in subset)) for split, subset in data.items()},
                                  "excluded_insufficient": sum(row[f"{crop}_label"] == "insufficient_data" for row in rows),
                                  "candidates": results, "selected_file": target.name, "selected_sha256": checksum(target)}

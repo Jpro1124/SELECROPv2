@@ -38,7 +38,7 @@ def create_app(config=None):
     @app.context_processor
     def common():
         return {"app_version": "0.3.0", "mode": app.config["ASSESSMENT_MODE"],
-                "environment_release": registry.active()}
+                "environment_release": registry.active(), "provisional_enabled": app.config["ASSESSMENT_MODE"] == "draft" and registry.provisional_selection() is not None}
 
     @app.errorhandler(AssessmentError)
     def assessment_error(error):

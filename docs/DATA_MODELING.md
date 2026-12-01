@@ -1,5 +1,7 @@
 # Data-modeling workflow — 2026-12-01
 
+**Current extension (2026-12-02):** the user authorized applying the supplied requirements provisionally to real profiles/data. See [the completed 12,178-row analysis, CSV and algorithm comparison](PROVISIONAL_MODELING_2026-12-02.md). It retains unvalidated status and honest class shortages rather than claiming approval. The reviewed workflow and its gates below remain available unchanged; its earlier pending-label status does not describe the new explicit provisional path.
+
 Synthetic-only demo fitting is now available separately: [TRAIN_MOCK_MODELS](TRAIN_MOCK_MODELS.md). It produces real fitted estimators from generated fictional examples, without using the Mati dataset, manuscript rules or reviewed criteria pipeline. The optional trained demo does not change any real-study review/training/integration gates below.
 
 Temporary app mock models now exist separately at `models/mock/crop_models.json`; see [usage and limitations](../models/mock/README.md). They are deterministic untrained placeholders with fictional inputs. Pending training/integration below refers to actual research-trained crop models, not this explicit mock adapter.

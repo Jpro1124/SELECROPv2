@@ -1,5 +1,23 @@
 # Progress — 2026-10-08
 
+## 2026-12-02 - Right-click coordinate popup implemented
+
+Added map right-click latitude/longitude display and click-to-copy with six decimal places, local clipboard fallback, selectable failure feedback and an accessible button/status message. The selected point/profile/results and research data remain unchanged by coordinate inspection. Help now documents the action. All 43 frontend tests passed, including five new right-click/copy cases; JavaScript syntax, whitespace and fresh Flask page/static responses passed. No new browser/device visual or actual OS-clipboard pass is claimed, and no backend/GIS rerun was needed for this client feature. Hard-refresh to load the updated assets.
+
+## 2026-12-02 - Provisional real requirements and spatial comparison completed to data limits
+
+Prepared 12,178 real Mati random grid samples and a labeled CSV with null reasons, rule states, binary targets and spatial eligibility. The final analysis is `research/runs/mati-250m-provisional-analysis-v2/`; runtime bundle `models/provisional/mati-current-v2/` is selected locally as `mati-provisional-001-0dff5311ff64744a`. SQLite backups precede selection updates. The original environmental collection/rasters and all source/model/criteria/account/guest table rows remain intact; only a separate provisional selection setting was added.
+
+Complete retained partitions contain 4,274/997/1,320 train/validation/test rows after 1 km-per-side buffering and missing-data exclusions; no core source cells cross partitions. Ube RF and GB tie at 100% held-out rule-label agreement, and the fixed validation tie-break selects RF. SVM test balanced accuracy is 98.23%, F1 95.02%. Cacao has only three passing rows, all in validation; Robusta has none. Their six algorithm entries are not_evaluable with blank metrics, and no model files were invented. Real mode displays the actual provisional checks and available Ube model; production is still blocked. No agricultural accuracy claim, publication, commit or push occurred.
+
+Verification: 100 backend/research tests ran, 85 passed and 15 optional historical cases skipped; all 38 frontend tests passed. After selection/content-addressing, 22 targeted tests passed, and real HTTP-client checks verified profiles, predictions, missing/stale handling and five public pages. Every sample was checked inside the boundary, labels were recomputed, CSV null targets/source-cell separation were verified and a confusion plot was visually inspected. Restart Flask and refresh to load the new real workflow. See [full evidence](PROVISIONAL_MODELING_2026-12-02.md).
+
+## 2026-12-01 - Mock recommendation criteria error fixed
+
+Reproduced the mock/real criteria namespace mixup and moved registry lookup to the real-only branch. MockProvider now validates its own fictional criteria identity. Regression requests echo the full profile payload (criteria, model and environment release) for JSON and trained-synthetic mocks, while stale real/mock versions remain rejected. No data/model/criteria files or release registrations were changed. Restart Flask and reload the profile to load the fix; existing trained demo files can be reused.
+
+Verification: all 24 related backend checks and all 37 frontend checks passed. Fresh-client round trips using the live GIS registry returned HTTP 200 for both mock implementations with the actual fictional criteria ID; registry hash stayed unchanged. No new browser visual or full-suite rerun was needed for this provider-routing correction.
+
 ## 2026-12-01 - Fitted synthetic mock model files generated
 
 Added and ran the synthetic demo training CLI with 1,500 fictional rows/seed 42. Nine actual estimator pipelines were fitted; validation balanced accuracy/F1 selected Gradient Boosting for cacao, Robusta and Ube. Three selected `.joblib` files, nine candidates, generated rows, fictional rules, calculated synthetic scores and checksummed metadata are saved locally in ignored `models/mock/generated/demo-v1/`. This does not claim agronomic validity or fit any real crop study model.

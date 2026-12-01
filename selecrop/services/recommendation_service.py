@@ -11,15 +11,28 @@ class PracticeAssessment:
         self.registry, self.environment = registry, environment
         self.mock_trained_bundle = mock_trained_bundle
 
+    def provisional_models(self, release=None):
+        selected = self.registry.provisional_selection()
+        if not selected:
+            return None
+        from ..models.provisional import ProvisionalModels
+        return ProvisionalModels(self.registry, self.registry.release(release)["id"], selected["path"], selected["sha256"])
+
+    def criteria_reference(self, version=None):
+        model = self.provisional_models()
+        if model and (version is None or version == model.criteria["version"]):
+            from ..models.provisional_rules import describe
+            return {"version": model.criteria["version"], "status": "provisional", "expert_reviewed": False,
+                    "rules": [{"crop": crop, "factor": key, "rule": item["rule"], "requirement": describe(item["rule"]),
+                               "citation": model.criteria["source"]} for crop, factors in model.criteria["crops"].items() for key, item in factors.items()]}
+        return self.registry.criteria(version)
+
     def response(self, payload, assess=False):
         coordinates = validate_request(payload)
         release = self.registry.release(payload.get("release_id"))["id"]
         provider = payload.get("provider", "draft")
         if provider not in ("draft", "mock"):
             raise AssessmentError("invalid_provider", "Select real environmental data or explicit mock fixtures.")
-        criteria = ({"version": None, "status": "not_supplied", "rules": []}
-                    if "criteria_version" in payload and payload["criteria_version"] is None
-                    else self.registry.criteria(payload.get("criteria_version")))
         if provider == "mock":
             location = self.environment.location(coordinates, release)
             try:
@@ -45,6 +58,11 @@ class PracticeAssessment:
             if not assess:
                 data["crops"] = []; data["recommended_crop_ids"] = []
             return data
+        provisional = self.provisional_models(release)
+        criteria = ({"version": provisional.criteria["version"], "status": "provisional", "rules": []} if provisional else
+                    {"version": None, "status": "not_supplied", "rules": []}
+                    if "criteria_version" in payload and payload["criteria_version"] is None
+                    else self.registry.criteria(payload.get("criteria_version")))
         location, factors = self.environment.extract(coordinates, release)
         missing = [factor["key"] for factor in factors if not factor["available"]]
         data = {"schema_version": "1.1", "request_id": str(uuid4()), "mode": "draft", "provider": "draft",
@@ -57,6 +75,8 @@ class PracticeAssessment:
                              "data": {factor["key"]: factor["version"] for factor in factors}, "criteria": criteria["version"],
                              "crosswalk": {item["key"]: item["metadata"].get("legend_checksum") for item in self.registry.layers(release) if item["metadata"].get("legend_checksum")},
                              "models": {crop[0]: None for crop in CROPS}}}
+        if provisional:
+            return provisional.assess(data, payload, assess)
         if not assess:
             return data
         for crop_id, name, scientific in CROPS:

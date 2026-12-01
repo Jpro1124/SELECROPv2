@@ -13,13 +13,14 @@ class Element {
     this.classList = {toggle:(key, on) => {if (on) this.classes.add(key); else this.classes.delete(key);}, contains:key => this.classes.has(key)};
   }
   addEventListener(type, fn) {this.listeners[type] = fn;}
-  emit(type, extras = {}) {return this.listeners[type]?.({preventDefault(){}, ...extras});}
+  emit(type, extras = {}) {return this.listeners[type]?.({preventDefault(){}, stopPropagation(){}, ...extras});}
   setAttribute(key, value) {this.attributes[key] = value;}
   removeAttribute(key) {delete this.attributes[key];}
   replaceChildren() {this.innerHTML = ''; this.children = [];}
   appendChild(child) {this.children.push(child);child.parentElement=this;}
   remove() {if(this.parentElement)this.parentElement.children=this.parentElement.children.filter(child=>child!==this);}
   focus() {this.focused = true;}
+  select() {this.selected = true;}
   showModal() {this.open = true;}
   close() {this.open = false;}
   getClientRects() {return [1];}
@@ -27,7 +28,7 @@ class Element {
   reset() {}
 }
 
-function workspace(fetch, withMap = false, realGIS = false, timers = {setTimeout, clearTimeout}) {
+function workspace(fetch, withMap = false, realGIS = false, timers = {setTimeout, clearTimeout}, browser = {}) {
   const nodes = new Map();
   const get = id => {if (!nodes.has(id)) nodes.set(id, new Element()); return nodes.get(id);};
   get('scenario').value = 'multiple';
@@ -42,11 +43,13 @@ function workspace(fetch, withMap = false, realGIS = false, timers = {setTimeout
     querySelectorAll:query => query === '.selected-context' ? contexts : [],
     querySelector:get,
     createElement:() => new Element(), createTextNode:text => ({textContent:text}), addEventListener:() => {},
+    execCommand:browser.execCommand,
+    activeElement:browser.activeElement,
   };
   let geoSuccess, geoError;
-  const sandbox = {document, fetch, AbortController, navigator:{geolocation:{getCurrentPosition:(success,error) => {geoSuccess=success;geoError=error;}}}, window:{addEventListener:() => {}}, sessionStorage:{getItem:key => storage.get(key),setItem:(key,value) => storage.set(key,value),removeItem:key => storage.delete(key)}};
+  const sandbox = {document, fetch, AbortController, navigator:{clipboard:browser.clipboard,geolocation:{getCurrentPosition:(success,error) => {geoSuccess=success;geoError=error;}}}, window:{addEventListener:() => {}}, sessionStorage:{getItem:key => storage.get(key),setItem:(key,value) => storage.set(key,value),removeItem:key => storage.delete(key)}};
   const panes = {};
-  const mapStub = {active:new Set(),setView(center,zoom){this.center=center;this.zoom=zoom;return this;},panTo(){},invalidateSize(){},on(){return this;},removeLayer(layer){this.active.delete(layer);},createPane(name){return panes[name]={style:{}};},getPane(name){return panes[name];},fitBounds(bounds){this.fitted=bounds;}};
+  const mapStub = {active:new Set(),listeners:{},setView(center,zoom){this.center=center;this.zoom=zoom;return this;},panTo(){},invalidateSize(){},on(event,handler){this.listeners[event]=handler;return this;},removeLayer(layer){this.active.delete(layer);},createPane(name){return panes[name]={style:{}};},getPane(name){return panes[name];},fitBounds(bounds){this.fitted=bounds;}};
   const layerStub = (url,options,bounds,kind) => ({url,options,bounds,kind,listeners:{},on(event,handler){this.listeners[event]=handler;return this;},addTo(target){target.active.add(this);return this;},setOpacity(value){this.options.opacity=value;},getBounds(){return 'actual-boundary-bounds';}});
   if (withMap) sandbox.L = {
     map:() => mapStub,
@@ -54,13 +57,14 @@ function workspace(fetch, withMap = false, realGIS = false, timers = {setTimeout
     imageOverlay:(url,bounds,options) => layerStub(url,options,bounds,'image'),
     geoJSON:(data,options) => layerStub(null,options,null,'boundary'),
     marker:() => ({kind:'marker',addTo(target){if (realGIS) target.active.add(this);return this;},bindPopup(){return this;},setLatLng(){}}),
+    popup:options => ({options,setLatLng(value){this.latlng=value;return this;},setContent(value){this.content=value;return this;},openOn(target){target.popup=this;return this;}}),
   };
   Object.assign(sandbox, timers);
   vm.runInNewContext(fs.readFileSync('static/js/assessment.js','utf8'), sandbox);
   const select = (latitude = '6.955', longitude = '126.216') => {
     get('place-query').value = `(${latitude}, ${longitude})`; return get('place-search-form').emit('submit');
   };
-  return {get, select, storage, map:mapStub, panes, geoSuccess:position => geoSuccess(position), geoError:error => geoError(error)};
+  return {get, select, storage, map:mapStub, panes, document, geoSuccess:position => geoSuccess(position), geoError:error => geoError(error)};
 }
 
 function response() {
@@ -334,6 +338,7 @@ test('temporary mock model is visibly simulated, pins its version, and clears wh
   ui.select();await settled();await ui.get('location-card-recommend').emit('click');
   assert.equal(requests[1].provider,'mock');
   assert.equal(requests[1].mock_model_version,'mock-v1<test>');
+  assert.equal(requests[1].criteria_version,'fictional-only');
   assert.equal(requests[1].release_id,realLayers.release_id);
   assert.match(ui.get('results-content').innerHTML,/Temporary mock model/);
   assert.match(ui.get('results-content').innerHTML,/Simulated predictions/);
@@ -356,6 +361,29 @@ test('trained demo warning states synthetic-only training instead of claiming an
   assert.match(ui.get('.results-warning').textContent,/trained only on synthetic data/);
   assert.match(ui.get('.results-warning').textContent,/not agriculturally validated/);
   assert.doesNotMatch(ui.get('.results-warning').textContent,/placeholder is not trained/);
+});
+
+test('real provisional results pin their bundle and show rules, model output and unavailable crops without simulation claims', async () => {
+  const requests=[];
+  const data={...response(),values_simulated:false,results_simulated:false,provisional:true,
+    warning:'Real data. Unvalidated provisional requirements.',versions:{release:realLayers.release_id,criteria:'user-provisional',model_bundle:'provisional-v1'},
+    crops:[{id:'ube',name:'Ube',scientific_name:'Dioscorea alata',criteria_status:'meets_all',explanation:'Rule agreement only',
+      model:{available:true,prediction:'meets_all',algorithm:'random_forest'},comparisons:[{label:'Slope',value:0,unit:'percent',state:'match',requirement:'0 to 15',missing_reason:null}]},
+      {id:'robusta',name:'Robusta',scientific_name:'Coffea canephora',criteria_status:'fails_one_or_more',explanation:'No passing class',model:{available:false},comparisons:[]}],recommended_crop_ids:['ube']};
+  const ui=workspace(async (url,options) => {
+    if(url==='/api/layers')return ok(realLayers);if(url.startsWith('/api/boundary'))return ok(boundaryResponse);if(url==='/api/location')return ok(validLocation);
+    requests.push(JSON.parse(options.body));return ok(data);
+  },true,true);
+  await settled();ui.select();await settled();await ui.get('location-card-recommend').emit('click');
+  assert.equal(requests[1].model_bundle_version,'provisional-v1');
+  assert.equal(requests[1].criteria_version,'user-provisional');
+  const html=ui.get('results-content').innerHTML;
+  assert.match(html,/Provisional matches: Ube/);
+  assert.match(html,/Selected random_forest/);
+  assert.match(html,/Model unavailable/);
+  assert.match(html,/Value: 0 percent/);
+  assert.doesNotMatch(html,/Demonstration matches|Simulated predictions|Trained model unavailable/);
+  assert.match(ui.get('.results-warning').textContent,/Unvalidated provisional/);
 });
 
 test('legend starts enabled, can be hidden independently, and stays hidden across overlay changes', async () => {
@@ -681,4 +709,69 @@ test('coordinate search aborts an older place request and late results cannot re
   assert.equal(calls,1);assert.equal(ui.get('search-results').hidden,true);
   assert.equal(ui.get('search-results-list').children.length,0);
   assert.match(ui.get('selection-hint').textContent,/6\.95500.*126\.21600/);
+});
+
+test('right-click shows and copies the clicked coordinates without replacing the selection or profile', async () => {
+  const copied=[];let requests=0;
+  const ui=workspace(async()=>{requests++;return ok(response());},true,false,undefined,{clipboard:{writeText:async text=>copied.push(text)}});
+  ui.select();await ui.get('load-profile').emit('click');
+  const selection=[...ui.storage.values()][0],profile=ui.get('profile-content').innerHTML;
+  ui.map.listeners.contextmenu({latlng:{lat:7.12345678,lng:126.7654321}});
+  const [button,status]=ui.map.popup.content.children;
+  assert.equal(button.children[1].textContent,'Latitude: 7.123457');
+  assert.equal(button.children[2].textContent,'Longitude: 126.765432');
+  assert.equal(copied.length,0);
+  let stopped=false;await button.emit('click',{stopPropagation(){stopped=true;}});
+  assert.equal(stopped,true);
+  assert.deepEqual(copied,['7.123457, 126.765432']);
+  assert.match(status.textContent,/^Copied:/);
+  assert.equal([...ui.storage.values()][0],selection);
+  assert.equal(ui.get('profile-content').innerHTML,profile);
+  assert.equal(requests,1);
+});
+
+test('right-click retains zero and negative coordinates, wraps longitude, and rejects nonfinite positions', async () => {
+  const copied=[];
+  const ui=workspace(async()=>ok(response()),true,false,undefined,{clipboard:{writeText:async text=>copied.push(text)}});
+  for(const [lat,lng,expected] of [[0,0,'0.000000, 0.000000'],[-6.955,-126.216,'-6.955000, -126.216000'],[7,486.216,'7.000000, 126.216000']]){
+    ui.map.listeners.contextmenu({latlng:{lat,lng}});
+    await ui.map.popup.content.children[0].emit('click');
+    assert.equal(copied.at(-1),expected);
+  }
+  const popup=ui.map.popup;
+  for(const latlng of [{lat:NaN,lng:126},{lat:91,lng:126},{lat:7,lng:Infinity}])ui.map.listeners.contextmenu({latlng});
+  assert.equal(ui.map.popup,popup);
+  assert.equal(ui.storage.size,0);
+});
+
+test('clipboard rejection uses a temporary copy fallback and restores focus', async () => {
+  const previous=new Element();const commands=[];
+  const ui=workspace(async()=>ok(response()),true,false,undefined,{activeElement:previous,
+    clipboard:{writeText:async()=>{throw new Error('denied');}},execCommand:command=>{commands.push(command);return true;}});
+  ui.map.listeners.contextmenu({latlng:{lat:6.955,lng:126.216}});
+  await ui.map.popup.content.children[0].emit('click');
+  assert.deepEqual(commands,['copy']);
+  assert.equal(ui.document.body.children.length,0);
+  assert.equal(previous.focused,true);
+  assert.match(ui.map.popup.content.children[1].textContent,/^Copied:/);
+});
+
+test('failed clipboard copy reports selectable coordinates without claiming success', async () => {
+  const ui=workspace(async()=>ok(response()),true,false,undefined,{execCommand:()=>false});
+  ui.map.listeners.contextmenu({latlng:{lat:6.955,lng:126.216}});
+  await ui.map.popup.content.children[0].emit('click');
+  assert.equal(ui.map.popup.content.children[1].textContent,'Copy unavailable. Select and copy: 6.955000, 126.216000');
+  assert.equal(ui.document.body.children.length,0);
+});
+
+test('a late clipboard result does not replace the coordinates in a newer popup', async () => {
+  const pending=deferred();
+  const ui=workspace(async()=>ok(response()),true,false,undefined,{clipboard:{writeText:()=>pending.promise}});
+  ui.map.listeners.contextmenu({latlng:{lat:6,lng:126}});
+  const copying=ui.map.popup.content.children[0].emit('click');
+  ui.map.listeners.contextmenu({latlng:{lat:7,lng:127}});
+  const current=ui.map.popup.content;
+  pending.resolve();await copying;
+  assert.equal(current.children[0].children[1].textContent,'Latitude: 7.000000');
+  assert.equal(current.children[1].textContent,'Click to copy latitude, longitude.');
 });

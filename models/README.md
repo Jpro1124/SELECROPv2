@@ -1,5 +1,7 @@
 # Model artifacts
 
+The current real-data provisional analysis is in [`provisional/`](provisional/README.md): real Mati samples, unvalidated user rules, spatial holdouts and available fitted rule-agreement models. This is distinct from synthetic mock training and from future reviewed/validated final models.
+
 For actual fitting and export of temporary demo pipelines, follow [Train mock models](../docs/TRAIN_MOCK_MODELS.md). Generated synthetic-only estimators live under `models/mock/generated/`; final scientific pipelines remain separate.
 
 | Folder | Contents | Used by the app |
