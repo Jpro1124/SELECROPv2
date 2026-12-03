@@ -1,5 +1,25 @@
 # Verification — app/design 0.3.0
 
+## 2026-12-04 — Control order and restored profile recommendations
+
+- All 44 frontend tests and JavaScript syntax checks passed. The profile flow verifies when Recommend crops appears, the pinned request, provisional factor details, model confidence, the report link and the pending state when recommendations are unavailable.
+- Flask checks passed for rendered control order, unique IDs, the assessment and report pages, frontend assets and an actual profile-to-provisional recommendation request. The response included all three crop records and a Ube model probability. The database checksum stayed the same.
+- Reviewed the mobile CSS rules for the control stack, Soil grid and dialog footer. Live browser layout and physical GPS checks remain unverified because browser access was unavailable.
+
+## 2026-12-04 — Land conditions interface
+
+- All 43 frontend tests passed. Updated coverage verifies stale requests, outside-city recovery and map fit, hidden missing postal codes, profile formatting and source details, gating real provisional comparison, demo isolation and listing multiple crops from a validated fixture.
+- Flask smoke checks returned HTTP 200 for Assess, Help, the JavaScript and CSS assets, and Model evaluation. The rendered Assess page has unique IDs and the requested control labels. A registered point returned a barangay and six factors. An outside point returned 422. The database checksum was unchanged.
+- JavaScript syntax and whitespace checks passed. The phone sheet has CSS for reduced motion. Windows Computer Use stopped before visual review because it could not verify the browser URL, so phone rendering and physical GPS were not checked.
+
+## 2026-12-03 - Model percentages and report downloads
+
+- Full discovery: 107 backend/research cases, 92 passed, 15 optional historical-kit skips, no failures (97.018 seconds). Seven added cases cover probability class ordering/invalid estimates, independent reproduction of the actual RF mean-tree probability, source-matrix/metric consistency, generated report content/files/ZIP, absent/stale selections and tampered/unknown/path-escaping report downloads. Extended missing-data tests assert neither predict nor predict_proba runs and unavailable probabilities stay null. Research/plotting-only test cases skip explicitly when their optional dependencies are absent.
+- All 43 frontend tests passed with added result-card assertions for class confidence, Meets All probability, uncalibrated explanation, unavailable score text and pinned report link. JavaScript syntax, compilation, pip consistency and whitespace checks passed; existing joblib/NumPy deprecation and Git line-ending notices are non-failing.
+- Generated 11 real PNGs plus HTML/CSV/JSON/ZIP from the existing sealed evaluation without retraining or changing labels/splits/model artifacts. Every evaluated metric was independently recomputed from confusion counts before plotting. Visual inspection of the balanced-accuracy chart and Cacao N/A figure confirmed readable titles, values and labels; no new browser/device visual pass is claimed.
+- Fresh live-registry Flask clients returned HTTP 200 for /model-evaluation and the five metric charts, all three Ube confusion figures, comparison CSV and ZIP. An actual held-out Ube point returned meets_all probability 0.9333333333333333 and the same predicted-class confidence, with calibration=false. These describe rule-label estimates, not agronomic certainty. Existing crop-model unavailability is preserved.
+- SQLite SHA256 remained `255f7f151f874b2c9571d2eb9a6303edf721e88f321c31bc7ddb3f1ee5ce57bb`. No guest records, criteria changes, retraining, activation, publication, commit or push occurred. Restart Flask and refresh to load the new backend/template/JS, then use Criteria & Sources → Model evaluation & reports. See MODEL_PROBABILITIES_AND_REPORTS.md for calculation sources and file paths.
+
 ## 2026-12-02 - Right-click coordinate copying
 
 All 43 frontend cases passed. Five new tests verify clicked-position display and exact clipboard output, signs/zero/world-wrap/invalid coordinate handling, fallback cleanup/focus restoration after clipboard rejection, honest manual-copy feedback on failure and late copy completion isolated from a newer popup. The selected point/profile/session state and request count remain unchanged. JavaScript syntax and whitespace checks passed with existing line-ending notices. A fresh Flask client served /assess, assessment.js and map-floating.css with HTTP 200. No new backend/GIS/model rerun or browser/device/actual OS clipboard verification is claimed for this local client feature; browser permissions can still require manual copying, which has explicit feedback.

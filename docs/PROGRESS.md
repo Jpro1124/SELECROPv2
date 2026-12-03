@@ -1,5 +1,19 @@
 # Progress — 2026-10-08
 
+## 2026-12-04 — Mobile layout follow-up
+
+Moved GPS below zoom, stacked the mobile map tools, and aligned the mobile Soil factor grid with Climate and Terrain. Restored Recommend crops in the loaded profile footer. The local provisional bundle returned Cacao, Robusta coffee and Ube with the saved model probability where available. All 44 frontend tests and Flask smoke checks passed. Browser access was unavailable for visual verification.
+
+## 2026-12-04 — Farmer-facing assessment flow
+
+Updated the map framing and outline, verified barangay card, outside-city recovery, environmental display and mobile bottom sheet. Moved custom limits under Advanced filters and simulation controls into the Demo area. Real profiles now show the requested pending message while validation is pending. The comparison view supports all matching crops and factor explanations when a validated response is available. All 43 frontend checks and Flask route/profile smoke checks passed. Windows Computer Use could not verify the browser URL, so the rendered phone layout remains visually unverified.
+
+## 2026-12-03 - Confidence percentages and evaluation downloads implemented
+
+Added actual selected-model class probabilities to real provisional API/result cards, with predicted-label confidence, Meets All probability, calculation text and explicit uncalibrated scope. Added /model-evaluation and verified allowlisted downloads linked from Criteria & Sources/results. Generated 11 PNGs (five metrics, three Ube confusion matrices, class distribution and two N/A explanations), standalone HTML, CSV/JSON and ZIP under `reports/model-evaluation/mati-provisional-001-0dff5311ff64744a/`. Models, criteria, labels, selection and spatial evaluation were not changed.
+
+Point inference and every metric graph/CSV/ZIP download passed real Flask-client checks; one held-out Ube example returned probability 0.9333333 for Meets All. An independent actual RF fixture reproduces the mean-tree probability calculation. Source report numbers were checked against confusion counts, and sample metric/N/A figures were visually inspected. The live registry hash is unchanged. No browser/device visual pass, calibration, retraining, commit, push or publication is claimed. Restart Flask and refresh, then open Criteria & Sources → Model evaluation & reports. Full checks are recorded in TESTING.md.
+
 ## 2026-12-02 - Right-click coordinate popup implemented
 
 Added map right-click latitude/longitude display and click-to-copy with six decimal places, local clipboard fallback, selectable failure feedback and an accessible button/status message. The selected point/profile/results and research data remain unchanged by coordinate inspection. Help now documents the action. All 43 frontend tests passed, including five new right-click/copy cases; JavaScript syntax, whitespace and fresh Flask page/static responses passed. No new browser/device visual or actual OS-clipboard pass is claimed, and no backend/GIS rerun was needed for this client feature. Hard-refresh to load the updated assets.

@@ -2,6 +2,8 @@
 
 ## Dedicated model structure (2026-12-01)
 
+Evaluation report extension (2026-12-03): `reports/model-evaluation/<bundle-content-id>/` contains the generated PNG charts, standalone HTML, metrics CSV/JSON and ZIP; see its root README. `scripts/generate_model_reports.py` creates reports from sealed metrics without retraining. `selecrop/services/model_report_service.py` validates reports/downloads; `templates/model_evaluation.html` serves the in-app viewer. These derived files are separate from immutable research/model runs.
+
 Current extension: `models/provisional/mati-current-v2/` holds the real-data provisional criteria, Ube RF pipeline and evaluation/source metadata. `research/runs/mati-250m-provisional-analysis-v2/` holds its full labeled CSV and algorithm comparison. These are separate from mock artifacts and final reviewed models; see PROVISIONAL_MODELING_2026-12-02.md.
 
 ```text

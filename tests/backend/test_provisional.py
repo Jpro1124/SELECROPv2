@@ -1,6 +1,7 @@
 """Provisional rule, spatial exclusion and inference regression checks."""
 from copy import deepcopy
 import json
+import importlib.util
 from pathlib import Path
 import tempfile
 import unittest
@@ -60,6 +61,7 @@ class ProvisionalTests(unittest.TestCase):
         self.assertTrue(all(value == 0 for value in shared_cells(rows).values()))
         self.assertEqual(report["buffer_metres_per_side"], 1000)
 
+    @unittest.skipUnless(importlib.util.find_spec("sklearn"), "Optional research dependencies required")
     def test_partial_comparison_fits_viable_crop_without_faking_other_models(self):
         rows = []
         criteria = adopt_draft(DRAFT)
@@ -84,6 +86,8 @@ class ProvisionalTests(unittest.TestCase):
         model.version = "engineering-provisional-only"
         pipeline = Mock()
         pipeline.predict.return_value = np.array([1])
+        pipeline.classes_ = np.array([0, 1])
+        pipeline.predict_proba.return_value = np.array([[.17, .83]])
         model.pipelines = {"ube": pipeline}
         model.spec = {"selected": {crop: {"status": "evaluated" if crop == "ube" else "not_evaluable",
                                          "algorithm": "random_forest" if crop == "ube" else None,
@@ -102,6 +106,10 @@ class ProvisionalTests(unittest.TestCase):
         self.assertEqual(result["recommended_crop_ids"], ["ube"])
         self.assertFalse(result["crops"][0]["model"]["available"])
         self.assertEqual(result["crops"][2]["model"]["prediction"], "meets_all")
+        self.assertEqual(result["crops"][2]["model"]["probabilities"]["meets_all"], .83)
+        self.assertEqual(result["crops"][2]["model"]["predicted_class_probability"], .83)
+        self.assertFalse(result["crops"][2]["model"]["probability_calibrated"])
+        self.assertIsNone(result["crops"][0]["model"]["probabilities"])
         for payload in ({"criteria_version": None}, {"model_bundle_version": "old"}):
             with self.assertRaises(AssessmentError) as error:
                 model.assess(deepcopy(data), payload, False)
@@ -112,6 +120,8 @@ class ProvisionalTests(unittest.TestCase):
         data["factors"][0].update(value=None, missing_reason="source_nodata")
         result = model.assess(data, {}, True)
         model.pipelines["ube"].predict.assert_not_called()
+        model.pipelines["ube"].predict_proba.assert_not_called()
+        self.assertTrue(all(crop["model"]["probabilities"] is None for crop in result["crops"]))
         self.assertTrue(all(crop["criteria_status"] == "insufficient_data" for crop in result["crops"]))
         model, data = self.model_fixture()
         data["factors"][0]["value"] = 0
@@ -121,10 +131,42 @@ class ProvisionalTests(unittest.TestCase):
         self.assertEqual(result["crops"][2]["model"]["prediction"], "meets_all")
         self.assertFalse(result["crops"][2]["model"]["agreement_with_rules"])
 
+    def test_probability_uses_class_order_and_rejects_invalid_estimates(self):
+        model, data = self.model_fixture()
+        model.pipelines["ube"].classes_ = np.array([1, 0])
+        model.pipelines["ube"].predict_proba.return_value = np.array([[.83, .17]])
+        self.assertEqual(model.assess(data, {}, True)["crops"][2]["model"]["probabilities"]["meets_all"], .83)
+        for estimates in (np.array([[float("nan"), 1]]), np.array([[.8, .8]]), np.array([[-.1, 1.1]])):
+            model, data = self.model_fixture()
+            model.pipelines["ube"].predict_proba.return_value = estimates
+            with self.assertRaises(AssessmentError) as error:
+                model.assess(data, {}, True)
+            self.assertEqual(error.exception.code, "provisional_inference_error")
+
     def test_loader_rejects_external_or_missing_bundles_as_configuration_errors(self):
         with self.assertRaises(AssessmentError) as error:
             ProvisionalModels(Mock(), "engineering", PROJECT_ROOT / "models/mock")
         self.assertEqual(error.exception.code, "provisional_configuration_error")
+
+    @unittest.skipUnless(importlib.util.find_spec("sklearn"), "Optional research dependencies required")
+    def test_probability_matches_the_actual_random_forest_mean_tree_estimate(self):
+        from sklearn.compose import ColumnTransformer
+        from sklearn.preprocessing import OneHotEncoder, StandardScaler
+        from sklearn.pipeline import Pipeline
+        from sklearn.ensemble import RandomForestClassifier
+        features = np.array([[1000 + i * 200, 26, 100, i, 5.5, "Clay loam"] for i in range(10)], dtype=object)
+        fitted = Pipeline([("preprocessing", ColumnTransformer([("numeric", StandardScaler(), list(range(5))),
+                             ("texture", OneHotEncoder(sparse_output=False), [5])])),
+                           ("classifier", RandomForestClassifier(n_estimators=5, max_depth=1, random_state=42))])
+        fitted.fit(features, [0] * 5 + [1] * 5)
+        model, data = self.model_fixture()
+        model.pipelines["ube"] = fitted
+        inputs = np.array([[item["value"] for item in data["factors"]]], dtype=object)
+        transformed = fitted.named_steps["preprocessing"].transform(inputs)
+        manual = np.mean([tree.predict_proba(transformed) for tree in fitted.named_steps["classifier"].estimators_], axis=0)[0]
+        returned = model.assess(data, {}, True)["crops"][2]["model"]["probabilities"]
+        self.assertAlmostEqual(returned["meets_all"], manual[1])
+        self.assertAlmostEqual(returned["fails_one_or_more"], manual[0])
 
 
 if __name__ == "__main__":

@@ -1,5 +1,11 @@
 ﻿# API 1.1 — environmental integration
 
+## 2026-12-03 - Class probabilities and evaluation downloads
+
+Each provisional crop model now adds `probabilities` (meets_all/fails_one_or_more fractions or null), `predicted_class_probability`, `probability_calibrated:false`, `probability_method`, `probability_interpretation` and an unavailable reason. These come from the fitted pipeline's predict_proba with actual class order; unsupported estimators, missing inputs and absent models have no fabricated percentage. Recommendation/rule guards remain unchanged. The score is an uncalibrated estimate for the provisional rule label, not crop success or held-out accuracy.
+
+GET `/model-evaluation` shows the selected provisional report. Optional `bundle=<profile versions.model_bundle>` pins its identity; stale selections return 409. GET `/model-evaluation/files/<listed-name>` serves hash-verified PNG/CSV/JSON/HTML/ZIP artifacts; `download=1` requests an attachment. HTML is always downloaded. Unknown files return 404 and missing/tampered/incompatible report data return 503 model_report_unavailable. No arbitrary file paths, models/pickle downloads, report generation or writes are accepted via these routes. Empty selections display a clear report-page message. See MODEL_PROBABILITIES_AND_REPORTS.md.
+
 ## 2026-12-02 - Provisional real-data criteria/model selection
 
 When SQLite has a trusted `provisional_model_bundle` selection, real `provider: draft` responses include `provisional: true`, configuration_state `provisional_rule_agreement`, real (not simulated) values/results and explicit unvalidated warnings. `versions.criteria` is content-addressed; `versions.model_bundle` identifies the selected bundle. Clients echo `criteria_version` and `model_bundle_version` from the profile, alongside the environmental release. A changed identity gives 409 refresh_required; incompatible sources/artifacts/dependencies give 503 provisional_configuration_error without mock fallback.

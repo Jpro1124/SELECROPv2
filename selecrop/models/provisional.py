@@ -85,14 +85,31 @@ class ProvisionalModels:
         for crop, name, scientific in CROPS:
             state, states = label(row, self.criteria, crop)
             prediction = None
+            probabilities = None
+            predicted_class_probability = None
+            probability_reason = "No selected classifier" if crop not in self.pipelines else "Required environmental data are missing"
             info = self.spec["selected"][crop]
             if state != "insufficient_data" and crop in self.pipelines:
                 try:
                     import numpy as np
-                    value = self.pipelines[crop].predict(np.array([[row[key] for key in FACTOR_KEYS]], dtype=object))[0]
+                    features = np.array([[row[key] for key in FACTOR_KEYS]], dtype=object)
+                    pipeline = self.pipelines[crop]
+                    value = pipeline.predict(features)[0]
                     if value not in (0, 1):
                         raise ValueError("Invalid class")
                     prediction = "meets_all" if value == 1 else "fails_one_or_more"
+                    if hasattr(pipeline, "predict_proba"):
+                        estimates = np.asarray(pipeline.predict_proba(features), dtype=float)
+                        classes = list(pipeline.classes_)
+                        if (estimates.shape != (1, 2) or set(classes) != {0, 1} or not np.isfinite(estimates).all()
+                                or np.any(estimates < 0) or np.any(estimates > 1) or not np.isclose(estimates.sum(), 1)):
+                            raise ValueError("Invalid class probabilities")
+                        probabilities = {"meets_all": float(estimates[0, classes.index(1)]),
+                                         "fails_one_or_more": float(estimates[0, classes.index(0)])}
+                        predicted_class_probability = probabilities[prediction]
+                        probability_reason = None
+                    else:
+                        probability_reason = "Selected estimator does not expose class probabilities; no score was fabricated"
                 except (ValueError, TypeError, AttributeError):
                     raise AssessmentError("provisional_inference_error", "The provisional classifier could not process these values.", 503) from None
             comparisons = [{"key": f["key"], "label": f["label"], "value": f["value"], "code": f["code"], "unit": f["unit"],
@@ -101,7 +118,12 @@ class ProvisionalModels:
             model = {"available": crop in self.pipelines, "version": data["versions"]["models"][crop], "prediction": prediction,
                      "trained": crop in self.pipelines, "simulated": False, "provisional": True, "expert_reviewed": False,
                      "algorithm": info["algorithm"], "status": info["status"], "unavailable_reason": info["reason"],
-                     "agreement_with_rules": prediction == state if prediction else None}
+                     "agreement_with_rules": prediction == state if prediction else None,
+                     "probabilities": probabilities, "predicted_class_probability": predicted_class_probability,
+                     "probability_calibrated": False, "probability_unavailable_reason": probability_reason,
+                     "probability_method": ("Mean of the trees' class-probability estimates after fitted preprocessing" if info["algorithm"] == "random_forest" else
+                                            "Selected estimator predict_proba after fitted preprocessing") if probabilities is not None else None,
+                     "probability_interpretation": "Uncalibrated model estimates for rule-generated labels, not the probability of crop success or field accuracy"}
             explanation = ("A required environmental value is missing; no classifier was called." if state == "insufficient_data" else
                            "Current provisional requirements were checked against real environmental values. " +
                            ("The selected model predicts agreement with those rules, not field performance." if crop in self.pipelines else "No model could be selected because the geographic partitions lack enough passing and failing examples."))

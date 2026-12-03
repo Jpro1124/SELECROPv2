@@ -3,6 +3,8 @@
   const STORAGE_KEY = 'selecrop.prototype.selection.v1';
   const statuses = {meets_all: 'Meets All Adopted Criteria', fails_one_or_more: 'Fails One or More Adopted Criteria', insufficient_data: 'Insufficient Data'};
   const realGIS = document.body?.dataset.gis === 'true';
+  const prototypeDemo = document.body?.dataset.mode === 'prototype';
+  const recommendationsPending = 'Land conditions are available. Crop recommendations aren’t ready yet.';
   let mapRelease = null, cityState = 'unverified', locationEpoch = 0, locationController = null;
   let outline = null, barangays = null, layerInputs = new Map();
   let selected = null, profile = null, results = null, marker = null, map = null;
@@ -13,6 +15,15 @@
   const filterInputs = new Map();
   const overlays = new Map();
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function comparisonReady(data) {
+    if (!data) return false;
+    if (data.results_simulated) return prototypeDemo || $('assessment-provider').value === 'mock';
+    if ($('assessment-provider').value !== 'draft' || data.recommendation?.available !== true) return false;
+    return data.provisional ? data.recommendation.status === 'provisional' : data.recommendation.status === 'validated';
+  }
+  function fitMati() {
+    if (outline && map) map.fitBounds(outline.getBounds(), {paddingTopLeft:[20, 135], paddingBottomRight:[20, 85], animate:false});
+  }
   function message(text = '', error = false) {
     for (const id of ['assessment-message', 'profile-message', 'recommendations-message']) {
       $(id).hidden = !text;
@@ -28,15 +39,20 @@
   }
   function updateButtons() {
     document.querySelector('.map-workspace').classList.toggle('has-selection', Boolean(selected));
-    $('load-profile').disabled = !selected || busy || (realGIS && cityState !== 'inside');
+    const canView = Boolean(selected) && (!realGIS || cityState === 'inside');
+    $('location-card-open').hidden = cityState === 'outside';
+    $('location-card-open').disabled = !canView || busy;
+    $('back-to-mati').hidden = cityState !== 'outside';
+    $('back-to-mati').disabled = !outline;
+    $('load-profile').disabled = !canView || busy;
     $('clear-selection').disabled = !selected;
-    $('load-results').disabled = !profile || busy;
-    $('load-profile').hidden = Boolean(profile);
+    $('load-results').hidden = !comparisonReady(profile);
+    $('load-results').disabled = !comparisonReady(profile) || busy;
+    $('load-results').textContent = profile?.results_simulated ? 'Compare demo crops' : 'Recommend crops';
+    $('load-profile').hidden = Boolean(profile) || busy || activeModal !== 'profile';
     $('recommendations-retry').hidden = Boolean(results);
     $('recommendations-retry').disabled = !selected || busy || (realGIS && cityState !== 'inside');
     $('view-profile').disabled = busy;
-    $('location-card-recommend').disabled = !selected || busy || (realGIS && cityState !== 'inside');
-    $('location-card-recommend').setAttribute('aria-busy', String(busy));
   }
   function invalidate() {
     epoch++;
@@ -44,6 +60,7 @@
     controller = null;
     busy = false;
     profile = results = null;
+    $('provider-note').hidden = true;
     $('profile-content').replaceChildren();
     $('results-content').replaceChildren();
     message();
@@ -60,10 +77,11 @@
     selectionIntent++;
     cancelSearch();
     const fromGPS = place.source === 'geolocation';
-    selected = {latitude, longitude, name: fromGPS ? `${latitude.toFixed(6)}, ${longitude.toFixed(6)}` : String(place.name || 'Selected point'), postcode: place.postcode ? String(place.postcode) : null,
+    selected = {latitude, longitude, name: String(place.name || 'Selected point'), postcode: place.postcode ? String(place.postcode) : null,
       source: fromGPS ? 'geolocation' : 'selection', accuracy: fromGPS && Number.isFinite(place.accuracy) && place.accuracy >= 0 ? place.accuracy : null};
-    $('selection-label').textContent = selected.name;
-    $('selection-postcode').textContent = selected.postcode ? `ZIP / Postal code ${selected.postcode}` : 'Postal code unavailable';
+    $('location-details').open = false;
+    $('selection-postcode').hidden = !selected.postcode;
+    $('selection-postcode').textContent = selected.postcode ? `ZIP / Postal code ${selected.postcode}` : '';
     $('selection-hint').textContent = `${latitude.toFixed(5)}°, ${longitude.toFixed(5)}°`;
     $('selection-hint').setAttribute('aria-label', `Latitude ${latitude.toFixed(5)} degrees, longitude ${longitude.toFixed(5)} degrees`);
     $('selection-accuracy').hidden = selected.accuracy === null;
@@ -92,26 +110,51 @@
       if (token !== locationEpoch) return;
       if (!response.ok) { cityState = data.error === 'outside_city' ? 'outside' : 'unavailable'; throw new Error(data.message); }
       cityState = 'inside'; selected.barangay = data.location.barangay;
-      if (selected.source === 'geolocation' || selected.name === 'Selected point') { selected.name = data.location.label; $('selection-label').textContent = selected.name; }
+      if (selected.source === 'geolocation' || selected.name === 'Selected point') selected.name = data.location.label || 'Mati City';
       persist();
       message();
     } catch (error) {
       if (token !== locationEpoch || error.name === 'AbortError') return;
       if (cityState === 'checking') cityState = 'unavailable';
-      message(error.message || 'Unable to verify city membership.', true);
-    } finally { if (token === locationEpoch) { contexts(); updateButtons(); } }
+      if (cityState === 'outside') message();
+      else message(error.message || 'Unable to verify city membership.', true);
+    } finally {
+      if (token === locationEpoch) {
+        const moveFocus = ($('location-card') === document.activeElement || $('location-card-open') === document.activeElement) && cityState === 'outside';
+        contexts(); updateButtons();
+        if (moveFocus) $('back-to-mati').focus();
+      }
+    }
   }
   function contexts() {
     if (!selected) return;
     const state = {inside:'Inside Mati City', outside:'Outside Mati City', checking:'Checking city membership', unavailable:'City check unavailable', unverified:'City membership unverified'}[cityState];
-    document.querySelectorAll('.selected-context').forEach(node => node.textContent = selected.name + ' · ' + selected.latitude.toFixed(5) + '°, ' + selected.longitude.toFixed(5) + '° · ' + state);
-    if ($('city-status')) $('city-status').textContent = state;
-    marker?.bindPopup(esc(selected.name) + ' · ' + state);
+    const name = cityState === 'inside' ? selected.barangay || selected.name : selected.name;
+    $('selection-label').textContent = cityState === 'outside' ? 'Choose a point inside Mati City' : name;
+    $('selection-coverage').textContent = state;
+    $('selection-coverage').classList.toggle('is-inside', cityState === 'inside');
+    $('selection-coverage').classList.toggle('is-outside', cityState === 'outside');
+    $('selection-place').hidden = name === selected.name;
+    $('selection-place').textContent = name === selected.name ? '' : selected.name;
+    document.querySelectorAll('.selected-context').forEach(node => node.textContent = name + ' · ' + state);
+    marker?.bindPopup(esc(name) + ' · ' + state);
+  }
+  function displayValue(factor) {
+    if (typeof factor.value !== 'number') return String(factor.value ?? 'Unavailable');
+    const digits = {rainfall:0, temperature:1, elevation:0, slope:1, ph:2}[factor.key] ?? 2;
+    const value = factor.value.toLocaleString('en-PH', {minimumFractionDigits:digits === 1 ? 1 : 0, maximumFractionDigits:digits});
+    const unit = {'degrees Celsius':'°C', 'metres above sea level':'m above sea level', percent:'%'}[factor.unit] || factor.unit;
+    return unit ? `${value} ${unit}` : value;
   }
   function provenance(factor) {
     const period = factor.period ? factor.period.start_year + '–' + factor.period.end_year : '';
-    const grid = factor.resolution ? JSON.stringify(factor.resolution) : '';
-    return '<p><strong>' + esc(factor.label) + '</strong><br>' + esc(factor.source) + '<br>' + esc([period, factor.depth, grid, factor.crs].filter(Boolean).join(' · ')) + '<br>Version: <code class="checksum">' + esc(factor.version) + '</code><br>' + esc(factor.extraction_method || 'Simulated fixture; no raster extraction') + '</p>';
+    const {x, y, unit, units} = factor.resolution || {};
+    const grid = Number.isFinite(x) && Number.isFinite(y) ? `${x} × ${y} ${unit || units || ''}`.trim() : '';
+    return '<dl class="factor-source"><dt>' + esc(factor.label) + '</dt><dd>' + esc(factor.source || 'Source unavailable') + '</dd>' +
+      (period ? '<dd>Data period: ' + esc(period) + '</dd>' : '') +
+      (grid ? '<dd>Resolution: ' + esc(grid) + '</dd>' : '') +
+      (factor.depth ? '<dd>Depth: ' + esc(factor.depth) + '</dd>' : '') +
+      '<dd>Version: <code class="checksum">' + esc(factor.version) + '</code></dd></dl>';
   }
   async function copyCoordinates(text) {
     if (navigator.clipboard?.writeText) {
@@ -159,35 +202,59 @@
   }
   function renderProfile() {
     contexts();
-    if ($('profile-kind')) $('profile-kind').textContent = profile.values_simulated ? 'Simulated values' : 'Real raster values';
-    if (profile.provisional && $('provider-note')) $('provider-note').textContent = profile.warning;
-    const missing = profile.factors.filter(factor => !factor.available).map(factor => factor.label);
-    const warning = '<p class="profile-completeness">' + profile.factors.filter(f => f.available).length + '/' + profile.factors.length + ' factors available</p>' + (missing.length ? '<p class="message">Unavailable factors: ' + esc(missing.join(', ')) + '. All three crop outcomes will be Insufficient Data.</p>' : '');
-    $('profile-content').innerHTML = warning + ['Climate','Terrain','Soil'].map(group => '<section class="factor-group factor-group-' + group.toLowerCase() + '"><h3>' + group + '</h3><div class="factor-grid">' + profile.factors.filter(factor => factor.group === group).map(factor => '<div data-factor="' + esc(factor.key) + '"><div class="factor-label">' + esc(factor.label) + '</div><div class="factor-value ' + (factor.available ? '' : 'factor-missing') + '">' + (factor.available ? esc(typeof factor.value === 'number' ? Number(factor.value.toFixed(4)) : factor.value) : 'Unavailable') + '<span class="factor-unit">' + esc(factor.available ? factor.unit : factor.missing_reason) + (factor.code !== null && factor.code !== undefined ? ' · Code ' + esc(factor.code) : '') + '</span></div></div>').join('') + '</div><details><summary>Source & version details</summary>' + profile.factors.filter(f => f.group === group).map(provenance).join('') + '</details></section>').join('');
+    const note = $('provider-note');
+    note.hidden = false;
+    if (profile.values_simulated) note.textContent = 'Demo only. These land conditions and crop results are simulated.';
+    else if (!profile.factors.some(factor => factor.available)) note.textContent = 'Land conditions are unavailable for this location.';
+    else if (!comparisonReady(profile)) note.textContent = recommendationsPending;
+    else if (profile.provisional) note.textContent = 'Land conditions are available. Crop recommendations use provisional requirements.';
+    else note.textContent = 'Land conditions are available. Choose Recommend crops to see the results.';
+    $('profile-content').innerHTML = ['Climate','Terrain','Soil'].map(group => {
+      const factors = profile.factors.filter(factor => factor.group === group);
+      const values = factors.map(factor => '<div data-factor="' + esc(factor.key) + '"><div class="factor-label">' + esc(factor.label) + '</div>' +
+        '<div class="factor-value' + (factor.available ? '' : ' factor-missing') + '">' + (factor.available ? esc(displayValue(factor)) : 'Unavailable') + '</div>' +
+        (factor.available ? '' : '<small class="factor-unit">' + esc(factor.missing_reason) + '</small>') + '</div>').join('');
+      return '<section class="factor-group factor-group-' + group.toLowerCase() + '"><h3>' + group + '</h3><div class="factor-grid">' + values +
+        '</div><details><summary>Data source</summary>' + factors.map(provenance).join('') + '</details></section>';
+    }).join('');
+  }
+  function modelDetails(model) {
+    if (!model?.available) return '<p>Model unavailable for this crop.</p>';
+    if (!model.prediction) return '<p>Model prediction unavailable for this location.</p>';
+    const algorithm = {random_forest:'Random Forest', gradient_boosting:'Gradient Boosting', svm:'SVM'}[model.algorithm] || 'Selected model';
+    const prediction = '<p>' + esc(algorithm) + ' prediction: ' + esc(statuses[model.prediction]) + '</p>';
+    if (!Number.isFinite(model.predicted_class_probability) || !Number.isFinite(model.probabilities?.meets_all)) return prediction;
+    const confidence = (model.predicted_class_probability * 100).toFixed(2);
+    const pass = (model.probabilities.meets_all * 100).toFixed(2);
+    return prediction + `<p>Model confidence in predicted rule label: ${confidence}%. Probability of Meets All: ${pass}%.</p>` +
+      '<details><summary>How this percentage is calculated</summary><p>' + esc(model.probability_method || 'Estimated class probability from the fitted classifier.') +
+      '</p><p>Uncalibrated estimate for the rule label. Growing outcomes require separate evidence.</p></details>';
+  }
+  function renderRealCrops() {
+    const provisional = results.provisional === true;
+    const matches = results.crops.filter(crop => provisional ? results.recommended_crop_ids.includes(crop.id) : crop.criteria_status === 'meets_all');
+    let title = provisional ? 'No provisional recommendations for this location' : 'No crop meets all criteria at this location';
+    if (matches.length) title = (provisional ? 'Provisional recommendations: ' : 'Crops that meet the criteria: ') + matches.map(crop => crop.name).join(', ');
+    else if (results.crops.every(crop => crop.criteria_status === 'insufficient_data')) title = 'Not enough data to assess crops at this location';
+    else if (results.crops.some(crop => crop.criteria_status === 'insufficient_data')) title = 'Some crops could not be assessed at this location';
+    const factorStatuses = {match:'Meets requirement', fail:'Does not meet requirement', unavailable:'Value missing'};
+    const cropStatuses = {meets_all:'Meets all requirements', fails_one_or_more:'Does not meet all requirements', insufficient_data:'Not enough data to assess'};
+    const warning = document.querySelector('.results-warning');
+    if (warning) warning.textContent = results.warning || 'Crop comparison for the selected location.';
+    const requirementLabel = provisional ? 'Provisional requirement: ' : 'Adopted requirement: ';
+    $('results-content').innerHTML = '<div class="result-summary"><h3>' + esc(title) + '</h3></div><div class="crop-grid">' + results.crops.map(crop => {
+      const factors = crop.comparisons.map(factor => '<div class="factor-details"><strong>' + esc(factor.label) + '</strong>' +
+        '<span>Location value: ' + esc(displayValue(factor)) + '</span><span>' + requirementLabel + esc(factor.requirement) + '</span>' +
+        '<span class="comparison-state">' + esc(factorStatuses[factor.state] || 'Check unavailable') + '</span></div>').join('');
+      return '<article class="result-card"><h3>' + esc(crop.name) + '</h3><span class="status-badge ' + esc(crop.criteria_status) + '">' +
+        esc(cropStatuses[crop.criteria_status] || 'Assessment unavailable') + '</span>' +
+        (provisional ? modelDetails(crop.model) : '') + '<details><summary>See why</summary>' + factors + '</details></article>';
+    }).join('') + '</div>' + (provisional && results.versions.model_bundle ?
+      '<p><a class="btn btn-outline" href="/model-evaluation?bundle=' + esc(encodeURIComponent(results.versions.model_bundle)) + '">View evaluation charts &amp; downloads</a></p>' : '');
   }
   function renderResults() {
     contexts();
-    if (results.provisional) {
-      const warning = document.querySelector('.results-warning');
-      if (warning) warning.textContent = results.warning;
-      const matches = results.crops.filter(crop => results.recommended_crop_ids.includes(crop.id));
-      const title = !results.complete ? 'Insufficient Data for all three crops' : matches.length
-        ? 'Provisional matches: ' + matches.map(crop => crop.name).join(', ') : 'No provisional rule-and-model matches';
-      $('results-content').innerHTML = '<div class="result-summary"><h3>' + esc(title) + '</h3><p>Real environmental data · Unvalidated crop requirements · Model agreement with rule-generated labels</p></div><div class="crop-grid">' + results.crops.map(crop => {
-        const modelText = crop.model.available
-          ? crop.model.prediction ? 'Selected ' + crop.model.algorithm + ': ' + (statuses[crop.model.prediction] || crop.model.prediction) : 'Model prediction withheld: required data are missing.'
-          : 'Model unavailable: both passing and failing examples are needed in every geographic partition.';
-        return '<article class="result-card"><h3>' + esc(crop.name) + '</h3><div class="scientific">' + esc(crop.scientific_name) + '</div><span class="status-badge ' + esc(crop.criteria_status) + '">' + esc(statuses[crop.criteria_status]) + '</span><p>' + esc(modelText) + '</p><p>' + esc(crop.explanation) + '</p><details><summary>View Provisional Factor Checks</summary>' + crop.comparisons.map(item => '<div class="factor-details"><strong>' + esc(item.label) + '</strong><span>Value: ' + (item.value === null ? 'Unavailable: ' + esc(item.missing_reason) : esc(item.value) + ' ' + esc(item.unit)) + '</span><span>' + esc(item.requirement) + '</span><span class="comparison-state">' + esc({match:'Pass',fail:'Fail',unavailable:'Missing'}[item.state]) + '</span></div>').join('') + '</details></article>';
-      }).join('') + '</div><details class="version-info"><summary>Sources, criteria and model versions</summary><p>Environmental release: ' + esc(results.versions.release) + '</p><p>Provisional criteria: ' + esc(results.versions.criteria) + '</p><p>Model bundle: ' + esc(results.versions.model_bundle) + '</p><p>Requirements await agricultural review. These predictions measure agreement with supplied rules, not observed survival, yield or profitability.</p></details>';
-      return;
-    }
-    if (!results.results_simulated && realGIS) {
-      const qualifier = 'Recommendations require a validated trained model. Draft crop criteria are being prepared as references for generating a training dataset.';
-      const warning = document.querySelector('.results-warning');
-      if (warning) warning.textContent = qualifier;
-      $('results-content').innerHTML = '<div class="result-summary"><h3>' + (results.complete ? 'Trained model unavailable' : 'Insufficient Data for all three crops') + '</h3><p>Environmental profile ready. No model predictions have been generated.</p></div><div class="crop-grid">' + results.crops.map(crop => '<article class="result-card"><h3>' + esc(crop.name) + '</h3><div class="scientific">' + esc(crop.scientific_name) + '</div><span class="status-badge ' + (results.complete ? 'pending' : 'insufficient_data') + '">' + (results.complete ? 'Trained model unavailable' : 'Insufficient Data') + '</span><p>' + esc(crop.explanation) + '</p></article>').join('') + '</div><details class="version-info"><summary>Data and model status</summary><p>Environmental release: ' + esc(results.versions.release) + '</p><p>Draft dataset-reference criteria: ' + esc(results.versions.criteria || 'In preparation') + '. Trained model: unavailable.</p></details>';
-      return;
-    }
+    if (!results.results_simulated) { renderRealCrops(); return; }
     const recommended = results.crops.filter(crop => results.recommended_crop_ids.includes(crop.id));
     const summary = !results.complete ? 'Insufficient Data for all three crops' : recommended.length ? 'Demonstration matches: ' + recommended.map(c => c.name).join(' and ') : 'No crops meet all fictional fixture checks';
     const qualifier = results.crops.some(crop => crop.model?.trained === true)
@@ -215,7 +282,10 @@
       if (requestEpoch !== epoch) return;
       if (!response.ok) throw new Error(data.message || 'The service is unavailable. Please retry.');
       if (kind === 'environment') { profile = data; renderProfile(); }
-      else { results = data; renderResults(); }
+      else {
+        if (!comparisonReady(data)) throw new Error('Crop comparison has changed. Choose the location again to reload its land conditions.');
+        results = data; renderResults();
+      }
       message();
       return true;
     } catch (error) {
@@ -224,17 +294,13 @@
       if (requestEpoch === epoch) { busy = false; controller = null; updateButtons(); }
     }
   }
-  async function recommendFromCard() {
-    if (!selected || busy || (realGIS && cityState !== 'inside')) return;
+  async function compareCrops() {
+    if (!selected || busy || (realGIS && cityState !== 'inside') || !comparisonReady(profile)) return;
     setModal('recommendations');
-    const intent = epoch;
-    if (results) return;
-    if (!profile && !await load('environment')) return;
-    if (intent !== epoch || activeModal !== 'recommendations' || !profile) return;
-    await load('assess');
+    if (!results) await load('assess');
   }
   async function openProfile() {
-    if (!selected || busy) return;
+    if ($('location-card-open').disabled) return;
     setModal('profile');
     if (!profile) return load('environment');
   }
@@ -247,9 +313,9 @@
       epoch++; controller?.abort(); controller = null; busy = false; message();
     }
     $('location-card-open').setAttribute('aria-expanded', 'false');
-    $('location-card-recommend').setAttribute('aria-expanded', 'false');
+    $('load-results').setAttribute('aria-expanded', 'false');
     updateButtons();
-    if (focus && selected) $(previous === 'profile' ? 'location-card-open' : 'location-card-recommend').focus();
+    if (focus && selected) $('location-card-open').focus();
   }
   function setModal(name) {
     if (activeModal === name) return;
@@ -258,8 +324,9 @@
     setPopover('layers-panel', false); setPopover('selection-tools', false); cancelSearch();
     $(name + '-modal').showModal();
     $('location-card-open').setAttribute('aria-expanded', String(name === 'profile'));
-    $('location-card-recommend').setAttribute('aria-expanded', String(name === 'recommendations'));
+    $('load-results').setAttribute('aria-expanded', String(name === 'recommendations'));
     $(name + '-close').focus();
+    updateButtons();
   }
   function setPopover(id, open) {
     $(id).hidden = !open;
@@ -295,7 +362,7 @@
       if (!coordinates.valid) { message('Use (latitude, longitude), for example (6.955, 126.216). Latitude must be -90 to 90 and longitude -180 to 180.', true); return; }
       selectPoint(coordinates.latitude, coordinates.longitude);
       map?.setView([coordinates.latitude, coordinates.longitude], 15);
-      $('location-card-open').focus();
+      $('location-card').focus();
       return;
     }
     const token = searchEpoch;
@@ -317,7 +384,7 @@
         button.addEventListener('click', () => {
           selectPoint(place.latitude, place.longitude, place);
           map?.setView([place.latitude, place.longitude], 15);
-          $('location-card-open').focus();
+          $('location-card').focus();
         });
         $('search-results-list').appendChild(button);
       });
@@ -400,6 +467,7 @@
     for (const row of controls.rows) { row.min.value = ''; row.max.value = ''; }
     for (const row of controls.rows.slice(1)) row.element.remove();
     controls.rows = controls.rows.slice(0, 1);
+    if (controls.advanced) controls.advanced.open = false;
     controls.menu.open = false; updateFilterSummary(controls);
   }
   function addCustomFilterRange(controls) {
@@ -456,17 +524,19 @@
         controls.choices.push({input, value:choice.value, label:choice.label});
       }
       if (!choices.length) {
-        const note = document.createElement('small'); note.textContent = categorical ? 'No registered legend categories available.' : 'No registered legend ranges. Enter a custom range below.'; options.appendChild(note);
+        const note = document.createElement('small'); note.textContent = categorical ? 'No registered legend categories available.' : 'No registered legend ranges. Use Advanced filters.'; options.appendChild(note);
       }
       menu.appendChild(options); controls.menu = menu; controls.summary = summary; field.appendChild(menu);
       if (!categorical) {
+        const advanced = document.createElement('details'); advanced.className = 'filter-advanced'; controls.advanced = advanced;
+        const advancedSummary = document.createElement('summary'); advancedSummary.textContent = 'Advanced filters'; advanced.appendChild(advancedSummary);
         const rows = document.createElement('div'); rows.className = 'filter-custom-ranges'; controls.container = rows;
-        const note = document.createElement('small'); note.textContent = 'Or enter custom limits (inclusive). Equal limits select one value.';
-        field.appendChild(note); field.appendChild(rows);
+        const note = document.createElement('small'); note.textContent = 'Enter minimum and maximum values. Equal limits select one value.';
+        advanced.appendChild(note); advanced.appendChild(rows);
         const add = document.createElement('button'); add.type = 'button'; add.id = 'filter-' + layer.key + '-add-range';
         add.className = 'filter-add-range'; add.textContent = '+ Add custom range'; controls.add = add;
         add.addEventListener('click', () => { const row = addCustomFilterRange(controls); invalidateFilters(); row?.min.focus(); });
-        field.appendChild(add); addCustomFilterRange(controls);
+        advanced.appendChild(add); field.appendChild(advanced); addCustomFilterRange(controls);
       }
       updateFilterSummary(controls);
       if (layer.available) filterInputs.set(layer.key, controls);
@@ -587,9 +657,10 @@
           if (boundary.release_id !== mapRelease) throw new Error('Boundary release mismatch.');
           if (outline) map.removeLayer(outline); if (barangays) map.removeLayer(barangays);
           barangays = L.geoJSON(boundary.barangays, {pane:'outlines', interactive:false, style:{color:'#365c46', weight:.8, fill:false, opacity:.45}});
-          outline = L.geoJSON(boundary.city_boundary, {pane:'outlines', interactive:false, style:{color:'#153d29', weight:2.5, fill:false}});
+          outline = L.geoJSON(boundary.city_boundary, {pane:'outlines', interactive:false, style:{className:'mati-city-outline', color:'#17452d', weight:4, opacity:1, fill:false}});
           if ($('boundary-visible').checked) { barangays.addTo(map); outline.addTo(map); }
-          if (!selected) map.fitBounds(outline.getBounds(), {padding:[36,36]});
+          fitMati();
+          updateButtons();
           const initial = layerDefinitions.find(layer => layer.available);
           if (initial) { const input = layerInputs.get(initial.key); input.checked = true; toggleLayer(initial, input); }
         }
@@ -638,21 +709,27 @@
     map.on('contextmenu', coordinatePopup);
   } else $('map').innerHTML = '<p class="map-loading">Map library unavailable. Enter (latitude, longitude) in the search bar to continue.</p>';
   $('scenario').addEventListener('change', () => { invalidate(); persist(); });
-  $('clear-selection').addEventListener('click', () => {
+  function clearSelection() {
     selectionIntent++; locationEpoch++; locationController?.abort(); cityState = 'unverified'; cancelSearch();
     selected = null; invalidate(); persist();
     if (marker) { map.removeLayer(marker); marker = null; }
-    $('selection-label').textContent = 'Choose a location';
-    $('selection-hint').textContent = 'Click the map or search (latitude, longitude).';
     $('location-card').hidden = true;
     $('place-query').focus();
     updateButtons();
+  }
+  $('clear-selection').addEventListener('click', clearSelection);
+  $('back-to-mati').addEventListener('click', () => {
+    if (cityState !== 'outside' || !outline) return;
+    clearSelection();
+    $('boundary-visible').checked = true;
+    barangays?.addTo(map);
+    outline.addTo(map);
+    fitMati();
   });
   $('load-profile').addEventListener('click', openProfile);
-  $('load-results').addEventListener('click', recommendFromCard);
-  $('recommendations-retry').addEventListener('click', recommendFromCard);
+  $('load-results').addEventListener('click', compareCrops);
+  $('recommendations-retry').addEventListener('click', compareCrops);
   $('view-profile').addEventListener('click', openProfile);
-  $('location-card-recommend').addEventListener('click', recommendFromCard);
   $('legend-toggle').addEventListener('click', () => { legendEnabled = !legendEnabled; showLegends(); });
   $('location-card-open').addEventListener('click', openProfile);
   for (const name of ['profile', 'recommendations']) {
@@ -690,7 +767,6 @@
     if (saved?.selected) {
       if ([...$('scenario').options].some(option => option.value === saved.scenario)) $('scenario').value = saved.scenario;
       selectPoint(saved.selected.latitude,saved.selected.longitude,saved.selected);
-      if (map && selected) map.panTo([selected.latitude,selected.longitude]);
     }
   } catch (_) { /* Ignore unavailable or corrupted local state. */ }
   function providerChanged() {
@@ -698,7 +774,6 @@
     invalidateFilters('Filters cleared after changing data mode. Filter search is available in real-data mode only.');
     const mock = $('assessment-provider').value === 'mock';
     $('mock-tools').hidden = !mock;
-    $('provider-note').textContent = mock ? 'Temporary mock model: both values and predictions are simulated. Map overlays remain real.' : 'Six raster factors. Recommendations require a trained model; draft criteria support dataset preparation.';
   }
   $('assessment-provider')?.addEventListener('change', providerChanged);
   $('layer-opacity')?.addEventListener('input', () => {

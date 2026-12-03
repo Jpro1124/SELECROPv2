@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-12-04 — Assessment mobile layout follow-up
+
+- Moved Use my location below zoom, stacked Map layers above the condition filter on phones, and aligned mobile Soil factors with the other groups.
+- Restored Recommend crops in the land conditions footer for available results, with provisional labels and evaluation details.
+
+## 2026-12-04 — Land conditions first on the assessment map
+
+- Fit the map to Mati City, emphasize the outline, and label the map tools and location button.
+- Show barangay and coverage first, with a single land conditions action, collapsible location details and outside-city recovery.
+- Format factor values for reading, group source information in disclosures, and open land conditions as a bottom sheet on phones.
+- Put custom limits under Advanced filters, group simulations in the Demo area, and gate real crop comparison on validated model availability.
+
+## 2026-12-03 - Prediction probabilities and downloadable model evaluation
+
+- Added actual uncalibrated per-class/predicted-label probabilities to real provisional outputs, with null handling and calculation explanations.
+- Added an in-app evaluation page and integrity-checked PNG/CSV/JSON/HTML/ZIP downloads for existing metrics, including explicit not-evaluable figures for unsupported crops.
+- Generated five metric charts, three Ube model confusion figures and class/status figures without modifying models, labels or sealed research runs.
+
 ## 2026-12-02 - Copy coordinates from a map right-click
 
 - Added a latitude/longitude popup with click-to-copy, six-decimal latitude-first output, clipboard fallback and accessible status feedback.

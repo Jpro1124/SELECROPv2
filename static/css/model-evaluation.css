@@ -1,0 +1,8 @@
+.report-downloads { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+.report-caption { margin: 12px 0 0; overflow-wrap: anywhere; color: var(--muted); font-size: 12px; }
+.report-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
+.report-gallery figure { min-width: 0; padding: 8px; border: 1px solid var(--line); border-radius: var(--radius); }
+.report-figure { display: block; width: 100%; height: auto; background: #fff; }
+.report-gallery figcaption { padding: 8px; font-size: 12px; }
+.report-metrics .selected-model { background: var(--green-soft); }
+@media (max-width: 800px) { .report-gallery { grid-template-columns: 1fr; } }

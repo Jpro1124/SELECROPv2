@@ -1,5 +1,21 @@
 # Design system 0.3.0
 
+## 2026-12-04 — Consistent phone controls and a visible profile action
+
+Follow markup order for zoom and GPS. Stack the two upper tools in one right-aligned mobile column and position their panels below the stack. Reset Soil’s desktop row positions at the phone breakpoint so all three groups share the same grid. Keep the profile action in a fixed footer within the dialog and scroll the profile content above it. Recommendation requests use the release and model identifiers from the loaded profile. Provisional and validated responses have distinct labels.
+
+## 2026-12-04 — Assessment card and land conditions panel
+
+Give the card one primary action, keep location metadata in a native disclosure, and use a distinct outline for the city above the factor overlays. Back to Mati City clears the outside selection and fits the registered city bounds. On phones the land conditions dialog opens from the bottom and respects reduced motion. Display formats are applied after extraction so numeric rounding affects only the screen. Factor disclosures retain source, available period, resolution and version.
+
+Use the profile response to gate comparison. Real comparisons require available validated results and use plain statuses with See why details. Simulated comparisons require the explicit demo mode or legacy prototype mode. The results view lists all matching crops and retains the release and model pins for comparison requests.
+
+## 2026-12-03 - Separate point probability from held-out evaluation
+
+Read `predict_proba` only after a complete required feature vector, use `classes_` to map probabilities and validate finite [0,1] values/sum. Expose class probabilities and predicted-class probability with calibration=false. Keep rule status/recommendation guards unchanged and retain null for missing/unsupported probabilities.
+
+Generate derived figures/reports from hash-verified sealed evaluation data without editing a research run or bundle. Validate metric arithmetic against confusion counts. Bind report identity to the current bundle/research manifest and serve only listed, integrity-checked files. Add a report page linked from the existing Criteria navigation, preserving its four sidebar items. Chart/table percentages are display conversions of raw fractions; unavailable crops get explicit status figures, not fabricated performance charts. Scientific plots use Matplotlib; app page uses existing tokens and responsive grids.
+
 ## 2026-12-02 - Map coordinate popup
 
 Use a Leaflet contextmenu popup with DOM text nodes, a native button and a polite status announcement. Normalize wrapped-world longitude while preserving signs/zero, and present six-decimal latitude, longitude order consistently with coordinate search. Keep this local inspection separate from selectPoint and assessment state. Stop popup click propagation, use the Clipboard API on the explicit user click, fall back to temporary textarea selection-copy with cleanup/focus restoration and report failure without claiming success. Each popup owns its feedback so an old clipboard promise cannot overwrite a newer popup. Reuse the existing map/design tokens.

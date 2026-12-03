@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/ui.css') }}">
   {% block head %}{% endblock %}
 </head>
-<body data-page="{{ active }}" data-gis="{{ 'true' if mode == 'draft' else 'false' }}">
+<body data-page="{{ active }}" data-mode="{{ mode }}" data-gis="{{ 'true' if mode == 'draft' else 'false' }}">
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="mobile-bar"><a href="/" class="mobile-brand"><img src="{{ url_for('logo') }}" alt="">SELECROP</a><button id="menu-toggle" class="icon-button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">☰</button></div>
   <button id="menu-backdrop" class="menu-backdrop" tabindex="-1" aria-label="Close navigation" hidden></button>

@@ -1,5 +1,19 @@
 # Decisions
 
+## 2026-12-04 — Restore available recommendations inside land conditions
+
+The follow-up requests the recommendation action after opening land conditions. The real assessment now enables that action when the profile reports an available provisional or validated recommendation provider. Provisional recommendations use the API's recommendation list, with rule outcomes shown separately for all crops. The recommendation action stays within the profile and the earlier pending message applies when the provider is unavailable.
+
+## 2026-12-04 — Show land conditions while recommendations are pending
+
+The user requested a land-conditions-first assessment and reserved crop comparison for validated models. Treat the current provisional classifier as research evidence in Criteria & Sources. Keep comparison gated in the real assessment interface and show the requested pending message. The simulated comparison remains available in the labeled Demo area. Use the server's barangay and boundary results to drive the card and its outside-city recovery action.
+
+## 2026-12-03 - Show honest confidence estimates and accessible metric evidence
+
+The user requested percentages, calculations and generated evaluation images. Use actual selected-estimator probabilities, not invented confidence from accuracy or the count of passed factors. Label estimates uncalibrated and tied to provisional rule labels, not cultivation success. Do not silently enable SVM probability calibration or retrain with test data. Preserve missing-input/null/model-absence semantics and compute RF values using its fitted pipeline.
+
+Provide five separate metric PNGs, three actual Ube model confusion figures and a downloadable report; show N/A explanations for unsupported Cacao/Robusta comparisons. Keep derived report files separate from immutable model/research artifacts and bind them to source hashes. No production/scientific approval or new model release is implied. Official scikit-learn 1.8 probability/metric documentation informed the explanation; see MODEL_PROBABILITIES_AND_REPORTS.md.
+
 ## 2026-12-02 - Copy coordinates without changing the assessment
 
 The user requested right-click coordinates and click-to-copy. Use a small Leaflet popup on the clicked map position, with explicit latitude and longitude labels, and copy latitude first to match the existing search input. Do not reinterpret a right-click as a new selected point or infer city membership/address/ZIP. Copy only on the user's button click, keep coordinates local, preserve the existing workflow and give accurate clipboard success/failure feedback.

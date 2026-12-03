@@ -38,7 +38,7 @@ function workspace(fetch, withMap = false, realGIS = false, timers = {setTimeout
   const contexts = [new Element(),new Element()];
   const storage = new Map();
   const document = {
-    body:Object.assign(new Element(), {dataset:{gis:String(realGIS)}}),
+    body:Object.assign(new Element(), {dataset:{gis:String(realGIS),mode:realGIS ? 'draft' : 'prototype'}}),
     getElementById:id => ['coordinate-form','latitude','longitude'].includes(id) ? null : get(id),
     querySelectorAll:query => query === '.selected-context' ? contexts : [],
     querySelector:get,
@@ -69,7 +69,7 @@ function workspace(fetch, withMap = false, realGIS = false, timers = {setTimeout
 
 function response() {
   const factors = ['rainfall','temperature','elevation','slope','ph','texture'].map((key,index) => ({key,label:key,group:index < 2 ? 'Climate' : index < 4 ? 'Terrain' : 'Soil',value:0,available:true,unit:'demo'}));
-  return {factors, versions:{release:'prototype-002'}, crops:[], recommended_crop_ids:[], complete:true};
+  return {factors, versions:{release:'prototype-002'}, crops:[], recommended_crop_ids:[], complete:true, values_simulated:true, results_simulated:true};
 }
 function deferred() {let resolve;const promise = new Promise(done => resolve = done);return {promise,resolve};}
 const ok = data => ({ok:true,json:async () => data});
@@ -107,8 +107,8 @@ test('six factors render, zero is retained, and source text is escaped', async (
   for (const factor of data.factors) assert.match(ui.get('profile-content').innerHTML, new RegExp(factor.label));
   assert.ok(ui.get('profile-content').innerHTML.includes('&lt;img'));
   assert.ok(!ui.get('profile-content').innerHTML.includes('<img'));
-  assert.match(ui.get('profile-content').innerHTML, />0</);
-  assert.match(ui.get('profile-content').innerHTML, /6\/6 factors available/);
+  assert.match(ui.get('profile-content').innerHTML, />0(?:\.0)? demo</);
+  assert.match(ui.get('profile-content').innerHTML, /Data source/);
   assert.doesNotMatch(ui.get('profile-content').innerHTML, /drainage/i);
 });
 
@@ -181,7 +181,7 @@ test('location permission denial retains selection; late location cannot replace
   ui.geoSuccess({coords:{latitude:1,longitude:2}});
   assert.match(ui.get('selection-hint').textContent,/7\.00000/);
   ui.get('my-location').emit('click');ui.geoSuccess({coords:{latitude:6.95,longitude:126.2}});
-  assert.equal(ui.get('selection-label').textContent,'6.950000, 126.200000');assert.equal(ui.get('selection-postcode').textContent,'Postal code unavailable');
+  assert.equal(ui.get('selection-label').textContent,'Selected point');assert.equal(ui.get('selection-postcode').hidden,true);
 });
 
 test('unavailable environmental datasets expose disabled controls without adding fabricated overlays', async () => {
@@ -285,7 +285,7 @@ test('real map pins one initial factor, keeps outlines above it, switches legend
   assert.equal([...ui.map.active].find(layer=>layer.kind==='image').options.opacity,.3);
   ui.get('boundary-visible').checked=false;ui.get('boundary-visible').emit('change');
   assert.equal([...ui.map.active].filter(layer=>layer.kind==='boundary').length,0);
-  ui.select();await settled();assert.equal(ui.get('city-status').textContent,'Inside Mati City');
+  ui.select();await settled();assert.equal(ui.get('selection-coverage').textContent,'Inside Mati City');
   ui.get('marker-visible').checked=false;ui.get('marker-visible').emit('change');
   assert.equal([...ui.map.active].filter(layer=>layer.kind==='marker').length,0);
   texture.checked=false;texture.emit('change');assert.equal(ui.get('map-legend').hidden,true);
@@ -301,25 +301,32 @@ test('real city validation rejects stale locations and outside points cannot req
   await settled();ui.select();ui.select('7','126.3');
   first.resolve(ok(validLocation));await settled();assert.equal(ui.get('load-profile').disabled,true);
   second.resolve({ok:false,json:async()=>({error:'outside_city',message:'Outside verified city'})});await settled();
-  assert.equal(ui.get('city-status').textContent,'Outside Mati City');
+  assert.equal(ui.get('selection-coverage').textContent,'Outside Mati City');
+  assert.equal(ui.get('selection-label').textContent,'Choose a point inside Mati City');
+  assert.equal(ui.get('back-to-mati').hidden,false);
   await ui.get('location-card-open').emit('click');assert.equal(profiles,0);assert.equal(ui.get('load-results').disabled,true);
+  ui.get('boundary-visible').checked=false;ui.get('boundary-visible').emit('change');ui.map.fitted=null;
+  ui.get('back-to-mati').emit('click');
+  assert.equal(ui.get('location-card').hidden,true);
+  assert.equal(ui.map.fitted,'actual-boundary-bounds');
+  assert.equal(ui.get('boundary-visible').checked,true);
+  assert.equal(ui.storage.size,0);
 });
 
-test('real profile and recommendation status pin environmental release and absence of criteria; provider changes invalidate pending results', async () => {
+test('changing providers aborts a pending real land conditions request', async () => {
   const old=deferred();const requests=[];
   const data={...response(),values_simulated:false,results_simulated:false,configuration_state:'model_configuration_pending',versions:{release:realLayers.release_id,criteria:null},crops:[{id:'cacao',name:'Cacao',scientific_name:'Theobroma cacao',criteria_status:null,explanation:'Trained model unavailable',comparisons:[]}]};
   const ui=workspace(async (url,options) => {
     if(url==='/api/layers')return ok(realLayers);if(url.startsWith('/api/boundary'))return ok(boundaryResponse);if(url==='/api/location')return ok(validLocation);
-    requests.push(JSON.parse(options.body));return url==='/api/environment' ? ok(data) : old.promise;
+    requests.push({payload:JSON.parse(options.body),signal:options.signal});return old.promise;
   },true,true);
-  await settled();ui.select();await settled();await ui.get('load-profile').emit('click');
-  assert.equal(ui.get('profile-kind').textContent,'Real raster values');
-  const pending=ui.get('load-results').emit('click');
-  assert.equal(requests[1].release_id,realLayers.release_id);assert.equal(requests[1].criteria_version,null);assert.equal(requests[1].provider,'draft');
+  await settled();ui.select();await settled();const pending=ui.get('location-card-open').emit('click');
+  assert.equal(requests[0].payload.release_id,realLayers.release_id);assert.equal(requests[0].payload.provider,'draft');
   ui.get('assessment-provider').value='mock';ui.get('assessment-provider').emit('change');
   old.resolve(ok(data));await pending;
   assert.equal(ui.get('profile-content').innerHTML,'');assert.equal(ui.get('results-content').innerHTML,'');
-  assert.match(ui.get('provider-note').textContent,/both values and predictions are simulated/);
+  assert.equal(requests[0].signal.aborted,true);
+  assert.equal(ui.get('provider-note').hidden,true);
   assert.equal(ui.get('mock-tools').hidden,false);
 });
 
@@ -335,7 +342,9 @@ test('temporary mock model is visibly simulated, pins its version, and clears wh
     requests.push(JSON.parse(options.body));return ok(data);
   },true,true);
   await settled();ui.get('assessment-provider').value='mock';ui.get('assessment-provider').emit('change');
-  ui.select();await settled();await ui.get('location-card-recommend').emit('click');
+  ui.select();await settled();await ui.get('location-card-open').emit('click');
+  assert.equal(ui.get('load-results').textContent,'Compare demo crops');
+  await ui.get('load-results').emit('click');
   assert.equal(requests[1].provider,'mock');
   assert.equal(requests[1].mock_model_version,'mock-v1<test>');
   assert.equal(requests[1].criteria_version,'fictional-only');
@@ -363,27 +372,41 @@ test('trained demo warning states synthetic-only training instead of claiming an
   assert.doesNotMatch(ui.get('.results-warning').textContent,/placeholder is not trained/);
 });
 
-test('real provisional results pin their bundle and show rules, model output and unavailable crops without simulation claims', async () => {
+test('real provisional profiles show readable land conditions and enable recommendations from the profile', async () => {
   const requests=[];
-  const data={...response(),values_simulated:false,results_simulated:false,provisional:true,
-    warning:'Real data. Unvalidated provisional requirements.',versions:{release:realLayers.release_id,criteria:'user-provisional',model_bundle:'provisional-v1'},
-    crops:[{id:'ube',name:'Ube',scientific_name:'Dioscorea alata',criteria_status:'meets_all',explanation:'Rule agreement only',
-      model:{available:true,prediction:'meets_all',algorithm:'random_forest'},comparisons:[{label:'Slope',value:0,unit:'percent',state:'match',requirement:'0 to 15',missing_reason:null}]},
-      {id:'robusta',name:'Robusta',scientific_name:'Coffea canephora',criteria_status:'fails_one_or_more',explanation:'No passing class',model:{available:false},comparisons:[]}],recommended_crop_ids:['ube']};
+  const data={...response(),values_simulated:false,results_simulated:false,provisional:true,recommendation:{available:true,status:'provisional'},
+    versions:{release:realLayers.release_id,criteria:'provisional-criteria',model_bundle:'provisional-bundle'}};
+  Object.assign(data.factors[0], {value:1837.96,unit:'mm/year',source:'Climate source',period:{start_year:2001,end_year:2020},resolution:{x:.01,y:.01,units:'degrees'}});
+  Object.assign(data.factors[1], {value:27,unit:'degrees Celsius'});
+  Object.assign(data.factors[5], {value:'Clay loam',unit:'category'});
   const ui=workspace(async (url,options) => {
     if(url==='/api/layers')return ok(realLayers);if(url.startsWith('/api/boundary'))return ok(boundaryResponse);if(url==='/api/location')return ok(validLocation);
-    requests.push(JSON.parse(options.body));return ok(data);
+    requests.push({url,payload:JSON.parse(options.body)});
+    if(url==='/api/environment')return ok(data);
+    return ok({...data, warning:'Provisional crop results', recommended_crop_ids:['ube'], crops:[
+      {id:'cacao',name:'Cacao',criteria_status:'meets_all',comparisons:[],model:{available:false}},
+      {id:'robusta',name:'Robusta coffee',criteria_status:'fails_one_or_more',comparisons:[],model:{available:false}},
+      {id:'ube',name:'Ube',criteria_status:'meets_all',comparisons:[{label:'Slope',key:'slope',value:0,unit:'percent',state:'match',requirement:'Up to 15%'}],
+        model:{available:true,algorithm:'random_forest',prediction:'meets_all',predicted_class_probability:.83,probabilities:{meets_all:.83}}}
+    ]});
   },true,true);
-  await settled();ui.select();await settled();await ui.get('location-card-recommend').emit('click');
-  assert.equal(requests[1].model_bundle_version,'provisional-v1');
-  assert.equal(requests[1].criteria_version,'user-provisional');
-  const html=ui.get('results-content').innerHTML;
-  assert.match(html,/Provisional matches: Ube/);
-  assert.match(html,/Selected random_forest/);
-  assert.match(html,/Model unavailable/);
-  assert.match(html,/Value: 0 percent/);
-  assert.doesNotMatch(html,/Demonstration matches|Simulated predictions|Trained model unavailable/);
-  assert.match(ui.get('.results-warning').textContent,/Unvalidated provisional/);
+  await settled();ui.select();await settled();await ui.get('location-card-open').emit('click');
+  assert.match(ui.get('provider-note').textContent,/provisional requirements/);
+  assert.equal(ui.get('load-results').hidden,false);
+  assert.equal(ui.get('load-results').textContent,'Recommend crops');
+  assert.deepEqual(requests.map(request=>request.url),['/api/environment']);
+  const html=ui.get('profile-content').innerHTML;
+  for(const value of ['1,838 mm/year','27.0 °C','Clay loam','Data source','Climate source','2001–2020','0.01 × 0.01 degrees'])assert.ok(html.includes(value),value);
+  await ui.get('load-results').emit('click');
+  assert.deepEqual(requests[1].payload,{latitude:6.955,longitude:126.216,scenario:'multiple',model_bundle_version:'provisional-bundle',provider:'draft',release_id:realLayers.release_id,criteria_version:'provisional-criteria'});
+  assert.equal(ui.get('recommendations-modal').open,true);
+  const results=ui.get('results-content').innerHTML;
+  assert.match(results,/Provisional recommendations: Ube/);
+  assert.match(results,/Cacao/);
+  assert.match(results,/Robusta coffee/);
+  assert.match(results,/Provisional requirement: Up to 15%/);
+  assert.match(results,/Model confidence in predicted rule label: 83\.00%/);
+  assert.match(results,/model-evaluation\?bundle=provisional-bundle/);
 });
 
 test('legend starts enabled, can be hidden independently, and stays hidden across overlay changes', async () => {
@@ -413,40 +436,58 @@ function modelPendingResponse() {
   return {...response(),values_simulated:false,results_simulated:false,configuration_state:'model_configuration_pending',versions:{release:realLayers.release_id,criteria:null},crops:[{id:'cacao',name:'Cacao',scientific_name:'Theobroma cacao',criteria_status:null,explanation:'A validated trained model is required.',comparisons:[]}]};
 }
 
-test('card Recommend Crops loads profile then pinned model status directly and reuses existing results', async () => {
-  const requests=[];
-  const ui=workspace(async (url,options) => {
+test('profiles without a recommendation provider keep land conditions available and the pending message', async () => {
+  const calls=[];
+  const ui=workspace(async url => {
     if(url==='/api/layers')return ok(realLayers);if(url.startsWith('/api/boundary'))return ok(boundaryResponse);if(url==='/api/location')return ok(validLocation);
-    requests.push({url,payload:JSON.parse(options.body)});return ok(modelPendingResponse());
+    calls.push(url);return ok(modelPendingResponse());
   },true,true);
-  await settled();assert.equal(ui.get('location-card-recommend').disabled,true);
-  ui.select();await settled();assert.equal(ui.get('location-card-recommend').disabled,false);
-  await ui.get('location-card-recommend').emit('click');
-  assert.deepEqual(requests.map(r=>r.url),['/api/environment','/api/assess']);
-  assert.equal(requests[1].payload.release_id,realLayers.release_id);
-  assert.equal(requests[1].payload.criteria_version,null);
-  assert.equal(ui.get('recommendations-modal').open,true);
-  assert.equal(ui.get('profile-modal').open,false);
-  assert.match(ui.get('results-content').innerHTML,/Trained model unavailable/);
-  assert.doesNotMatch(ui.get('results-content').innerHTML,/Passing draft checks|Meets All Adopted Criteria/);
-  await ui.get('location-card-recommend').emit('click');assert.equal(requests.length,2);
+  await settled();ui.select();await settled();await ui.get('location-card-open').emit('click');
+  assert.equal(ui.get('provider-note').textContent,'Land conditions are available. Crop recommendations aren’t ready yet.');
+  assert.equal(ui.get('load-results').hidden,true);
+  await ui.get('load-results').emit('click');
+  assert.deepEqual(calls,['/api/environment']);
 });
 
-test('card recommendation rejects duplicate clicks and does not continue a stale profile into assessment', async () => {
+test('validated comparison pins the profile and lists every matching crop alongside the other results', async () => {
+  const requests=[];
+  const data={...modelPendingResponse(),recommendation:{available:true,status:'validated'},versions:{release:realLayers.release_id,criteria:'test-approved',model_bundle:'test-bundle'},
+    crops:[['Cacao','meets_all'],['Robusta coffee','fails_one_or_more'],['Ube','meets_all']].map(([name,criteria_status])=>({name,criteria_status,comparisons:[{label:'Slope',value:12,key:'slope',unit:'percent',requirement:'Up to 15%',state:'match'}]}))};
+  const ui=workspace(async (url,options) => {
+    if(url==='/api/layers')return ok(realLayers);if(url.startsWith('/api/boundary'))return ok(boundaryResponse);if(url==='/api/location')return ok(validLocation);
+    requests.push({url,payload:JSON.parse(options.body)});return ok(data);
+  },true,true);
+  await settled();ui.select();await settled();await ui.get('location-card-open').emit('click');
+  assert.equal(ui.get('load-results').hidden,false);
+  await ui.get('load-results').emit('click');
+  assert.deepEqual(requests.map(r=>r.url),['/api/environment','/api/assess']);
+  assert.equal(requests[1].payload.release_id,realLayers.release_id);
+  assert.equal(requests[1].payload.criteria_version,'test-approved');
+  assert.equal(requests[1].payload.model_bundle_version,'test-bundle');
+  assert.equal(ui.get('recommendations-modal').open,true);
+  assert.equal(ui.get('profile-modal').open,false);
+  assert.match(ui.get('results-content').innerHTML,/Crops that meet the criteria: Cacao, Ube/);
+  assert.match(ui.get('results-content').innerHTML,/Robusta coffee/);
+  assert.match(ui.get('results-content').innerHTML,/See why/);
+  assert.match(ui.get('results-content').innerHTML,/Adopted requirement: Up to 15%/);
+  await ui.get('load-results').emit('click');assert.equal(requests.length,2);
+});
+
+test('land conditions rejects duplicate clicks and discards a stale profile after moving the point', async () => {
   const old=deferred();let profiles=0,assessments=0;
   const ui=workspace(async url => {
     if(url==='/api/layers')return ok(realLayers);if(url.startsWith('/api/boundary'))return ok(boundaryResponse);if(url==='/api/location')return ok(validLocation);
     if(url==='/api/environment'){profiles++;return old.promise;}assessments++;return ok(modelPendingResponse());
   },true,true);
   await settled();ui.select();await settled();
-  const pending=ui.get('location-card-recommend').emit('click');
-  assert.equal(ui.get('location-card-recommend').disabled,true);
-  await ui.get('location-card-recommend').emit('click');assert.equal(profiles,1);
+  const pending=ui.get('location-card-open').emit('click');
+  assert.equal(ui.get('location-card-open').disabled,true);
+  await ui.get('location-card-open').emit('click');assert.equal(profiles,1);
   ui.select('7','126.3');await settled();old.resolve(ok(modelPendingResponse()));await pending;
   assert.equal(assessments,0);assert.equal(ui.get('results-content').innerHTML,'');
 });
 
-test('card recommendation stops after profile failure and remains disabled for outside points', async () => {
+test('a failed profile can be retried and outside points cannot load land conditions', async () => {
   let outside=false,assessments=0;
   const ui=workspace(async url => {
     if(url==='/api/layers')return ok(realLayers);if(url.startsWith('/api/boundary'))return ok(boundaryResponse);
@@ -454,11 +495,12 @@ test('card recommendation stops after profile failure and remains disabled for o
     if(url==='/api/environment')return {ok:false,json:async()=>({message:'Profile unavailable'})};
     assessments++;return ok(modelPendingResponse());
   },true,true);
-  await settled();ui.select();await settled();await ui.get('location-card-recommend').emit('click');
+  await settled();ui.select();await settled();await ui.get('location-card-open').emit('click');
   assert.equal(assessments,0);assert.equal(ui.get('assessment-message').textContent,'Profile unavailable');
+  assert.equal(ui.get('load-profile').hidden,false);
   outside=true;ui.select('7','126.3');await settled();
-  assert.equal(ui.get('location-card-recommend').disabled,true);
-  await ui.get('location-card-recommend').emit('click');assert.equal(assessments,0);
+  assert.equal(ui.get('location-card-open').disabled,true);
+  await ui.get('location-card-open').emit('click');assert.equal(assessments,0);
 });
 
 test('independent profile and recommendation dialogs preserve the pinned profile and restore card focus', async () => {
@@ -482,23 +524,22 @@ test('independent profile and recommendation dialogs preserve the pinned profile
   assert.equal(ui.get('location-card-open').attributes['aria-expanded'],'false');
 });
 
-test('closing a recommendation dialog aborts its profile and prevents late assessment or reopening', async () => {
-  const pending=deferred();let signal,assessments=0;
+test('closing a comparison aborts the request and prevents late results or reopening', async () => {
+  const pending=deferred();let signal;
   const ui=workspace(async (url,options) => {
-    if(url==='/api/environment'){signal=options.signal;return pending.promise;}
-    assessments++;return ok(response());
+    if(url==='/api/environment')return ok(response());
+    signal=options.signal;return pending.promise;
   });
-  ui.select();const loading=ui.get('location-card-recommend').emit('click');
+  ui.select();await ui.get('location-card-open').emit('click');const loading=ui.get('load-results').emit('click');
   assert.equal(ui.get('recommendations-modal').open,true);
   assert.equal(ui.get('profile-modal').open,false);
   ui.get('recommendations-close').emit('click');
   assert.equal(signal.aborted,true);
-  assert.equal(ui.get('location-card-recommend').disabled,false);
+  assert.equal(ui.get('location-card-open').disabled,false);
   pending.resolve(ok(response()));await loading;
-  assert.equal(assessments,0);
-  assert.equal(ui.get('profile-content').innerHTML,'');
+  assert.equal(ui.get('results-content').innerHTML,'');
   assert.equal(ui.get('recommendations-modal').open,false);
-  assert.equal(ui.get('location-card-recommend').focused,true);
+  assert.equal(ui.get('location-card-open').focused,true);
 });
 
 test('GPS card uses the verified location label and actual coordinates, retaining reported accuracy', async () => {
@@ -516,7 +557,8 @@ test('GPS card uses the verified location label and actual coordinates, retainin
   assert.match(ui.get('selection-hint').textContent,/6\.95000.*126\.20000/);
   assert.equal(ui.get('selection-accuracy').hidden,false);
   assert.match(ui.get('selection-accuracy').textContent,/12 m/);
-  assert.equal(ui.get('selection-postcode').textContent,'Postal code unavailable');
+  assert.equal(ui.get('selection-postcode').hidden,true);
+  assert.equal(ui.get('location-details').open,false);
   assert.equal(JSON.parse([...ui.storage.values()][0]).selected.name,validLocation.location.label);
 });
 
@@ -681,7 +723,7 @@ test('search-bar decimal coordinates select and center locally, retaining signs,
     assert.equal(point.latitude,latitude);assert.equal(point.longitude,longitude);
     assert.equal(ui.map.center[0],latitude);assert.equal(ui.map.center[1],longitude);assert.equal(ui.map.zoom,15);
     assert.equal(ui.get('location-card').hidden,false);assert.equal(ui.get('search-results').hidden,true);
-    assert.equal(ui.get('selection-postcode').textContent,'Postal code unavailable');
+    assert.equal(ui.get('selection-postcode').hidden,true);
   }
   assert.equal(calls,0);
 });

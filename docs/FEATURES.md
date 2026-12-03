@@ -1,5 +1,17 @@
 # Feature register — app/design 0.3.0
 
+## 2026-12-04 — Map control order and profile recommendations
+
+Use my location sits below zoom. On phones, Map layers sits above Find areas by condition and Soil uses the same two-column factor layout as Climate and Terrain. Once land conditions load, the panel offers Recommend crops for available real results. The current bundle displays provisional results, with factor explanations, available model probabilities and a link to evaluation. Unavailable providers keep the pending message. Simulated comparisons remain available through the Demo area.
+
+## 2026-12-04 — Land conditions first
+
+The map fits the registered Mati boundary on load. Map tools and location permission have visible labels. The selected card shows the verified barangay, coverage and View land conditions, with coordinates and any supplied postal code under Location details. Outside points get a Back to Mati City action. Land conditions keep the three factor groups, readable values and Data source disclosures, with a bottom sheet on phones. Advanced filters contain custom ranges. The Demo area provides simulated comparisons, and Compare crops for real assessments requires explicit validated-model availability.
+
+## 2026-12-03 - Model probability and visible evaluation reports
+
+Provisional result cards now show model confidence in the predicted rule label and the probability of Meets All, explicitly uncalibrated and distinct from crop success/accuracy. Missing inputs/models have no percentage. Added Model evaluation & reports under Criteria & Sources and result links, with all five metric charts, all three fitted Ube confusion matrices, class availability and honest Cacao/Robusta N/A figures. Added verified CSV/JSON/PNG/HTML/ZIP downloads from a separate derived report folder. No retraining or source/model/label change occurred. See [calculations and files](MODEL_PROBABILITIES_AND_REPORTS.md).
+
 ## 2026-12-02 - Right-click coordinate copying
 
 Right-clicking the Leaflet map opens a coordinate popup with separate latitude/longitude labels and a Copy coordinates button. Clicking copies a six-decimal latitude, longitude pair, with success feedback or selectable manual-copy text if clipboard access fails. This inspection action does not replace the selected assessment point, request environmental values or save a location. Existing search can accept the copied pair.

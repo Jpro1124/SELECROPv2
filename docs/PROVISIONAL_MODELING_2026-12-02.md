@@ -1,5 +1,7 @@
 # Current requirements on real Mati data — provisional analysis
 
+**Report/UI extension (2026-12-03):** [Model probabilities and report downloads](MODEL_PROBABILITIES_AND_REPORTS.md) documents the new uncalibrated prediction percentages, all five metric PNGs, three Ube confusion figures and ZIP/HTML report. Open Criteria & Sources → Model evaluation & reports. These are derived from the existing sealed results below; no model, labels or scores were changed.
+
 The current user-supplied requirements are now used for **provisional real-data screening and rule-agreement modeling**. They have not been professionally reviewed or agriculturally validated. No threshold was changed to create favorable labels. This explicit provisional path is separate from both synthetic mocks and the existing reviewed-criteria training gate. Production remains blocked.
 
 ## Files and current local configuration
