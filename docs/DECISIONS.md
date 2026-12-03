@@ -1,5 +1,9 @@
 # Decisions
 
+## 2026-12-04 — Label crop actions by result status
+
+Use Recommend Crops for the validated response and Compare Provisional Crops for the existing provisional bundle. Keep the existing availability checks and demo path. The visible Map layers, Find areas by condition, and Use my location controls fit at the checked phone widths.
+
 ## 2026-12-04 — Pin the provisional Render bundle
 
 Render draft mode verifies the deployment bundle on application startup and uses its hash on assessment requests. Bundle selection comes from repository configuration and can be reconstructed on a fresh instance. The deployment copy uses repository-relative paths in source metadata and preserves the fitted model and evaluation. Local selection continues through the existing CLI and registry.

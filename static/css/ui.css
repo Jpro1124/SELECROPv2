@@ -38,8 +38,14 @@ main:not(.map-main){animation:page-arrive .45s var(--ease) both}.page-heading h1
 .sidebar .nav-link.active { color: var(--green-dark); }
 .mobile-bar .icon-button { width: auto; min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; gap: 8px; padding-inline: 12px; }
 
+body[data-page="home"] .hero {
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
+  background: #faf7ee;
+}
 body[data-page="home"] .hero-copy { align-self: center; padding: clamp(24px, 4vw, 56px); }
-.hero-copy h1 { font-size: clamp(2rem, 4vw, 3.35rem); max-width: 14ch; line-height: 1.1; margin: 0 0 16px; }
+.hero-media { position: relative; min-width: 0; }
+.hero-media img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 69% 54%; }
+.hero-copy h1 { font-size: clamp(2rem, 4vw, 3.35rem); max-width: 19ch; line-height: 1.1; margin: 0 0 16px; text-wrap: balance; }
 .hero-copy p { max-width: 44ch; font-size: 1rem; line-height: 1.6; color: var(--ink); }
 .hero-copy .hero-note { font-size: .875rem; color: var(--green-dark); }
 .hero-copy .home-availability { margin: 18px 0 0; padding-left: 12px; border-left: 3px solid var(--green); font-size: .875rem; }
@@ -55,6 +61,10 @@ body[data-page="home"] .hero-copy { align-self: center; padding: clamp(24px, 4vw
 .section-links { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 0 0 18px; }
 .section-links a:not(.btn) { display: inline-block; padding-block: 7px; font-weight: 600; }
 .crop-requirements { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 20px; }
+.crop-requirements .table { margin-bottom: 0; font-size: .875rem; }
+.crop-requirements .table thead th { color: var(--green-dark); font-size: .8125rem; }
+.crop-requirements .table tbody th { width: 31%; color: var(--ink); vertical-align: top; background: var(--paper); }
+.crop-requirements .table tbody td { vertical-align: top; }
 .crop-requirements, #crop-requirements, #environmental-data { scroll-margin: 68px; }
 .source-grid, .technical-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; }
 .source-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; background: var(--paper); }
@@ -65,7 +75,18 @@ body[data-page="home"] .hero-copy { align-self: center; padding: clamp(24px, 4vw
 
 @media (max-width: 650px) {
   .sidebar.open { overflow-y: auto; overscroll-behavior: contain; }
-  body[data-page="home"] .hero { min-height: 0; }
-  body[data-page="home"] .hero-art { min-height: 150px; }
+  body[data-page="home"] .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .hero-media { aspect-ratio: 4 / 3; }
+  .crop-requirements .table th, .crop-requirements .table td { padding: 8px; }
+  .crop-requirements .table td:nth-child(3) { min-width: 8ch; overflow-wrap: normal; }
+  .crop-requirements .table-responsive { outline-offset: 1px; }
   .content-panel summary { padding-block: 7px; }
+}
+
+@media (max-width: 360px) {
+  .crop-requirements .table { table-layout: fixed; }
+  .crop-requirements .table th, .crop-requirements .table td { padding: 6px; }
+  .crop-requirements .table th:first-child { width: 31%; }
+  .crop-requirements .table th:nth-child(3) { width: 25%; }
+  .crop-requirements .table td:nth-child(3) { min-width: 0; overflow-wrap: anywhere; }
 }

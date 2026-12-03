@@ -50,7 +50,8 @@
     $('clear-selection').disabled = !selected;
     $('load-results').hidden = !comparisonReady(profile);
     $('load-results').disabled = !comparisonReady(profile) || busy;
-    $('load-results').textContent = profile?.results_simulated ? 'Compare demo crops' : 'Compare crops';
+    $('load-results').textContent = profile?.results_simulated ? 'Compare demo crops'
+      : profile?.provisional ? 'Compare Provisional Crops' : 'Recommend Crops';
     $('load-profile').hidden = Boolean(profile) || busy || activeModal !== 'profile';
     $('recommendations-retry').hidden = Boolean(results);
     $('recommendations-retry').disabled = !selected || busy || (realGIS && cityState !== 'inside');

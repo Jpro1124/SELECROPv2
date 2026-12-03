@@ -398,7 +398,7 @@ test('real provisional profiles show readable land conditions and enable recomme
   await settled();ui.select();await settled();await ui.get('location-card-open').emit('click');
   assert.match(ui.get('provider-note').textContent,/provisional requirements/);
   assert.equal(ui.get('load-results').hidden,false);
-  assert.equal(ui.get('load-results').textContent,'Compare crops');
+  assert.equal(ui.get('load-results').textContent,'Compare Provisional Crops');
   assert.deepEqual(requests.map(request=>request.url),['/api/environment']);
   const html=ui.get('profile-content').innerHTML;
   for(const value of ['1,838 mm/year','27.0 °C','Clay loam','Data source','Climate source','2001–2020','0.01° × 0.01°'])assert.ok(html.includes(value),value);
@@ -483,6 +483,7 @@ test('validated comparison pins the profile and lists every matching crop alongs
   },true,true);
   await settled();ui.select();await settled();await ui.get('location-card-open').emit('click');
   assert.equal(ui.get('load-results').hidden,false);
+  assert.equal(ui.get('load-results').textContent,'Recommend Crops');
   await ui.get('load-results').emit('click');
   assert.deepEqual(requests.map(r=>r.url),['/api/environment','/api/assess']);
   assert.equal(requests[1].payload.release_id,realLayers.release_id);

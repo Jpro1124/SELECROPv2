@@ -1,5 +1,9 @@
 # Feature register — app/design 0.3.0
 
+## 2026-12-04 — Cacao farm homepage and assessment actions
+
+Home uses the supplied cacao farm photo in a responsive WebP hero. View Land Conditions opens the selected point’s profile. The footer shows Recommend Crops for validated results, Compare Provisional Crops for the draft comparison, or a short availability message. Help uses the same labels.
+
 ## 2026-12-04 — Provisional crop comparison for the Render demo
 
 The draft deployment loads a bundled Ube Random Forest so **Compare crops** can open the three crop checks from land conditions. The matching evaluation report and downloads are included. Cacao and Robusta coffee retain their model-unavailable status.

@@ -1,5 +1,9 @@
 # Design system 0.3.0
 
+## 2026-12-04 — Responsive photo and crop tables
+
+The homepage pairs warm off-white copy with the cacao photo on desktop and stacks them on phones. The photo frame keeps both foreground pods visible. At narrow widths the profile footer stacks its message and action, and the crop tables use compact column widths and padding.
+
 ## 2026-12-04 — Shared comparison workflow on Render
 
 The assessment uses the existing API availability field for the Compare crops action on both hosts. The deployed report links and comparison requests use the bundle ID from the assessment profile.

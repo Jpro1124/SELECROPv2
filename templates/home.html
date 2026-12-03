@@ -3,14 +3,17 @@
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-copy">
     <h1 id="hero-title">Check land conditions in Mati City</h1>
-    <p>Select a point on the map to see its climate, terrain, and soil. SELECROP focuses on cacao, Robusta coffee, and ube.</p>
+    <p>Select a location to see its climate, terrain, and soil. SELECROP focuses on cacao, Robusta coffee, and ube.</p>
     <a class="btn btn-primary" href="{{ url_for('pages.assess') }}">Start Assessment <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#arrow"></use></svg></a>
     <small class="hero-note">No account needed</small>
     <p class="home-availability">{% if provisional_available %}Land conditions and provisional crop comparisons are available. Agricultural review is pending.{% elif environment_release %}Land conditions are available. Crop recommendations aren’t ready yet.{% else %}Land conditions are currently unavailable.{% endif %}</p>
   </div>
-  <div class="hero-art" aria-hidden="true">
-    <svg viewBox="0 0 540 430" class="landscape"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#e9edd7"/><stop offset="1" stop-color="#f8f6e7"/></linearGradient><linearGradient id="land" x2="1" y2="1"><stop stop-color="#557650"/><stop offset="1" stop-color="#254f3c"/></linearGradient></defs><rect width="540" height="430" fill="url(#sky)"/><circle cx="370" cy="90" r="43" fill="#e7ca7a"/><path d="M0 242Q90 110 216 212T540 173V430H0" fill="#b7c5a0"/><path d="M0 278Q170 165 304 265T540 211V430H0" fill="#809b70"/><path d="M0 325Q100 225 249 302T540 285V430H0" fill="url(#land)"/><g fill="none" stroke="#b2bf80" stroke-width="2" opacity=".55"><path d="M-10 351q150-112 320 0t240-8M-10 378q150-112 320 0t240-8M-10 405q150-112 320 0t240-8M-10 432q150-112 320 0t240-8"/></g><g stroke="#24543c" stroke-width="5" fill="#426945"><path d="M400 305V200"/><path d="M400 267q-60-4-48-53 49 0 48 53M400 242q49 0 48-42-42 0-48 42M400 213q-30-23 0-55 30 32 0 55"/></g><path d="M104 281v-33l26-21 27 21v33" fill="#e7dab3"/><path d="m94 249 36-30 37 30" fill="none" stroke="#715740" stroke-width="7"/><path d="M122 281v-22h16v22" fill="#715740"/></svg>
-    <span class="illustration-note">Illustration</span>
+  <div class="hero-media">
+    <img src="{{ url_for('static', filename='images/cacao-farm.webp') }}"
+         srcset="{{ url_for('static', filename='images/cacao-farm-768.webp') }} 768w, {{ url_for('static', filename='images/cacao-farm.webp') }} 1536w"
+         sizes="(max-width: 650px) calc(100vw - 40px), (max-width: 1120px) calc((100vw - 270px) * 0.53), (max-width: 1854px) calc((100vw - 330px) * 0.53), 810px"
+         width="1536" height="1024" fetchpriority="high"
+         alt="Cacao pods growing along a shaded farm path.">
   </div>
 </section>
 <section class="crop-section" aria-labelledby="crops-title">
@@ -29,8 +32,8 @@
   <h2 id="home-guide">How an assessment works</h2>
   <ol class="help-list">
     <li>Search for your barangay or tap a point inside Mati City.</li>
-    <li>Select <strong>View land conditions</strong> to see climate, terrain, and soil.</li>
-    {% if provisional_available %}<li>Select <strong>Compare crops</strong> and open <strong>See why</strong> to review the provisional results.</li>{% endif %}
+    <li>Select <strong>View Land Conditions</strong> to see climate, terrain, and soil.</li>
+    {% if provisional_available %}<li>Select <strong>Compare Provisional Crops</strong> and open <strong>See why</strong> to review the provisional results.</li>{% endif %}
   </ol>
   <a class="text-link" href="{{ url_for('pages.help_page') }}">Get assessment help</a>
 </section>

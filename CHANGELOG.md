@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-04 — Cacao farm hero and assessment labels
+
+- Added responsive WebP versions of the supplied cacao photo and refreshed the homepage hero.
+- Aligned assessment and Help labels and improved narrow-screen profile and crop table layouts.
+
 ## 2026-12-04 — Enable provisional comparison on Render
 
 - Added a pinned deployment copy of the Ube Random Forest and its evaluation report so fresh Render demo instances can serve crop comparisons.

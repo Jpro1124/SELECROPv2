@@ -33,18 +33,21 @@
       <div class="land-location-summary"><p class="eyebrow">SELECTED LOCATION</p><strong id="selection-label">Selected location</strong><span id="selection-coverage" class="location-coverage" role="status" aria-live="polite">Checking city coverage…</span>
         <details id="location-details" class="location-details"><summary>Location details</summary><span id="selection-place" hidden></span><span id="selection-hint" class="place-coordinates"></span><span id="selection-postcode" class="place-postcode" hidden></span><span id="selection-accuracy" class="place-accuracy" hidden></span></details>
       </div>
-      <div class="location-card-actions"><button id="location-card-open" class="btn btn-primary" type="button" aria-controls="profile-modal" aria-haspopup="dialog" aria-expanded="false" disabled>View land conditions</button><button id="back-to-mati" class="btn btn-primary" type="button" hidden>Back to Mati City</button></div>
+      <div class="location-card-actions"><button id="location-card-open" class="btn btn-primary" type="button" aria-controls="profile-modal" aria-haspopup="dialog" aria-expanded="false" disabled>View Land Conditions</button><button id="back-to-mati" class="btn btn-primary" type="button" hidden>Back to Mati City</button></div>
     </section>
   </div>
   <dialog id="profile-modal" class="assessment-modal" aria-labelledby="profile-modal-title">
     <div class="modal-body">
       <header class="assessment-modal-header"><div><p class="eyebrow">YOUR SELECTED LOCATION</p><h2 id="profile-modal-title">Land conditions</h2></div><button id="profile-close" class="close-button" type="button" aria-label="Close land conditions" autofocus><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#close"></use></svg></button></header>
       <p class="selected-context"></p>
-      <p id="provider-note" class="modal-note" hidden></p>
       <p id="profile-message" class="message" role="status" aria-live="polite" hidden></p>
       <div id="profile-content"></div>
     </div>
-    <div class="action-row profile-actions"><button class="btn btn-outline" id="load-profile" type="button" hidden disabled>Retry land conditions</button><button class="btn btn-primary" id="load-results" type="button" aria-controls="recommendations-modal" aria-haspopup="dialog" aria-expanded="false" hidden disabled>Compare crops</button></div>
+    <div class="action-row profile-actions">
+      <p id="provider-note" class="modal-note" role="status" hidden></p>
+      <button class="btn btn-outline" id="load-profile" type="button" hidden disabled>Retry land conditions</button>
+      <button class="btn btn-primary" id="load-results" type="button" aria-controls="recommendations-modal" aria-haspopup="dialog" aria-expanded="false" hidden disabled>Recommend Crops</button>
+    </div>
   </dialog>
   <dialog id="recommendations-modal" class="assessment-modal" aria-labelledby="recommendations-modal-title">
     <div class="modal-body">
@@ -53,7 +56,7 @@
       <p class="results-warning" hidden></p>
       <p id="recommendations-message" class="message" role="status" aria-live="polite" hidden></p>
       <div id="results-content"></div>
-      <div class="action-row"><button class="btn btn-outline" id="view-profile" type="button">View land conditions</button><button class="btn btn-primary" id="recommendations-retry" type="button">Retry comparison</button></div>
+      <div class="action-row"><button class="btn btn-outline" id="view-profile" type="button">View Land Conditions</button><button class="btn btn-primary" id="recommendations-retry" type="button">Retry comparison</button></div>
     </div>
   </dialog>
   <div class="map-location-controls"><div id="map-zoom-controls"></div><button id="my-location" class="map-tool my-location labeled-map-tool" aria-label="Use my location" title="Use my location"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#target"></use></svg><span>Use my location</span></button></div>

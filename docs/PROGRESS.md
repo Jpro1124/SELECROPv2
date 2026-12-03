@@ -1,5 +1,9 @@
 # Progress — 2026-10-08
 
+## 2026-12-04 — Homepage photo and assessment refresh
+
+Integrated the supplied cacao photo, updated assessment and Help labels, and refined crop table layout. Verified the updated pages in Chrome and confirmed that Start Assessment reaches the map.
+
 ## 2026-12-04 — Render bundle prepared
 
 The workspace includes the deployable provisional bundle, pinned dependencies, evaluation report, and startup wiring. A fresh database using the Render startup path serves the provisional comparison and report. The live release is pending review and publication.
