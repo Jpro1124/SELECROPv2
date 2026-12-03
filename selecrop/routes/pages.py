@@ -1,15 +1,44 @@
 """Pages HTTP endpoints; public URL contracts are preserved."""
 from flask import Blueprint, current_app, render_template, send_from_directory, send_file, request
+from math import isfinite
 from ..config import PROJECT_ROOT
+from ..constants import CROPS
 from . import collection
 from ..errors import AssessmentError
 
 bp = Blueprint("pages", __name__)
 
 
+@bp.app_template_filter("land_unit")
+def land_unit(unit):
+    return {"degrees Celsius": "°C", "metres above sea level": "m above sea level",
+            "percent": "%", "categorical code": "Category"}.get(unit, unit)
+
+
+@bp.app_template_filter("grid_resolution")
+def grid_resolution(resolution):
+    if not isinstance(resolution, dict):
+        return ""
+    x, y = resolution.get("x"), resolution.get("y")
+    if not all(type(value) in (int, float) and isfinite(value) for value in (x, y)):
+        return ""
+    unit = resolution.get("unit") or resolution.get("units") or ""
+    suffix = {"degrees": "°", "metres": " m", "meters": " m"}.get(unit, f" {unit}" if unit else "")
+    return f"{x:.9g}{suffix} × {y:.9g}{suffix}"
+
+
 @bp.get("/")
 def home():
-    return render_template("home.html", active="home", title="Home")
+    registry = current_app.extensions["registry"]
+    provisional_available = False
+    if current_app.config["ASSESSMENT_MODE"] == "draft" and registry.active():
+        try:
+            bundle = current_app.extensions["recommendations"].provisional_models()
+            provisional_available = bool(bundle and bundle.pipelines)
+        except AssessmentError:
+            current_app.logger.warning("Provisional comparison is unavailable on the homepage.")
+    return render_template("home.html", active="home", title="Home", crops=CROPS,
+                           provisional_available=provisional_available)
 
 
 @bp.get("/assess")
@@ -19,9 +48,19 @@ def assess():
 
 @bp.get("/criteria")
 def criteria():
-    data = (current_app.extensions["recommendations"].criteria_reference() if current_app.config["ASSESSMENT_MODE"] == "draft"
-            else current_app.extensions["registry"].criteria())
-    return render_template("criteria.html", active="criteria", title="Criteria & Sources", collection=collection(), criteria=data)
+    layers = collection()
+    criteria_unavailable = False
+    try:
+        data = (current_app.extensions["recommendations"].criteria_reference() if current_app.config["ASSESSMENT_MODE"] == "draft"
+                else current_app.extensions["registry"].criteria())
+    except AssessmentError as error:
+        if error.code != "provisional_configuration_error":
+            raise
+        data = {"rules": []}
+        criteria_unavailable = True
+    return render_template("criteria.html", active="criteria", title="Criteria & Sources",
+                           collection=layers, criteria=data, criteria_unavailable=criteria_unavailable,
+                           factor_labels={layer["key"]: layer["label"] for layer in layers["layers"]}, crops=CROPS)
 
 
 @bp.get("/help")

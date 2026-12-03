@@ -44,13 +44,13 @@
       <p id="profile-message" class="message" role="status" aria-live="polite" hidden></p>
       <div id="profile-content"></div>
     </div>
-    <div class="action-row profile-actions"><button class="btn btn-outline" id="load-profile" type="button" hidden disabled>Retry land conditions</button><button class="btn btn-primary" id="load-results" type="button" aria-controls="recommendations-modal" aria-haspopup="dialog" aria-expanded="false" hidden disabled>Recommend crops</button></div>
+    <div class="action-row profile-actions"><button class="btn btn-outline" id="load-profile" type="button" hidden disabled>Retry land conditions</button><button class="btn btn-primary" id="load-results" type="button" aria-controls="recommendations-modal" aria-haspopup="dialog" aria-expanded="false" hidden disabled>Compare crops</button></div>
   </dialog>
   <dialog id="recommendations-modal" class="assessment-modal" aria-labelledby="recommendations-modal-title">
     <div class="modal-body">
-      <header class="assessment-modal-header"><div><p class="eyebrow">YOUR SELECTED LOCATION</p><h2 id="recommendations-modal-title">Crop recommendations</h2></div><button id="recommendations-close" class="close-button" type="button" aria-label="Close crop recommendations" autofocus><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#close"></use></svg></button></header>
+      <header class="assessment-modal-header"><div><p class="eyebrow">YOUR SELECTED LOCATION</p><h2 id="recommendations-modal-title">Crop comparison</h2></div><button id="recommendations-close" class="close-button" type="button" aria-label="Close crop comparison" autofocus><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#close"></use></svg></button></header>
       <p class="selected-context"></p>
-      <p class="results-warning">Recommendations require a validated trained model. Draft criteria are references for generating a training dataset.</p>
+      <p class="results-warning" hidden></p>
       <p id="recommendations-message" class="message" role="status" aria-live="polite" hidden></p>
       <div id="results-content"></div>
       <div class="action-row"><button class="btn btn-outline" id="view-profile" type="button">View land conditions</button><button class="btn btn-primary" id="recommendations-retry" type="button">Retry comparison</button></div>

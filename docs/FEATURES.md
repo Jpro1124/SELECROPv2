@@ -1,5 +1,9 @@
 # Feature register — app/design 0.3.0
 
+## 2026-12-04 — Public pages and assessment guidance
+
+Home offers Start Assessment without an account and links each crop to its own requirements section. Assessment uses View land conditions and Compare crops across the public workflow. It displays missing values with a reason and keeps model availability and service errors separate. Criteria & Sources links directly to the active environmental datasets and includes technical metadata in a disclosure. Help opens with the assessment guide and keeps map tools and frequently asked questions in expandable sections.
+
 ## 2026-12-04 — Map control order and profile recommendations
 
 Use my location sits below zoom. On phones, Map layers sits above Find areas by condition and Soil uses the same two-column factor layout as Climate and Terrain. Once land conditions load, the panel offers Recommend crops for available real results. The current bundle displays provisional results, with factor explanations, available model probabilities and a link to evaluation. Unavailable providers keep the pending message. Simulated comparisons remain available through the Demo area.

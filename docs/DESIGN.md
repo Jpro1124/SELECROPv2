@@ -1,5 +1,9 @@
 # Design system 0.3.0
 
+## 2026-12-04 — Shared public layouts and copy
+
+Home uses one headline and one primary action, followed by crop cards and a short walkthrough. The mobile Menu shows its open state and supports Escape and keyboard focus return. Public source cards wrap to fit the viewport. Criteria sections and data sources use named anchors, and the assessment profile keeps the comparison action in the footer of the mobile sheet.
+
 ## 2026-12-04 — Consistent phone controls and a visible profile action
 
 Follow markup order for zoom and GPS. Stack the two upper tools in one right-aligned mobile column and position their panels below the stack. Reset Soil’s desktop row positions at the phone breakpoint so all three groups share the same grid. Keep the profile action in a fixed footer within the dialog and scroll the profile content above it. Recommendation requests use the release and model identifiers from the loaded profile. Provisional and validated responses have distinct labels.

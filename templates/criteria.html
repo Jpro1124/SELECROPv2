@@ -1,9 +1,81 @@
 {% extends 'base.html' %}
 {% block content %}
-{% if provisional_enabled %}<section class="content-panel"><h2>Model evaluation and downloadable figures</h2><p>View accuracy, balanced accuracy, precision, recall, F1-score and confusion matrices for the evaluated classifiers, with the reasons other crops could not be evaluated.</p><a class="btn btn-primary" href="/model-evaluation">Open model evaluation & reports</a></section>{% endif %}
-<div class="page-heading"><div><p class="eyebrow">TRACEABLE ENVIRONMENTAL DATA</p><h1>Criteria & Sources</h1><p class="page-subtitle">Six native grids. Clear provenance. Visible research status.</p></div><span class="status-badge pending">Draft · Awaiting agricultural review</span></div>
-<div class="prototype-note"><span class="note-icon">i</span><p>{% if collection.release_id %}Real environmental assets are registered.{% else %}Environmental collection is unavailable.{% endif %} {% if criteria.status == 'provisional' %}Current user-supplied requirements are used provisionally with real data and available classifiers. Agricultural review is pending. Model scores measure agreement with rule-generated labels, not crop performance.{% else %}Crop recommendations require a validated trained model, which is not yet available.{% endif %} Missing environmental factors make all three crops Insufficient Data.</p></div>
-<section class="content-panel"><h2>{{ 'Current provisional requirements' if criteria.status == 'provisional' else 'Draft criteria for dataset preparation' }}</h2><p>Cacao, Robusta coffee, and ube share six environmental factors. Version: <code>{{ criteria.version or 'In preparation' }}</code>. {% if criteria.status == 'provisional' %}Ranges and categories preserve the supplied requirements. Texture uses exact labels; Heavy clay has no exact source class and is not mapped to another category. A model remains unavailable when its geographic partitions lack both classes.{% else %}Crop criteria are dataset references awaiting review. Importing them alone does not train or activate a model.{% endif %}</p>{% if criteria.rules %}<div class="table-responsive"><table class="table"><thead><tr><th>Crop / factor</th><th>Requirement</th><th>Source / status</th></tr></thead><tbody>{% for item in criteria.rules %}<tr><td>{{ item.crop }} / {{ item.factor }}</td><td>{{ item.requirement or item.rule }}</td><td>{{ item.citation }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<p>No active numerical requirements are available.</p>{% endif %}</section>
-<section class="content-panel"><h2>Environmental provenance</h2><p>Environmental release: <code>{{ collection.release_id or 'Unavailable' }}</code></p><div class="table-responsive"><table class="table"><thead><tr><th>Factor</th><th>Native unit / resolution</th><th>Source & period / depth</th><th>Status</th></tr></thead><tbody>{% for layer in collection.layers %}<tr><td>{{ layer.label }}</td><td>{{ layer.unit }}<br>{{ layer.resolution }}<details><summary>CRS & checksum</summary>{{ layer.crs }}<br><code class="checksum">{{ layer.version }}</code></details></td><td>{{ layer.source }}{% if layer.period %}<br>{{ layer.period.start_year }}–{{ layer.period.end_year }}{% endif %}{% if layer.depth %}<br>{{ layer.depth }}{% endif %}</td><td>{{ 'Validated' if layer.available else 'Unavailable' }}</td></tr>{% endfor %}</tbody></table></div><details><summary>Raw extraction and categorical decoding</summary><p>Coordinates are transformed into each source CRS and the containing cell is read without interpolation. pH is already decoded and is never rescaled. Slope uses percent. Texture uses the supplied versioned CSV legends; an unmapped code stays unavailable. Display images are separate derivatives and are never sampled for scientific values. Updated all-overlap products retain whole native cells that overlap Mati, including cells whose centres are outside. Selected points still require actual city membership. Source gaps remain missing; coverage fractions are geometry helpers and never additional crop factors.</p></details></section>
-<section class="content-panel"><h2>Recommendation development status</h2><p>{% if criteria.status == 'provisional' %}Real mode shows provisional rule checks and available model predictions separately. Models use real extracted data with buffered geographic validation. Some crops lack both classes across partitions, so no model can be selected for them. Requirements remain unvalidated; production is disabled.{% else %}Real mode reports model availability while final trained inference is pending.{% endif %} Mock fixtures remain separate, explicitly simulated examples.</p><a class="btn btn-outline" href="/admin/environment">View Environmental Data</a></section>
+<header class="page-heading"><div><h1>Criteria &amp; Sources</h1><p class="page-subtitle">Review the crop requirements and the data behind each map value.</p></div></header>
+<nav class="section-links" aria-label="On this page">
+  <a class="btn btn-outline" href="#crop-requirements">Crop requirements</a>
+  <a class="btn btn-outline" href="#environmental-data">View Environmental Data</a>
+</nav>
+
+<section id="crop-requirements" class="content-panel" aria-labelledby="requirements-title">
+  <h2 id="requirements-title">Crop requirements</h2>
+  {% if criteria_unavailable %}
+  <p>The crop requirements could not be loaded. <a href="{{ url_for('pages.criteria') }}">Retry</a></p>
+  {% elif not criteria.expert_reviewed %}
+  <p><span class="status-badge pending">Draft · Awaiting agricultural review</span></p>
+  {% endif %}
+  <nav class="section-links" aria-label="Jump to crop requirements">
+    {% for id, name, _ in crops %}<a href="#{{ id }}">{{ name }}</a>{% endfor %}
+  </nav>
+  {% if criteria.status == 'provisional' %}
+  <p>Each provisional check compares the location’s value with the crop’s range or list of allowed soil textures. Every required check must pass. A missing required value gives an Insufficient data result. A provisional recommendation also requires a matching model prediction.</p>
+  {% elif not criteria_unavailable %}
+  <p>A crop meets its requirements when all required values fall within its ranges or match its allowed categories. A missing required value gives an Insufficient data result.</p>
+  {% endif %}
+  {% for id, name, scientific in crops %}
+  <section id="{{ id }}" class="crop-requirements" aria-labelledby="{{ id }}-title" tabindex="-1">
+    <h3 id="{{ id }}-title">{{ name }}</h3>
+    <p class="scientific">{{ scientific }}</p>
+    {% set rules = criteria.rules | selectattr('crop', 'equalto', id) | selectattr('requirement') | list %}
+    {% if criteria.expert_reviewed and rules %}
+    <div class="table-responsive" tabindex="0" role="region" aria-label="{{ name }} requirements table">
+      <table class="table">
+        <thead><tr><th scope="col">Factor</th><th scope="col">Adopted requirement</th><th scope="col">Unit</th><th scope="col">Source citation</th></tr></thead>
+        <tbody>
+          {% for item in rules %}
+          <tr><th scope="row">{{ factor_labels.get(item.factor, item.factor) }}</th><td>{{ item.requirement }}</td><td>{{ item.rule.unit | land_unit or '—' }}</td><td>{{ item.citation or '—' }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% elif criteria.status == 'provisional' %}
+    <p>Provisional checks for this crop appear under <strong>See why</strong> after comparing crops for a location.</p>
+    {% elif not criteria_unavailable %}
+    <p>{{ 'Public requirements are currently unavailable.' if criteria.expert_reviewed else 'Public requirements are pending agricultural review.' }}</p>
+    {% endif %}
+  </section>
+  {% endfor %}
+  {% if criteria.status == 'provisional' %}<p><a class="text-link" href="{{ url_for('pages.model_evaluation') }}">Model evaluation &amp; reports</a></p>{% endif %}
+</section>
+
+<section id="environmental-data" class="content-panel" aria-labelledby="sources-title" tabindex="-1">
+  <h2 id="sources-title">Where the map data comes from</h2>
+  {% if collection.layers %}
+  <p>These datasets supply the values shown under Climate, Terrain, and Soil.</p>
+  <dl class="source-grid">
+    {% for layer in collection.layers %}
+    {% set resolution = layer.resolution | grid_resolution %}
+    <div class="source-card">
+      <dt>{{ layer.label }}</dt>
+      <dd>{{ layer.source or 'Source unavailable' }}</dd>
+      {% if layer.period %}<dd>Data period {{ layer.period.start_year }}–{{ layer.period.end_year }}</dd>{% endif %}
+      {% if layer.depth %}<dd>Soil depth {{ layer.depth }}</dd>{% endif %}
+      {% if resolution %}<dd>Resolution {{ resolution }}</dd>{% endif %}
+      {% if not layer.available %}<dd class="source-unavailable">Layer unavailable</dd>{% endif %}
+    </div>
+    {% endfor %}
+  </dl>
+  <details>
+    <summary>Technical details</summary>
+    <p>Environmental release <code>{{ collection.release_id }}</code>{% if criteria.version %}. Criteria version <code>{{ criteria.version }}</code>{% endif %}.</p>
+    <p>Each value comes from the native raster cell that contains the selected point. The system transforms the point to the source coordinate reference system and reads the cell without interpolation. Soil pH is already decoded, slope is measured in percent, and soil texture labels come from the registered legend. The city boundary determines whether a point can be assessed.</p>
+    <dl class="technical-grid">
+      {% for layer in collection.layers %}
+      <div><dt>{{ layer.label }}</dt><dd>Coordinate reference system {{ layer.crs }}</dd><dd>Checksum <code class="checksum">{{ layer.version }}</code></dd>{% if layer.coverage_note %}<dd>{{ layer.coverage_note }}</dd>{% endif %}</div>
+      {% endfor %}
+    </dl>
+  </details>
+  {% else %}
+  <p>Environmental source information is currently unavailable.</p>
+  {% endif %}
+</section>
 {% endblock %}

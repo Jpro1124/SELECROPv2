@@ -115,16 +115,16 @@ test('six factors render, zero is retained, and source text is escaped', async (
 test('service errors do not unlock profile and clearing removes browser selection', async () => {
   const ui = workspace(async () => ({ok:false,json:async () => ({message:'Service unavailable'})}));
   ui.select(); assert.equal(ui.storage.size,1); await ui.get('load-profile').emit('click');
-  assert.equal(ui.get('assessment-message').textContent,'Service unavailable');
+  assert.equal(ui.get('assessment-message').textContent,'Service error. Service unavailable');
   assert.equal(ui.get('load-results').disabled,true);
   ui.get('clear-selection').emit('click');
   assert.equal(ui.storage.size,0); assert.equal(ui.get('load-profile').disabled,true);
 });
 
 test('mobile drawer hides closed links, manages focus, and restores desktop navigation', () => {
-  const nodes = new Map(['menu-toggle','sidebar-toggle','sidebar','menu-backdrop'].map(id => [id,new Element()]));
+  const nodes = new Map(['menu-toggle','menu-icon','sidebar-toggle','sidebar','menu-backdrop','.app-shell'].map(id => [id,new Element()]));
   const links = [new Element(),new Element()]; const events = {};
-  const document = {body:new Element(),getElementById:id => nodes.get(id),addEventListener:(type,fn) => events[type] = fn,activeElement:null};
+  const document = {body:new Element(),getElementById:id => nodes.get(id),querySelector:selector => nodes.get(selector),addEventListener:(type,fn) => events[type] = fn,activeElement:null};
   links.forEach(link => link.focus = () => document.activeElement = link);
   nodes.get('menu-toggle').focus = () => document.activeElement = nodes.get('menu-toggle');
   nodes.get('sidebar').querySelector = () => links[0]; nodes.get('sidebar').querySelectorAll = () => links;
@@ -134,10 +134,15 @@ test('mobile drawer hides closed links, manages focus, and restores desktop navi
   assert.equal(nodes.get('sidebar').inert,true);
   nodes.get('menu-toggle').emit('click');
   assert.equal(nodes.get('sidebar').inert,false);
+  assert.equal(nodes.get('.app-shell').inert,true);
   assert.equal(nodes.get('menu-toggle').attributes['aria-expanded'],'true');
   assert.equal(document.activeElement,links[0]);
+  document.activeElement=links.at(-1);
+  events.keydown({key:'Tab',preventDefault() {}});
+  assert.equal(document.activeElement,nodes.get('menu-toggle'));
   events.keydown({key:'Escape'});
   assert.equal(nodes.get('sidebar').inert,true); assert.equal(document.activeElement,nodes.get('menu-toggle'));
+  assert.equal(nodes.get('.app-shell').inert,false);
   media.matches = false; media.change(); assert.equal(nodes.get('sidebar').inert,false);
   nodes.get('sidebar-toggle').emit('click');
   assert.equal(document.body.classList.contains('sidebar-collapsed'),true);
@@ -393,10 +398,10 @@ test('real provisional profiles show readable land conditions and enable recomme
   await settled();ui.select();await settled();await ui.get('location-card-open').emit('click');
   assert.match(ui.get('provider-note').textContent,/provisional requirements/);
   assert.equal(ui.get('load-results').hidden,false);
-  assert.equal(ui.get('load-results').textContent,'Recommend crops');
+  assert.equal(ui.get('load-results').textContent,'Compare crops');
   assert.deepEqual(requests.map(request=>request.url),['/api/environment']);
   const html=ui.get('profile-content').innerHTML;
-  for(const value of ['1,838 mm/year','27.0 °C','Clay loam','Data source','Climate source','2001–2020','0.01 × 0.01 degrees'])assert.ok(html.includes(value),value);
+  for(const value of ['1,838 mm/year','27.0 °C','Clay loam','Data source','Climate source','2001–2020','0.01° × 0.01°'])assert.ok(html.includes(value),value);
   await ui.get('load-results').emit('click');
   assert.deepEqual(requests[1].payload,{latitude:6.955,longitude:126.216,scenario:'multiple',model_bundle_version:'provisional-bundle',provider:'draft',release_id:realLayers.release_id,criteria_version:'provisional-criteria'});
   assert.equal(ui.get('recommendations-modal').open,true);
@@ -449,6 +454,25 @@ test('profiles without a recommendation provider keep land conditions available 
   assert.deepEqual(calls,['/api/environment']);
 });
 
+test('a missing factor is distinct from an unavailable comparison and preserves the profile', async () => {
+  const data = modelPendingResponse();
+  Object.assign(data.factors[5], {available:false,value:null,missing_reason:'source_nodata'});
+  const ui=workspace(async url => {
+    if(url==='/api/layers')return ok(realLayers);if(url.startsWith('/api/boundary'))return ok(boundaryResponse);if(url==='/api/location')return ok(validLocation);
+    if(url==='/api/environment')return ok({...data,recommendation:{available:true,status:'validated'}});
+    return ok({...data,recommendation:{available:false,status:'not_available'}});
+  },true,true);
+  await settled();ui.select();await settled();await ui.get('location-card-open').emit('click');
+  assert.match(ui.get('profile-content').innerHTML,/Insufficient data/);
+  assert.match(ui.get('profile-content').innerHTML,/No data in this map cell/);
+  await ui.get('load-results').emit('click');
+  assert.match(ui.get('results-content').textContent,/^Recommendations unavailable/);
+  assert.doesNotMatch(ui.get('results-content').innerHTML,/result-card/);
+  await ui.get('view-profile').emit('click');
+  assert.equal(ui.get('profile-modal').open,true);
+  assert.match(ui.get('profile-content').innerHTML,/Insufficient data/);
+});
+
 test('validated comparison pins the profile and lists every matching crop alongside the other results', async () => {
   const requests=[];
   const data={...modelPendingResponse(),recommendation:{available:true,status:'validated'},versions:{release:realLayers.release_id,criteria:'test-approved',model_bundle:'test-bundle'},
@@ -470,6 +494,7 @@ test('validated comparison pins the profile and lists every matching crop alongs
   assert.match(ui.get('results-content').innerHTML,/Robusta coffee/);
   assert.match(ui.get('results-content').innerHTML,/See why/);
   assert.match(ui.get('results-content').innerHTML,/Adopted requirement: Up to 15%/);
+  assert.match(ui.get('.results-warning').textContent,/preliminary.*field inspection, soil testing/);
   await ui.get('load-results').emit('click');assert.equal(requests.length,2);
 });
 
@@ -496,7 +521,7 @@ test('a failed profile can be retried and outside points cannot load land condit
     assessments++;return ok(modelPendingResponse());
   },true,true);
   await settled();ui.select();await settled();await ui.get('location-card-open').emit('click');
-  assert.equal(assessments,0);assert.equal(ui.get('assessment-message').textContent,'Profile unavailable');
+  assert.equal(assessments,0);assert.equal(ui.get('assessment-message').textContent,'Service error. Profile unavailable');
   assert.equal(ui.get('load-profile').hidden,false);
   outside=true;ui.select('7','126.3');await settled();
   assert.equal(ui.get('location-card-open').disabled,true);

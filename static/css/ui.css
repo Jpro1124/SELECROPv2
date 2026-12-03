@@ -33,3 +33,39 @@ main:not(.map-main){animation:page-arrive .45s var(--ease) both}.page-heading h1
 #clock-date::after{content:' ·';margin-left:5px}
 #clock-time{min-width:88px}
 @media(max-width:650px){.live-clock>span:not(.status-dot){display:none}.live-clock{gap:5px}.live-clock time{flex-direction:column;align-items:flex-end;gap:0;line-height:1.35}#clock-date::after{content:none}#clock-time{min-width:76px}}
+.sidebar nav { margin-top: 24px; }
+.sidebar .nav-link { min-height: 44px; color: var(--ink); }
+.sidebar .nav-link.active { color: var(--green-dark); }
+.mobile-bar .icon-button { width: auto; min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; gap: 8px; padding-inline: 12px; }
+
+body[data-page="home"] .hero-copy { align-self: center; padding: clamp(24px, 4vw, 56px); }
+.hero-copy h1 { font-size: clamp(2rem, 4vw, 3.35rem); max-width: 14ch; line-height: 1.1; margin: 0 0 16px; }
+.hero-copy p { max-width: 44ch; font-size: 1rem; line-height: 1.6; color: var(--ink); }
+.hero-copy .hero-note { font-size: .875rem; color: var(--green-dark); }
+.hero-copy .home-availability { margin: 18px 0 0; padding-left: 12px; border-left: 3px solid var(--green); font-size: .875rem; }
+.crop-intro { min-height: 0; }
+.crop-intro h3 { font-size: 1.125rem; }
+.crop-intro .scientific, .crop-requirements .scientific { font-size: .875rem; color: var(--ink); }
+.page-subtitle, .content-panel p, .content-panel .help-list { color: var(--ink); font-size: .9375rem; }
+.content-panel summary, .content-panel .text-link, .crop-intro .text-link { font-size: .9375rem; }
+.content-panel a:not(.btn), .crop-intro a { text-decoration: underline; text-underline-offset: .2em; }
+.content-panel summary { padding: 3px 0; }
+.content-panel details > p { margin: 0 0 3px; }
+.help-sources { margin: 12px 0 0; }
+.section-links { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 0 0 18px; }
+.section-links a:not(.btn) { display: inline-block; padding-block: 7px; font-weight: 600; }
+.crop-requirements { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 20px; }
+.crop-requirements, #crop-requirements, #environmental-data { scroll-margin: 68px; }
+.source-grid, .technical-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; }
+.source-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; background: var(--paper); }
+.source-card dt, .technical-grid dt { margin-bottom: 5px; color: var(--green-dark); }
+.source-card dd, .technical-grid dd { margin: 0 0 4px; overflow-wrap: anywhere; }
+.technical-grid { margin: 14px 0 0; }
+.source-unavailable { font-weight: 700; }
+
+@media (max-width: 650px) {
+  .sidebar.open { overflow-y: auto; overscroll-behavior: contain; }
+  body[data-page="home"] .hero { min-height: 0; }
+  body[data-page="home"] .hero-art { min-height: 150px; }
+  .content-panel summary { padding-block: 7px; }
+}

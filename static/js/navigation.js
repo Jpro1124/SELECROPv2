@@ -3,6 +3,7 @@
   const collapse = document.getElementById('sidebar-toggle');
   const sidebar = document.getElementById('sidebar');
   const backdrop = document.getElementById('menu-backdrop');
+  const shell = document.querySelector('.app-shell');
   const media = window.matchMedia('(max-width: 650px)');
   let collapsed = false;
   try { collapsed = localStorage.getItem('selecrop.sidebar.collapsed') === 'true'; } catch (_) {}
@@ -18,20 +19,22 @@
   function setOpen(open, restoreFocus = false) {
     sidebar.classList.toggle('open', open);
     sidebar.inert = media.matches && !open;
+    shell.inert = open;
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    document.getElementById('menu-icon').textContent = open ? '×' : '☰';
     backdrop.hidden = !open;
     if (open) sidebar.querySelector('a').focus();
     else if (restoreFocus) toggle.focus();
   }
   collapse.addEventListener('click', () => setCollapsed(!collapsed));
-  toggle.addEventListener('click', () => setOpen(!sidebar.classList.contains('open')));
+  toggle.addEventListener('click', () => setOpen(!sidebar.classList.contains('open'), true));
   backdrop.addEventListener('click', () => setOpen(false, true));
   document.addEventListener('keydown', event => {
     if (!sidebar.classList.contains('open') || !media.matches) return;
     if (event.key === 'Escape') setOpen(false, true);
     if (event.key === 'Tab') {
-      const links = [...sidebar.querySelectorAll('a, button:not([disabled])')].filter(node => node.getClientRects().length);
+      const links = [toggle, ...[...sidebar.querySelectorAll('a, button:not([disabled])')].filter(node => node.getClientRects().length)];
       if (event.shiftKey && document.activeElement === links[0]) { event.preventDefault(); links.at(-1).focus(); }
       else if (!event.shiftKey && document.activeElement === links.at(-1)) { event.preventDefault(); links[0].focus(); }
     }

@@ -1,5 +1,12 @@
 # Verification — app/design 0.3.0
 
+## 2026-12-04 — Public pages, navigation, and comparison copy
+
+- All 45 frontend cases passed. Cases cover keyboard focus wrapping and restoration, unavailable comparison without duplicate cards, missing environmental values, request retry, outside-city recovery and the validated comparison fixture.
+- The backend and research suite ran 107 cases. 92 passed and 15 historical-kit cases were skipped. JavaScript syntax and whitespace checks passed.
+- Flask smoke checks verified the four public responses, active navigation, assessment and crop links, public data-source anchor, readable resolutions, inside and outside location responses, and an actual pinned provisional result with three crop explanations and the Ube model. Actual agriculturally validated inference is unavailable.
+- Reviewed the four local pages through Chrome's accessibility tree at desktop and at an emulated width of 390 px. Visible focus styling and physical phone rendering were not visually verified. The live homepage still reports pending final models.
+
 ## 2026-12-04 — Control order and restored profile recommendations
 
 - All 44 frontend tests and JavaScript syntax checks passed. The profile flow verifies when Recommend crops appears, the pinned request, provisional factor details, model confidence, the report link and the pending state when recommendations are unavailable.

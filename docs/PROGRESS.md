@@ -1,5 +1,9 @@
 # Progress — 2026-10-08
 
+## 2026-12-04 — Public UI and copy refresh
+
+Updated Home, Assess a Location, Criteria & Sources, and Help in the workspace. Verified the page routes and crop anchors, the six registered layers, inside and outside checks, and a local pinned provisional comparison. The hosted demo still shows the older homepage with final crop models pending. The current manuscript still includes soil drainage.
+
 ## 2026-12-04 — Mobile layout follow-up
 
 Moved GPS below zoom, stacked the mobile map tools, and aligned the mobile Soil factor grid with Climate and Terrain. Restored Recommend crops in the loaded profile footer. The local provisional bundle returned Cacao, Robusta coffee and Ube with the saved model probability where available. All 44 frontend tests and Flask smoke checks passed. Browser access was unavailable for visual verification.

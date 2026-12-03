@@ -12,18 +12,16 @@
 </head>
 <body data-page="{{ active }}" data-mode="{{ mode }}" data-gis="{{ 'true' if mode == 'draft' else 'false' }}">
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="mobile-bar"><a href="/" class="mobile-brand"><img src="{{ url_for('logo') }}" alt="">SELECROP</a><button id="menu-toggle" class="icon-button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">☰</button></div>
+  <div class="mobile-bar"><a href="/" class="mobile-brand"><img src="{{ url_for('logo') }}" alt="">SELECROP</a><button id="menu-toggle" class="icon-button" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar"><span id="menu-icon" aria-hidden="true">☰</span><span>Menu</span></button></div>
   <button id="menu-backdrop" class="menu-backdrop" tabindex="-1" aria-label="Close navigation" hidden></button>
   <aside id="sidebar" class="sidebar">
     <div class="sidebar-heading"><a class="brand" href="/" aria-label="SELECROP Home"><img src="{{ url_for('logo') }}" alt="SELECROP logo"><span class="brand-text">SELECROP</span></a><button id="sidebar-toggle" class="sidebar-toggle" aria-label="Collapse sidebar" aria-expanded="true" aria-controls="sidebar" title="Collapse sidebar"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#panel"></use></svg></button></div>
-    <small class="brand-caption">Know your land. Explore your crops.</small>
-    <div class="nav-label">EXPLORE</div>
     <nav aria-label="Main navigation">
       {% for key, href, icon, label in [('home','/','home','Home'),('assess','/assess','pin','Assess a Location'),('criteria','/criteria','book','Criteria & Sources'),('help','/help','help','Help')] %}
       <a class="nav-link {% if active == key %}active{% endif %}" href="{{ href }}" aria-label="{{ label }}" title="{{ label }}" {% if active == key %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="{{ url_for('static', filename='icons.svg') }}#{{ icon }}"></use></svg><span class="nav-text">{{ label }}</span>{% if active == key %}<span class="nav-dot"></span>{% endif %}</a>
       {% endfor %}
     </nav>
-    <div class="sidebar-bottom"><div class="coverage"><svg class="icon" aria-hidden="true"><use href="{{ url_for('static', filename='icons.svg') }}#pin"></use></svg><div><strong>Rooted in Mati City</strong><small>Davao Oriental, Philippines</small></div></div><div class="build-label"><span class="status-dot"></span> Research prototype <span>v{{ app_version }}</span></div></div>
+    <div class="sidebar-bottom"><div class="coverage"><svg class="icon" aria-hidden="true"><use href="{{ url_for('static', filename='icons.svg') }}#pin"></use></svg><div><strong>Mati City</strong><small>Davao Oriental, Philippines</small></div></div><div class="build-label"><span class="status-dot"></span> Research prototype <span>v{{ app_version }}</span></div></div>
   </aside>
   <div class="app-shell">
     <header class="topbar"><span>Location-Based Crop Recommendation</span><span class="mode-badge live-clock" title="Current Philippine date and time; environmental values retain their source periods"><span class="status-dot" aria-hidden="true"></span><span>Date &amp; time</span><time id="live-clock" aria-live="off"><span id="clock-date">Philippine date</span> <span id="clock-time">Time</span></time></span></header>

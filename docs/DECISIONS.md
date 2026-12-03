@@ -1,5 +1,9 @@
 # Decisions
 
+## 2026-12-04 — Public criteria status and comparison copy
+
+The crop requirements page shows adopted values once they are approved for public display. The active provisional requirements remain visible as provisional checks in the selected-point comparison. Home derives provisional readiness from the configured bundle. The hosted demo currently reports final models pending, and the local bundle supports provisional Ube inference. The manuscript lists soil drainage among seven factors and the active collection supplies six.
+
 ## 2026-12-04 — Restore available recommendations inside land conditions
 
 The follow-up requests the recommendation action after opening land conditions. The real assessment now enables that action when the profile reports an available provisional or validated recommendation provider. Provisional recommendations use the API's recommendation list, with rule outcomes shown separately for all crops. The recommendation action stays within the profile and the earlier pending message applies when the provider is unavailable.

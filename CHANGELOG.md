@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-04 — Public site UI and copy
+
+- Simplified Home, added crop requirement links, and surfaced configured comparison availability.
+- Aligned public action labels, clarified assessment feedback, and improved mobile navigation and Help.
+- Added public environmental source cards and technical details, with draft criteria status shown separately.
+
 ## 2026-12-04 — Assessment mobile layout follow-up
 
 - Moved Use my location below zoom, stacked Map layers above the condition filter on phones, and aligned mobile Soil factors with the other groups.
