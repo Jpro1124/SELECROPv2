@@ -1,5 +1,9 @@
 # Feature register — app/design 0.3.0
 
+## 2026-12-04 — Current crop requirement tables
+
+Criteria & Sources displays the six current requirement values for each crop, including ranges, units, and soil texture categories. The page identifies the source and shows that agricultural review is pending.
+
 ## 2026-12-04 — Public pages and assessment guidance
 
 Home offers Start Assessment without an account and links each crop to its own requirements section. Assessment uses View land conditions and Compare crops across the public workflow. It displays missing values with a reason and keeps model availability and service errors separate. Criteria & Sources links directly to the active environmental datasets and includes technical metadata in a disclosure. Help opens with the assessment guide and keeps map tools and frequently asked questions in expandable sections.

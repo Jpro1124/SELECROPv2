@@ -1,5 +1,9 @@
 # Design system 0.3.0
 
+## 2026-12-04 — Readable crop requirements
+
+Each existing crop anchor leads to a table with one row per factor. Range formatting preserves inclusive and exclusive bounds, and the shared draft badge and source accompany the three tables.
+
 ## 2026-12-04 — Shared public layouts and copy
 
 Home uses one headline and one primary action, followed by crop cards and a short walkthrough. The mobile Menu shows its open state and supports Escape and keyboard focus return. Public source cards wrap to fit the viewport. Criteria sections and data sources use named anchors, and the assessment profile keeps the comparison action in the footer of the mobile sheet.

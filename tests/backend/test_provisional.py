@@ -5,10 +5,11 @@ import importlib.util
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 import numpy as np
 
+from selecrop import create_app
 from selecrop.config import PROJECT_ROOT
 from selecrop.constants import CROPS, FACTOR_KEYS
 from selecrop.errors import AssessmentError
@@ -21,6 +22,31 @@ DRAFT = PROJECT_ROOT / "data/crop_requirements/draft/manuscript_2026-12-01.json"
 
 
 class ProvisionalTests(unittest.TestCase):
+    def test_criteria_page_lists_all_three_crops_with_or_without_provisional_bundle(self):
+        with tempfile.TemporaryDirectory() as directory:
+            app = create_app({"TESTING": True, "ASSESSMENT_MODE": "draft", "AUTO_IMPORT": False,
+                              "DATABASE": str(Path(directory) / "criteria.sqlite3")})
+            client = app.test_client()
+            provider = app.extensions["recommendations"]
+            provisional = adopt_draft(DRAFT)
+            provisional["crops"]["cacao"]["rainfall"]["rule"]["maximum"] = 2100
+            for bundle, cacao_rainfall in ((None, "1,500–2,000"), (Mock(criteria=provisional), "1,500–2,100")):
+                with self.subTest(bundle_selected=bundle is not None), patch.object(provider, "provisional_models", return_value=bundle):
+                    page = client.get("/criteria")
+                    self.assertEqual(page.status_code, 200)
+                    html = page.get_data(as_text=True)
+                    self.assertIn("Draft · Awaiting agricultural review", html)
+                    self.assertIn("User-supplied documented requirements", html)
+                    for crop, expected in (
+                        ("cacao", (cacao_rainfall, "23–25", "300–1,200", "≥ 0 and &lt; 8", "5.0–6.5", "Heavy clay")),
+                        ("robusta", ("1,500–3,000", "≤ 20.5", "600–1,200", "≥ 0 and &lt; 8", "5.0–6.5", "Heavy clay")),
+                        ("ube", ("1,200–4,000", "25–30", "0–900", "0–15", "4.8–6.5", "Sandy loam, Silt loam, Clay loam")),
+                    ):
+                        section = html.split(f'<section id="{crop}"', 1)[1].split("</section>", 1)[0]
+                        self.assertEqual(section.count('<th scope="row">'), 6)
+                        for value in expected:
+                            self.assertIn(value, section)
+
     def test_requirements_are_preserved_without_invented_review_or_texture_crosswalk(self):
         source = DRAFT.read_bytes()
         criteria = adopt_draft(DRAFT)

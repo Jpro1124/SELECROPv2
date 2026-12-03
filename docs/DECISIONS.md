@@ -1,5 +1,9 @@
 # Decisions
 
+## 2026-12-04 — Display the current draft values
+
+The user requested public display of the current draft values. Criteria & Sources uses the active provisional criteria when available and the checked-in December 1 draft as a display-only reference otherwise. Agricultural review and inference activation continue to follow their existing gates.
+
 ## 2026-12-04 — Public criteria status and comparison copy
 
 The crop requirements page shows adopted values once they are approved for public display. The active provisional requirements remain visible as provisional checks in the selected-point comparison. Home derives provisional readiness from the configured bundle. The hosted demo currently reports final models pending, and the local bundle supports provisional Ube inference. The manuscript lists soil drainage among seven factors and the active collection supplies six.

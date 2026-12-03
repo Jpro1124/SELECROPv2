@@ -1,5 +1,9 @@
 # Verification — app/design 0.3.0
 
+## 2026-12-04 — Crop requirement table checks
+
+All 10 provisional backend tests passed. The page regression verifies all three tables with and without a selected bundle, including the exclusive slope limit and the one-sided Robusta temperature range. A Flask smoke check rendered 18 rows with the actual local configuration and verified the criteria API response. Deployment preflight verified 110 package checksums.
+
 ## 2026-12-04 — Public pages, navigation, and comparison copy
 
 - All 45 frontend cases passed. Cases cover keyboard focus wrapping and restoration, unavailable comparison without duplicate cards, missing environmental values, request retry, outside-city recovery and the validated comparison fixture.

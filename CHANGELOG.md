@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-04 — Show current crop requirements
+
+- Added sourced draft requirement tables for Cacao, Robusta coffee, and Ube to Criteria & Sources.
+
 ## 2026-12-04 — Public site UI and copy
 
 - Simplified Home, added crop requirement links, and surfaced configured comparison availability.

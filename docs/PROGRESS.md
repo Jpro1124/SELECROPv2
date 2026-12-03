@@ -1,5 +1,9 @@
 # Progress — 2026-10-08
 
+## 2026-12-04 — Crop values added to Criteria & Sources
+
+Added crop tables for Cacao, Robusta coffee, and Ube. The local page renders all 18 factor rows from the provisional bundle. The same page works with the documented draft in a fresh registry.
+
 ## 2026-12-04 — Public UI and copy refresh
 
 Updated Home, Assess a Location, Criteria & Sources, and Help in the workspace. Verified the page routes and crop anchors, the six registered layers, inside and outside checks, and a local pinned provisional comparison. The hosted demo still shows the older homepage with final crop models pending. The current manuscript still includes soil drainage.

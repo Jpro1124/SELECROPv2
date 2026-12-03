@@ -9,8 +9,9 @@
 <section id="crop-requirements" class="content-panel" aria-labelledby="requirements-title">
   <h2 id="requirements-title">Crop requirements</h2>
   {% if criteria_unavailable %}
-  <p>The crop requirements could not be loaded. <a href="{{ url_for('pages.criteria') }}">Retry</a></p>
-  {% elif not criteria.expert_reviewed %}
+  <p>The active comparison requirements could not be loaded. The documented draft is shown below. <a href="{{ url_for('pages.criteria') }}">Retry</a></p>
+  {% endif %}
+  {% if not criteria.expert_reviewed %}
   <p><span class="status-badge pending">Draft · Awaiting agricultural review</span></p>
   {% endif %}
   <nav class="section-links" aria-label="Jump to crop requirements">
@@ -18,32 +19,43 @@
   </nav>
   {% if criteria.status == 'provisional' %}
   <p>Each provisional check compares the location’s value with the crop’s range or list of allowed soil textures. Every required check must pass. A missing required value gives an Insufficient data result. A provisional recommendation also requires a matching model prediction.</p>
-  {% elif not criteria_unavailable %}
+  {% elif documented %}
+  <p>These documented draft requirements are available for reference while agricultural review is pending.</p>
+  {% else %}
   <p>A crop meets its requirements when all required values fall within its ranges or match its allowed categories. A missing required value gives an Insufficient data result.</p>
   {% endif %}
   {% for id, name, scientific in crops %}
   <section id="{{ id }}" class="crop-requirements" aria-labelledby="{{ id }}-title" tabindex="-1">
     <h3 id="{{ id }}-title">{{ name }}</h3>
     <p class="scientific">{{ scientific }}</p>
-    {% set rules = criteria.rules | selectattr('crop', 'equalto', id) | selectattr('requirement') | list %}
-    {% if criteria.expert_reviewed and rules %}
+    {% set rules = requirement_rows | selectattr('crop', 'equalto', id) | list %}
+    {% if criteria.expert_reviewed %}{% set rules = rules | selectattr('requirement') | list %}{% endif %}
+    {% if rules %}
     <div class="table-responsive" tabindex="0" role="region" aria-label="{{ name }} requirements table">
       <table class="table">
-        <thead><tr><th scope="col">Factor</th><th scope="col">Adopted requirement</th><th scope="col">Unit</th><th scope="col">Source citation</th></tr></thead>
+        <thead>
+          <tr><th scope="col">Factor</th><th scope="col">{{ 'Adopted requirement' if criteria.expert_reviewed else 'Current draft requirement' }}</th><th scope="col">Unit</th>{% if criteria.expert_reviewed %}<th scope="col">Source citation</th>{% endif %}</tr>
+        </thead>
         <tbody>
           {% for item in rules %}
-          <tr><th scope="row">{{ factor_labels.get(item.factor, item.factor) }}</th><td>{{ item.requirement }}</td><td>{{ item.rule.unit | land_unit or '—' }}</td><td>{{ item.citation or '—' }}</td></tr>
+          <tr>
+            <th scope="row">{{ factor_labels.get(item.factor, item.factor) }}</th>
+            <td>{{ item.requirement if criteria.expert_reviewed else item | crop_requirement }}</td>
+            <td>{{ item.rule.unit | land_unit or '—' }}</td>
+            {% if criteria.expert_reviewed %}<td>{{ item.citation or '—' }}</td>{% endif %}
+          </tr>
           {% endfor %}
         </tbody>
       </table>
     </div>
-    {% elif criteria.status == 'provisional' %}
-    <p>Provisional checks for this crop appear under <strong>See why</strong> after comparing crops for a location.</p>
-    {% elif not criteria_unavailable %}
-    <p>{{ 'Public requirements are currently unavailable.' if criteria.expert_reviewed else 'Public requirements are pending agricultural review.' }}</p>
+    {% else %}
+    <p>Public requirements are currently unavailable.</p>
     {% endif %}
   </section>
   {% endfor %}
+  {% if documented or criteria.status == 'provisional' %}
+  <p><strong>Requirements source</strong><br>{{ documented.source if documented else (criteria.rules | first).citation }}</p>
+  {% endif %}
   {% if criteria.status == 'provisional' %}<p><a class="text-link" href="{{ url_for('pages.model_evaluation') }}">Model evaluation &amp; reports</a></p>{% endif %}
 </section>
 
@@ -66,7 +78,7 @@
   </dl>
   <details>
     <summary>Technical details</summary>
-    <p>Environmental release <code>{{ collection.release_id }}</code>{% if criteria.version %}. Criteria version <code>{{ criteria.version }}</code>{% endif %}.</p>
+    <p>Environmental release <code>{{ collection.release_id }}</code>{% if documented %}. Documented draft <code>{{ documented.version }}</code>{% elif criteria.version %}. Criteria version <code>{{ criteria.version }}</code>{% endif %}.</p>
     <p>Each value comes from the native raster cell that contains the selected point. The system transforms the point to the source coordinate reference system and reads the cell without interpolation. Soil pH is already decoded, slope is measured in percent, and soil texture labels come from the registered legend. The city boundary determines whether a point can be assessed.</p>
     <dl class="technical-grid">
       {% for layer in collection.layers %}
