@@ -1,5 +1,11 @@
 # Develop locally while Render serves a tested demo
 
+## 2026-12-04 — Provisional comparison on Render
+
+The Render demo uses the existing draft mode and Render's automatic `RENDER=true` environment variable to load the pinned `models/provisional/mati-render-v1/` bundle at startup. The deployment build installs the pinned inference dependencies from `requirements-render.txt` and verifies the model, report and GIS assets. The bundled Ube Random Forest and evaluation match the local versions. Cacao and Robusta coffee show their provisional factor checks with classifier availability indicated on each result. Production activation still requires validated assets.
+
+Release this update through the normal `main` deployment. Keep the existing build and start commands. After the deployment is live, select a point inside Mati and open **View land conditions**. The profile should offer **Compare crops** and the comparison should open the report for the deployed bundle. Public comparison survives reconstruction of Render's local SQLite registry after a restart.
+
 ## 2026-11-12 - Current organization and commands
 
 Source/test files are organized as described in FOLDER_GUIDE.md. Run `python -m unittest discover -s tests -v` and `node --test tests/frontend/frontend.test.cjs` from the root. Deployment inventory recursively includes nested selecrop Python modules. The optional --check-index gate requires the operator to stage all relocated/new files and resolve any pre-existing tracked ignore matches; this refactor does not stage or unstage files. Historical repository-state descriptions below record the earlier deployment preparation rather than a live account/hosting audit. Restart a running Flask process after loading the reorganized code.
@@ -7,7 +13,7 @@ Source/test files are organized as described in FOLDER_GUIDE.md. Run `python -m 
 
 This guide uses your existing project, a private GitHub repository and one free Render web service. `main` is the hosted demo; `development` is your ongoing work. The hosted URL stays the same as tested updates are released.
 
-Prepared locally: `render.yaml`, `requirements-render.txt`, `.python-version`, `.github/workflows/checks.yml`, `scripts/check_deployment.py` and deployment exclusions in `.gitignore`. The application remains a research demo with real environmental data and trained-model recommendations unavailable. Publishing, commits, pushes, branches, merges and account connections are actions you perform in the steps below; preparing these files did not perform them.
+The deployment uses `render.yaml`, `requirements-render.txt`, `.python-version`, `.github/workflows/checks.yml`, `scripts/check_deployment.py` and the deployment exclusions in `.gitignore`.
 
 ## 1. Check the current project
 
@@ -25,7 +31,7 @@ node --test tests/frontend/frontend.test.cjs
 
 The deployment preflight must verify 110 source checksums, 111 required files including SHA256SUMS.txt, and approximately 22.90 MiB of required data. Never omit checksum-listed files merely because some are supporting records rather than active factors.
 
-Run the app locally with `start.ps1` and check the assessment page. Complete real profiles must show trained-model unavailability; missing shared factors must show Insufficient Data. This deployment does not introduce a trained model.
+Run the app locally with `start.ps1` and check the assessment page. Locally, comparison availability follows your registry's selected provisional bundle. Missing shared factors produce Insufficient data.
 
 ## 2. Refresh staging for the first commit
 
@@ -79,7 +85,7 @@ The prepared settings are:
 | Health check | `/api/layers` |
 | ASSESSMENT_MODE | `draft` |
 
-`draft` is the existing scientific/data mode: real raster extraction with model recommendations unavailable. Gunicorn supplies the Linux web server. Keep using `start.ps1` locally on Windows; Gunicorn is in a separate deployment requirements file because it targets Unix.
+`draft` uses real raster extraction and exposes the provisional comparison when the configured bundle is available. Gunicorn supplies the Linux web server. Keep using `start.ps1` locally on Windows.
 
 The single worker limits duplicated GIS memory and keeps the existing in-process search throttling/display lock together. The worker timeout allows startup and slow requests but is not a performance guarantee. Actual Render memory use must still be observed.
 
@@ -93,7 +99,7 @@ Check:
 - `/api/boundary` loads; the rainfall overlay appears inside the city outline.
 - The legend starts enabled, can be hidden and remains independent of the overlay.
 - Select a point inside Mati; the profile shows actual factors and provenance.
-- Recommend Crops shows model unavailability, without fabricated predictions.
+- Compare crops opens a provisional comparison with the selected Ube classifier and evaluation report.
 - Outside points are rejected; missing shared factors remain insufficient for all crops.
 - The layout works on your desktop and phone. Test place search separately because it uses an external provider.
 

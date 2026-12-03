@@ -1,5 +1,9 @@
 # Decisions
 
+## 2026-12-04 — Pin the provisional Render bundle
+
+Render draft mode verifies the deployment bundle on application startup and uses its hash on assessment requests. Bundle selection comes from repository configuration and can be reconstructed on a fresh instance. The deployment copy uses repository-relative paths in source metadata and preserves the fitted model and evaluation. Local selection continues through the existing CLI and registry.
+
 ## 2026-12-04 — Display the current draft values
 
 The user requested public display of the current draft values. Criteria & Sources uses the active provisional criteria when available and the checked-in December 1 draft as a display-only reference otherwise. Agricultural review and inference activation continue to follow their existing gates.

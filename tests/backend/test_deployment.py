@@ -4,7 +4,42 @@ from pathlib import Path
 import tempfile
 import unittest
 import subprocess
+from unittest.mock import patch
 from scripts.check_deployment import verify_bundle, verify_index
+
+
+class RenderProvisionalIntegrationTests(unittest.TestCase):
+    def test_fresh_render_registry_serves_provisional_comparison_and_report(self):
+        from selecrop import create_app
+        from selecrop.config import PROJECT_ROOT
+        from scripts.check_deployment import verify_provisional_assets
+
+        self.assertIn("ube.joblib", {path.name for path in verify_provisional_assets(PROJECT_ROOT)})
+        with (tempfile.TemporaryDirectory() as directory, patch.dict("os.environ", {"RENDER": "true"})):
+            app = create_app({"TESTING": True, "ASSESSMENT_MODE": "draft",
+                              "DATABASE": str(Path(directory) / "render.sqlite3"),
+                              "DISPLAY_CACHE": str(Path(directory) / "display")})
+            client = app.test_client()
+            self.assertIsNone(app.extensions["registry"].provisional_selection())
+            self.assertIn("provisional crop comparisons are available", client.get("/").get_data(as_text=True))
+
+            point = {"latitude": 6.285012975044093, "longitude": 126.19830718667012}
+            response = client.post("/api/environment", json=point)
+            self.assertEqual(response.status_code, 200)
+            profile = response.get_json()
+            self.assertTrue(profile["recommendation"]["available"])
+            self.assertEqual(profile["recommendation"]["status"], "provisional")
+            versions = profile["versions"]
+            assessment = client.post("/api/assess", json={**point, "release_id": versions["release"],
+                                      "criteria_version": versions["criteria"], "model_bundle_version": versions["model_bundle"]})
+            self.assertEqual(assessment.status_code, 200)
+            crops = {crop["id"]: crop for crop in assessment.get_json()["crops"]}
+            self.assertEqual({crop: result["model"]["available"] for crop, result in crops.items()},
+                             {"cacao": False, "robusta": False, "ube": True})
+            self.assertIsNotNone(crops["ube"]["model"]["predicted_class_probability"])
+            self.assertEqual(client.get("/model-evaluation", query_string={"bundle": versions["model_bundle"]}).status_code, 200)
+            with client.get("/model-evaluation/files/ube_accuracy.png") as figure:
+                self.assertEqual(figure.status_code, 200)
 
 
 class DeploymentBundleTests(unittest.TestCase):

@@ -1,0 +1,748 @@
+{
+  "boundary": {
+    "checksum": "3986c7dfb73f0e922c57c8cf0c16a7c98ab10d36de18b402962efad69fc27279",
+    "key": "boundary",
+    "metadata": {
+      "area_km2": 708.800045609487,
+      "barangay_code_field": "adm4_pcode",
+      "barangay_name_field": "adm4_name",
+      "barangays": 26,
+      "city_features": 1,
+      "crs": "EPSG:4326",
+      "label": "Mati administrative boundaries",
+      "source": "Supplied HDX v03 Mati boundary, PH1102509; 26 barangays",
+      "type": "boundary",
+      "union_difference_degrees2": 0.0
+    },
+    "path": "data/releases/Mati_Environment_OpenLandMap_Texture_2026-11-12/01_Administrative_Boundary/Mati_Boundaries.gpkg",
+    "release_id": "environment-2311a822f7761b7c",
+    "status": "validated"
+  },
+  "drainage": {
+    "checksum": "1b6060ebe971ad3879f9eae516bcbd1c1826842c1535990784085f036edd0d98",
+    "key": "drainage",
+    "metadata": {
+      "bounds": [
+        126.1000000000002,
+        6.266666666666659,
+        126.38333333333352,
+        7.108333333333325
+      ],
+      "categories": {
+        "1": "Excessively drained",
+        "2": "Somewhat excessively drained",
+        "3": "Well drained",
+        "4": "Moderately well drained",
+        "5": "Imperfectly drained",
+        "6": "Poorly drained",
+        "7": "Very poorly drained"
+      },
+      "counts": {
+        "city_cell_centres": 839,
+        "missing_inside_city": 1,
+        "overlapping_cells": 1042,
+        "source_nodata_within_overlap": 114,
+        "valid_cells": 928,
+        "valid_outside_city": 90,
+        "valid_outside_overlap": 0
+      },
+      "coverage_checksum": "5b5c4e8a7f121b45d847a94af4d4b6819357dd0809d2659469a4d7279f66b47d",
+      "coverage_note": "Whole native cells may cross the outline; sample points must be inside Mati. Genuine source gaps retained.",
+      "crs": "EPSG:4326",
+      "crs_wkt": "GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AXIS[\"Latitude\",NORTH],AXIS[\"Longitude\",EAST],AUTHORITY[\"EPSG\",\"4326\"]]",
+      "depth": null,
+      "dimensions": {
+        "height": 101,
+        "width": 34
+      },
+      "display_resampling": "nearest",
+      "dtype": "uint8",
+      "group": "Soil",
+      "label": "Soil drainage",
+      "legend": [
+        {
+          "code": 4,
+          "color": "#edf8fb",
+          "label": "Moderately well drained"
+        },
+        {
+          "code": 6,
+          "color": "#b2e2e2",
+          "label": "Poorly drained"
+        },
+        {
+          "color": "#a0a0a0",
+          "label": "No Data / unavailable"
+        }
+      ],
+      "legend_checksum": "497200d3877e85c160c3ddc8396dc93ed55eb0c5ba695b2d22d5e32fbc8e2422",
+      "mask_policy": "positive_area_overlap",
+      "maximum": 6.0,
+      "minimum": 4.0,
+      "nodata": 0.0,
+      "offset": 0,
+      "period": null,
+      "present_codes": [
+        4,
+        6
+      ],
+      "resolution": [
+        0.00833333333333333,
+        0.00833333333333333
+      ],
+      "scale": 1,
+      "source": "User-supplied HWSD v2.0 raster and database",
+      "tags": {
+        "AREA_OR_POINT": "Area",
+        "BOUNDARY_MASK_POLICY": "Retain whole native-grid cells with positive-area overlap with Mati; centres may be outside; source NoData retained",
+        "BOUNDARY_VERSION": "HDX v03; adm3_pcode PH1102509; 26 barangays",
+        "CLASS_LABELS": "{\"1\": \"Excessively drained\", \"2\": \"Somewhat excessively drained\", \"3\": \"Well drained\", \"4\": \"Moderately well drained\", \"5\": \"Imperfectly drained\", \"6\": \"Poorly drained\", \"7\": \"Very poorly drained\"}",
+        "COMPONENT": "SEQUENCE=1 (dominant)",
+        "COVERAGE_FRACTION": "Companion raster contains native-coordinate cell intersection fractions; use proper area weights for area statistics",
+        "GAP_FILL": "none",
+        "MASK": "All source-grid cells with positive-area overlap with the validated Mati polygon; native grid preserved",
+        "NODATA_POLICY": "Genuine source gaps retained; no gap filling",
+        "RELEASE_DATE": "2026-11-02",
+        "RELEASE_NAME": "Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02",
+        "SOURCE": "User-supplied HWSD v2.0 raster and database"
+      },
+      "type": "categorical",
+      "unit": "categorical code"
+    },
+    "path": "data/releases/Mati_Environment_OpenLandMap_Texture_2026-11-12/08_Soil_Drainage/Mati_Soil_Drainage_HWSD2_AllOverlap.tif",
+    "release_id": "environment-2311a822f7761b7c",
+    "status": "validated"
+  },
+  "elevation": {
+    "checksum": "f57fd40e60c59b22411e692ea81ef980f27702651ee0b74f550e2f238a163a13",
+    "key": "elevation",
+    "metadata": {
+      "bounds": [
+        180180.0,
+        693780.0,
+        210030.0,
+        786540.0
+      ],
+      "breaks_method": "five equal-width display intervals over valid source values; not crop criteria",
+      "counts": {
+        "city_cell_centres": 787530,
+        "missing_inside_city": 0,
+        "overlapping_cells": 794818,
+        "source_nodata_within_overlap": 0,
+        "valid_cells": 794818,
+        "valid_outside_city": 7288,
+        "valid_outside_overlap": 0
+      },
+      "coverage_checksum": "a8780c0152e819c7fd2d8a544251fe6f1c35ba90b4086fd330971451713d0e82",
+      "coverage_note": "Whole native cells may cross the outline; sample points must be inside Mati. Genuine source gaps retained.",
+      "crs": "EPSG:32652",
+      "crs_wkt": "PROJCS[\"WGS 84 / UTM zone 52N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",129],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32652\"]]",
+      "depth": null,
+      "dimensions": {
+        "height": 3092,
+        "width": 995
+      },
+      "display_breaks": [
+        0.0,
+        300.3864013671875,
+        600.772802734375,
+        901.1592041015624,
+        1201.54560546875,
+        1501.9320068359375
+      ],
+      "display_resampling": "bilinear; nearest validity mask",
+      "dtype": "float32",
+      "group": "Terrain",
+      "label": "Elevation",
+      "legend": [
+        {
+          "color": "#edf8fb",
+          "label": "0.00 – 300.39"
+        },
+        {
+          "color": "#b2e2e2",
+          "label": "300.39 – 600.77"
+        },
+        {
+          "color": "#66c2a4",
+          "label": "600.77 – 901.16"
+        },
+        {
+          "color": "#2ca25f",
+          "label": "901.16 – 1201.55"
+        },
+        {
+          "color": "#006d2c",
+          "label": "1201.55 – 1501.93"
+        },
+        {
+          "color": "#a0a0a0",
+          "label": "No Data / unavailable"
+        }
+      ],
+      "mask_policy": "positive_area_overlap",
+      "maximum": 1501.9320068359375,
+      "minimum": 0.0,
+      "nodata": -9999.0,
+      "offset": 0,
+      "period": null,
+      "resolution": [
+        30.0,
+        30.0
+      ],
+      "scale": 1,
+      "source": "FABDEM v1-2 N06E126 and N07E126, projected to 30 m UTM52N",
+      "tags": {
+        "AREA_OR_POINT": "Area",
+        "BOUNDARY_MASK_POLICY": "Retain whole native-grid cells with positive-area overlap with Mati; centres may be outside; source NoData retained",
+        "BOUNDARY_VERSION": "HDX v03; adm3_pcode PH1102509; 26 barangays",
+        "COVERAGE_FRACTION": "Companion raster contains native-coordinate cell intersection fractions; use proper area weights for area statistics",
+        "GAP_FILL": "none",
+        "LICENCE": "CC BY-NC-SA 4.0",
+        "MASK": "All source-grid cells with positive-area overlap with the validated Mati polygon; native grid preserved",
+        "NODATA_POLICY": "Genuine source gaps retained; no gap filling",
+        "RELEASE_DATE": "2026-11-02",
+        "RELEASE_NAME": "Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02",
+        "RESAMPLING": "bilinear",
+        "SOURCE": "FABDEM v1-2 N06E126 and N07E126, projected to 30 m UTM52N",
+        "TERRAIN_BUFFER_METRES": "600; slope computed before city masking",
+        "UNITS": "metres above sea level"
+      },
+      "type": "continuous",
+      "unit": "metres above sea level"
+    },
+    "path": "data/releases/Mati_Environment_OpenLandMap_Texture_2026-11-12/04_Elevation/Mati_Elevation_FABDEM_30m_UTM52N_AllOverlap.tif",
+    "release_id": "environment-2311a822f7761b7c",
+    "status": "validated"
+  },
+  "ph": {
+    "checksum": "616c87625eb39606fe2cf02c31b9abd28ecfc2fa2f78bd762be72c60b9e64969",
+    "key": "ph",
+    "metadata": {
+      "bounds": [
+        13960000.0,
+        697750.0,
+        13990000.0,
+        791250.0
+      ],
+      "breaks_method": "five equal-width display intervals over valid source values; not crop criteria",
+      "counts": {
+        "city_cell_centres": 11381,
+        "missing_inside_city": 752,
+        "overlapping_cells": 12254,
+        "source_nodata_within_overlap": 1271,
+        "valid_cells": 10983,
+        "valid_outside_city": 354,
+        "valid_outside_overlap": 0
+      },
+      "coverage_checksum": "9dea97763219b965a60e1e9f84b375ec25e3c093a19316e4b6999bdec990b3b6",
+      "coverage_note": "Whole native cells may cross the outline; sample points must be inside Mati. Genuine source gaps retained.",
+      "crs": "PROJCS[\"Interrupted_Goode_Homolosine\",GEOGCS[\"GCS_unnamed_ellipse\",DATUM[\"unknown\",SPHEROID[\"Unknown\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Interrupted_Goode_Homolosine\"],PARAMETER[\"central_meridian\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+      "crs_wkt": "PROJCS[\"Interrupted_Goode_Homolosine\",GEOGCS[\"GCS_unnamed_ellipse\",DATUM[\"unknown\",SPHEROID[\"Unknown\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Interrupted_Goode_Homolosine\"],PARAMETER[\"central_meridian\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+      "depth": "0–30 cm",
+      "dimensions": {
+        "height": 374,
+        "width": 120
+      },
+      "display_breaks": [
+        4.849999904632568,
+        5.039999961853027,
+        5.230000019073486,
+        5.420000076293945,
+        5.610000133514404,
+        5.800000190734863
+      ],
+      "display_resampling": "bilinear; nearest validity mask",
+      "dtype": "float32",
+      "group": "Soil",
+      "label": "Soil pH",
+      "legend": [
+        {
+          "color": "#edf8fb",
+          "label": "4.85 – 5.04"
+        },
+        {
+          "color": "#b2e2e2",
+          "label": "5.04 – 5.23"
+        },
+        {
+          "color": "#66c2a4",
+          "label": "5.23 – 5.42"
+        },
+        {
+          "color": "#2ca25f",
+          "label": "5.42 – 5.61"
+        },
+        {
+          "color": "#006d2c",
+          "label": "5.61 – 5.80"
+        },
+        {
+          "color": "#a0a0a0",
+          "label": "No Data / unavailable"
+        }
+      ],
+      "mask_policy": "positive_area_overlap",
+      "maximum": 5.800000190734863,
+      "minimum": 4.849999904632568,
+      "nodata": -9999.0,
+      "offset": 0,
+      "period": null,
+      "resolution": [
+        250.0,
+        250.0
+      ],
+      "scale": 1,
+      "source": "SoilGrids raw mean predictions at three depths",
+      "tags": {
+        "AREA_OR_POINT": "Area",
+        "BOUNDARY_MASK_POLICY": "Retain whole native-grid cells with positive-area overlap with Mati; centres may be outside; source NoData retained",
+        "BOUNDARY_VERSION": "HDX v03; adm3_pcode PH1102509; 26 barangays",
+        "COVERAGE_FRACTION": "Companion raster contains native-coordinate cell intersection fractions; use proper area weights for area statistics",
+        "DEPTH_CM": "0-30",
+        "FORMULA": "(5*R_0_5+10*R_5_15+15*R_15_30)/300; raw values pH x10; all depths required",
+        "GAP_FILL": "none",
+        "MASK": "All source-grid cells with positive-area overlap with the validated Mati polygon; native grid preserved",
+        "NODATA_POLICY": "Genuine source gaps retained; no gap filling",
+        "RELEASE_DATE": "2026-11-02",
+        "RELEASE_NAME": "Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02",
+        "SOURCE": "SoilGrids raw mean predictions at three depths",
+        "UNITS": "pH"
+      },
+      "type": "continuous",
+      "unit": "pH"
+    },
+    "path": "data/releases/Mati_Environment_OpenLandMap_Texture_2026-11-12/06_Soil_pH/Mati_pH_H2O_0-30cm_SoilGrids250m_AllOverlap.tif",
+    "release_id": "environment-2311a822f7761b7c",
+    "status": "validated"
+  },
+  "rainfall": {
+    "checksum": "f83cf377ddfdf804b7ba029ed8124c75bf5189a29efee79d8ce8e68eeba697f2",
+    "key": "rainfall",
+    "metadata": {
+      "bounds": [
+        126.095,
+        6.255000000000003,
+        126.385,
+        7.115000000000003
+      ],
+      "breaks_method": "five equal-width display intervals over valid source values; not crop criteria",
+      "counts": {
+        "city_cell_centres": 578,
+        "missing_inside_city": 0,
+        "overlapping_cells": 755,
+        "source_nodata_within_overlap": 104,
+        "valid_cells": 651,
+        "valid_outside_city": 73,
+        "valid_outside_overlap": 0
+      },
+      "coverage_checksum": "f559146b85495253df07f8aefd497aedcef6a99ee853d460eb65d5f9df7f4b07",
+      "coverage_note": "Whole native cells may cross the outline; sample points must be inside Mati. Genuine source gaps retained.",
+      "crs": "EPSG:4326",
+      "crs_wkt": "GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AXIS[\"Latitude\",NORTH],AXIS[\"Longitude\",EAST],AUTHORITY[\"EPSG\",\"4326\"]]",
+      "depth": null,
+      "dimensions": {
+        "height": 86,
+        "width": 29
+      },
+      "display_breaks": [
+        1769.6661376953125,
+        1861.867529296875,
+        1954.0689208984375,
+        2046.2703125,
+        2138.4717041015624,
+        2230.673095703125
+      ],
+      "display_resampling": "bilinear; nearest validity mask",
+      "dtype": "float32",
+      "group": "Climate",
+      "label": "Annual rainfall",
+      "legend": [
+        {
+          "color": "#edf8fb",
+          "label": "1769.67 – 1861.87"
+        },
+        {
+          "color": "#b2e2e2",
+          "label": "1861.87 – 1954.07"
+        },
+        {
+          "color": "#66c2a4",
+          "label": "1954.07 – 2046.27"
+        },
+        {
+          "color": "#2ca25f",
+          "label": "2046.27 – 2138.47"
+        },
+        {
+          "color": "#006d2c",
+          "label": "2138.47 – 2230.67"
+        },
+        {
+          "color": "#a0a0a0",
+          "label": "No Data / unavailable"
+        }
+      ],
+      "mask_policy": "positive_area_overlap",
+      "maximum": 2230.673095703125,
+      "minimum": 1769.6661376953125,
+      "nodata": -9999.0,
+      "offset": 0,
+      "period": {
+        "end_year": 2020,
+        "start_year": 2001
+      },
+      "resolution": [
+        0.01,
+        0.01
+      ],
+      "scale": 1,
+      "source": "Raw user-supplied DOST-PAGASA daily NetCDF archives, 2001-2020",
+      "tags": {
+        "AGGREGATION": "Equal-weight arithmetic mean of 20 annual totals",
+        "AREA_OR_POINT": "Area",
+        "BOUNDARY_MASK_POLICY": "Retain whole native-grid cells with positive-area overlap with Mati; centres may be outside; source NoData retained",
+        "BOUNDARY_VERSION": "HDX v03; adm3_pcode PH1102509; 26 barangays",
+        "COVERAGE_FRACTION": "Companion raster contains native-coordinate cell intersection fractions; use proper area weights for area statistics",
+        "GAP_FILL": "none",
+        "MASK": "All source-grid cells with positive-area overlap with the validated Mati polygon; native grid preserved",
+        "NODATA_POLICY": "Genuine source gaps retained; no gap filling",
+        "PERIOD": "2001-2020",
+        "RELEASE_DATE": "2026-11-02",
+        "RELEASE_NAME": "Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02",
+        "SOURCE": "Raw user-supplied DOST-PAGASA daily NetCDF archives, 2001-2020",
+        "UNITS": "mm/year"
+      },
+      "type": "continuous",
+      "unit": "mm/year"
+    },
+    "path": "data/releases/Mati_Environment_OpenLandMap_Texture_2026-11-12/02_Rainfall/Mati_Mean_Annual_Rainfall_2001-2020_mm_AllOverlap.tif",
+    "release_id": "environment-2311a822f7761b7c",
+    "status": "validated"
+  },
+  "slope": {
+    "checksum": "b1caacc9b59f30bcff0e858cb042e6f4d8b9b59caf01a6da64e790a11a8fd98e",
+    "key": "slope",
+    "metadata": {
+      "bounds": [
+        180180.0,
+        693780.0,
+        210030.0,
+        786540.0
+      ],
+      "breaks_method": "five equal-width display intervals over valid source values; not crop criteria",
+      "counts": {
+        "city_cell_centres": 787530,
+        "missing_inside_city": 0,
+        "overlapping_cells": 794818,
+        "source_nodata_within_overlap": 0,
+        "valid_cells": 794818,
+        "valid_outside_city": 7288,
+        "valid_outside_overlap": 0
+      },
+      "coverage_checksum": "a8780c0152e819c7fd2d8a544251fe6f1c35ba90b4086fd330971451713d0e82",
+      "coverage_note": "Whole native cells may cross the outline; sample points must be inside Mati. Genuine source gaps retained.",
+      "crs": "EPSG:32652",
+      "crs_wkt": "PROJCS[\"WGS 84 / UTM zone 52N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",129],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32652\"]]",
+      "depth": null,
+      "dimensions": {
+        "height": 3092,
+        "width": 995
+      },
+      "display_breaks": [
+        0.0,
+        35.502072143554685,
+        71.00414428710937,
+        106.50621643066405,
+        142.00828857421874,
+        177.51036071777344
+      ],
+      "display_resampling": "bilinear; nearest validity mask",
+      "dtype": "float32",
+      "group": "Terrain",
+      "label": "Slope (percent)",
+      "legend": [
+        {
+          "color": "#edf8fb",
+          "label": "0.00 – 35.50"
+        },
+        {
+          "color": "#b2e2e2",
+          "label": "35.50 – 71.00"
+        },
+        {
+          "color": "#66c2a4",
+          "label": "71.00 – 106.51"
+        },
+        {
+          "color": "#2ca25f",
+          "label": "106.51 – 142.01"
+        },
+        {
+          "color": "#006d2c",
+          "label": "142.01 – 177.51"
+        },
+        {
+          "color": "#a0a0a0",
+          "label": "No Data / unavailable"
+        }
+      ],
+      "mask_policy": "positive_area_overlap",
+      "maximum": 177.51036071777344,
+      "minimum": 0.0,
+      "nodata": -9999.0,
+      "offset": 0,
+      "period": null,
+      "resolution": [
+        30.0,
+        30.0
+      ],
+      "scale": 1,
+      "source": "FABDEM v1-2 N06E126 and N07E126, projected to 30 m UTM52N",
+      "tags": {
+        "AREA_OR_POINT": "Area",
+        "BOUNDARY_MASK_POLICY": "Retain whole native-grid cells with positive-area overlap with Mati; centres may be outside; source NoData retained",
+        "BOUNDARY_VERSION": "HDX v03; adm3_pcode PH1102509; 26 barangays",
+        "COVERAGE_FRACTION": "Companion raster contains native-coordinate cell intersection fractions; use proper area weights for area statistics",
+        "FORMULA": "100*tan(slope_degrees*pi/180)",
+        "GAP_FILL": "none",
+        "LICENCE": "CC BY-NC-SA 4.0",
+        "MASK": "All source-grid cells with positive-area overlap with the validated Mati polygon; native grid preserved",
+        "NODATA_POLICY": "Genuine source gaps retained; no gap filling",
+        "RELEASE_DATE": "2026-11-02",
+        "RELEASE_NAME": "Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02",
+        "SOURCE": "FABDEM v1-2 N06E126 and N07E126, projected to 30 m UTM52N",
+        "TERRAIN_BUFFER_METRES": "600; slope computed before city masking",
+        "UNITS": "percent"
+      },
+      "type": "continuous",
+      "unit": "percent"
+    },
+    "path": "data/releases/Mati_Environment_OpenLandMap_Texture_2026-11-12/05_Slope/Mati_Slope_Percent_FABDEM_30m_UTM52N_AllOverlap.tif",
+    "release_id": "environment-2311a822f7761b7c",
+    "status": "validated"
+  },
+  "temperature": {
+    "checksum": "de4ca4d72fd4208d5246453a5f0f7e853d2353d939fc1d163de47ec83a9332da",
+    "key": "temperature",
+    "metadata": {
+      "bounds": [
+        126.095,
+        6.255000000000003,
+        126.385,
+        7.115000000000003
+      ],
+      "breaks_method": "five equal-width display intervals over valid source values; not crop criteria",
+      "counts": {
+        "city_cell_centres": 578,
+        "missing_inside_city": 0,
+        "overlapping_cells": 755,
+        "source_nodata_within_overlap": 104,
+        "valid_cells": 651,
+        "valid_outside_city": 73,
+        "valid_outside_overlap": 0
+      },
+      "coverage_checksum": "f559146b85495253df07f8aefd497aedcef6a99ee853d460eb65d5f9df7f4b07",
+      "coverage_note": "Whole native cells may cross the outline; sample points must be inside Mati. Genuine source gaps retained.",
+      "crs": "EPSG:4326",
+      "crs_wkt": "GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AXIS[\"Latitude\",NORTH],AXIS[\"Longitude\",EAST],AUTHORITY[\"EPSG\",\"4326\"]]",
+      "depth": null,
+      "dimensions": {
+        "height": 86,
+        "width": 29
+      },
+      "display_breaks": [
+        23.184701919555664,
+        24.150035095214843,
+        25.115368270874022,
+        26.080701446533205,
+        27.046034622192384,
+        28.011367797851562
+      ],
+      "display_resampling": "bilinear; nearest validity mask",
+      "dtype": "float32",
+      "group": "Climate",
+      "label": "Mean annual air temperature",
+      "legend": [
+        {
+          "color": "#edf8fb",
+          "label": "23.18 – 24.15"
+        },
+        {
+          "color": "#b2e2e2",
+          "label": "24.15 – 25.12"
+        },
+        {
+          "color": "#66c2a4",
+          "label": "25.12 – 26.08"
+        },
+        {
+          "color": "#2ca25f",
+          "label": "26.08 – 27.05"
+        },
+        {
+          "color": "#006d2c",
+          "label": "27.05 – 28.01"
+        },
+        {
+          "color": "#a0a0a0",
+          "label": "No Data / unavailable"
+        }
+      ],
+      "mask_policy": "positive_area_overlap",
+      "maximum": 28.011367797851562,
+      "minimum": 23.184701919555664,
+      "nodata": -9999.0,
+      "offset": 0,
+      "period": {
+        "end_year": 2020,
+        "start_year": 2001
+      },
+      "resolution": [
+        0.01,
+        0.01
+      ],
+      "scale": 1,
+      "source": "Raw user-supplied DOST-PAGASA daily NetCDF archives, 2001-2020",
+      "tags": {
+        "AGGREGATION": "Equal-weight arithmetic mean of 20 annual daily-mean temperatures",
+        "AREA_OR_POINT": "Area",
+        "BOUNDARY_MASK_POLICY": "Retain whole native-grid cells with positive-area overlap with Mati; centres may be outside; source NoData retained",
+        "BOUNDARY_VERSION": "HDX v03; adm3_pcode PH1102509; 26 barangays",
+        "COVERAGE_FRACTION": "Companion raster contains native-coordinate cell intersection fractions; use proper area weights for area statistics",
+        "GAP_FILL": "none",
+        "MASK": "All source-grid cells with positive-area overlap with the validated Mati polygon; native grid preserved",
+        "MISSING_DATA_POLICY": "Every expected daily value required for annual mean; all 20 complete years required for period mean",
+        "NODATA_POLICY": "Genuine source gaps retained; no gap filling",
+        "PERIOD": "2001-2020",
+        "RELEASE_DATE": "2026-11-02",
+        "RELEASE_NAME": "Mati_Updated_Rasters_All_Overlapping_Cells_2026-11-02",
+        "SOURCE": "Raw user-supplied DOST-PAGASA daily NetCDF archives, 2001-2020",
+        "TEMPERATURE_REFRESH_DATE": "2026-11-02",
+        "TEMPERATURE_VERIFICATION": "Recomputed from all original daily tmean NetCDF archives; source SHA256 matches earlier provenance",
+        "UNITS": "degrees Celsius"
+      },
+      "type": "continuous",
+      "unit": "degrees Celsius"
+    },
+    "path": "data/releases/Mati_Environment_OpenLandMap_Texture_2026-11-12/03_Temperature/Mati_Mean_Annual_Temperature_2001-2020_C_AllOverlap.tif",
+    "release_id": "environment-2311a822f7761b7c",
+    "status": "validated"
+  },
+  "texture": {
+    "checksum": "8808b531a461cb5fc66eab8f13f77ede6fd731df9046ef7dfc18df0d6f674fec",
+    "key": "texture",
+    "metadata": {
+      "bounds": [
+        126.10620102300004,
+        6.267929643000006,
+        126.37703431300004,
+        7.1075128420000055
+      ],
+      "categories": {
+        "1": "Clay",
+        "10": "Silt",
+        "11": "Loamy sand",
+        "12": "Sand",
+        "2": "Silty clay",
+        "3": "Sandy clay",
+        "4": "Clay loam",
+        "5": "Silty clay loam",
+        "6": "Sandy clay loam",
+        "7": "Loam",
+        "8": "Silt loam",
+        "9": "Sandy loam"
+      },
+      "counts": {
+        "city_cell_centres": 13339,
+        "missing_inside_city": 237,
+        "overlapping_cells": 14222,
+        "source_nodata_within_overlap": 658,
+        "valid_cells": 13564,
+        "valid_outside_city": 462,
+        "valid_outside_overlap": 0
+      },
+      "coverage_checksum": "5a6d00ab942097c3b6d0dc5939f915aa01f747228cbd691b569ea9c8f4fb3c6d",
+      "coverage_note": "Whole native cells may cross the outline; sample points must be inside Mati. Genuine source gaps retained.",
+      "crs": "EPSG:4326",
+      "crs_wkt": "GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AXIS[\"Latitude\",NORTH],AXIS[\"Longitude\",EAST],AUTHORITY[\"EPSG\",\"4326\"]]",
+      "depth": "0–30 cm; study-derived depth average",
+      "dimensions": {
+        "height": 403,
+        "width": 130
+      },
+      "display_resampling": "nearest",
+      "dtype": "uint8",
+      "group": "Soil",
+      "label": "Soil texture",
+      "legend": [
+        {
+          "code": 1,
+          "color": "#edf8fb",
+          "label": "Clay"
+        },
+        {
+          "code": 4,
+          "color": "#b2e2e2",
+          "label": "Clay loam"
+        },
+        {
+          "code": 6,
+          "color": "#66c2a4",
+          "label": "Sandy clay loam"
+        },
+        {
+          "code": 7,
+          "color": "#2ca25f",
+          "label": "Loam"
+        },
+        {
+          "color": "#a0a0a0",
+          "label": "No Data / unavailable"
+        }
+      ],
+      "legend_checksum": "d5c1d53624bb5b8f706919e70d0ed1488857b75c8b51e248c0781d87c7c13e54",
+      "mask_policy": "positive_area_overlap",
+      "maximum": 7.0,
+      "minimum": 1.0,
+      "nodata": 0.0,
+      "offset": 0,
+      "period": null,
+      "present_codes": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "resolution": [
+        0.002083333,
+        0.002083333
+      ],
+      "scale": 1,
+      "source": "OpenLandMap mean sand and clay percentage rasters, v02, point depths 0/10/30 cm; Study-derived estimate; not an official published OpenLandMap 0–30 cm layer",
+      "tags": {
+        "AREA_OR_POINT": "Area",
+        "BOUNDARY": "HDX v03; union of 26 Mati barangays; PH1102509; valid_on 2025-02-13",
+        "BOUNDARY_MASK_POLICY": "Whole provider-grid cells with exact positive-area overlap; centres may be outside",
+        "CLASSIFICATION_REFERENCE": "USDA Soil Survey Manual 2017 chapter 3 pp.122–124",
+        "CLASS_LABELS": "{\"1\": \"Clay\", \"2\": \"Silty clay\", \"3\": \"Sandy clay\", \"4\": \"Clay loam\", \"5\": \"Silty clay loam\", \"6\": \"Sandy clay loam\", \"7\": \"Loam\", \"8\": \"Silt loam\", \"9\": \"Sandy loam\", \"10\": \"Silt\", \"11\": \"Loamy sand\", \"12\": \"Sand\"}",
+        "DEPTH_INTERVAL_CM": "0-30",
+        "DEPTH_MODEL": "Piecewise linear between 0,10,30 cm; depth-weighted, not soil-mass-weighted",
+        "DERIVATION": "For each percentage: (F0+3*F10+2*F30)/6; then USDA classification",
+        "GRID_POLICY": "Provider v02 fraction grid preserved; no horizontal resampling",
+        "LICENSE": "CC-BY-SA-4.0 for OpenLandMap data and derivative; boundary provider terms apply",
+        "NODATA_POLICY": "0; outside overlap or any required input missing/invalid; no gap filling",
+        "PRODUCT": "Derived depth-averaged USDA soil texture class, 0–30 cm",
+        "RELEASE_DATE": "2026-11-12",
+        "SILT_METHOD": "100 minus sand minus clay; invalid compositions excluded",
+        "SOURCE": "OpenLandMap mean sand and clay percentage rasters, v02, point depths 0/10/30 cm",
+        "STATUS": "Study-derived estimate; not an official published OpenLandMap 0–30 cm layer"
+      },
+      "type": "categorical",
+      "unit": "categorical code"
+    },
+    "path": "data/releases/Mati_Environment_OpenLandMap_Texture_2026-11-12/07_Soil_Texture/OpenLandMap_0-30cm_2026-11-12/Mati_Soil_Texture_OpenLandMap_Derived_0-30cm_AllOverlap.tif",
+    "release_id": "environment-2311a822f7761b7c",
+    "status": "validated"
+  }
+}

@@ -1,0 +1,253 @@
+{
+  "crops": {
+    "cacao": {
+      "elevation": {
+        "role": "required",
+        "rule": {
+          "include_maximum": true,
+          "include_minimum": true,
+          "kind": "range",
+          "maximum": 1200,
+          "minimum": 300,
+          "unit": "metres above sea level"
+        }
+      },
+      "ph": {
+        "role": "required",
+        "rule": {
+          "include_maximum": true,
+          "include_minimum": true,
+          "kind": "range",
+          "maximum": 6.5,
+          "minimum": 5.0,
+          "unit": "pH"
+        }
+      },
+      "rainfall": {
+        "role": "required",
+        "rule": {
+          "include_maximum": true,
+          "include_minimum": true,
+          "kind": "range",
+          "maximum": 2000,
+          "minimum": 1500,
+          "unit": "mm/year"
+        }
+      },
+      "slope": {
+        "role": "required",
+        "rule": {
+          "include_maximum": false,
+          "include_minimum": true,
+          "kind": "range",
+          "maximum": 8,
+          "minimum": 0,
+          "unit": "percent"
+        }
+      },
+      "temperature": {
+        "role": "required",
+        "rule": {
+          "include_maximum": true,
+          "include_minimum": true,
+          "kind": "range",
+          "maximum": 25,
+          "minimum": 23,
+          "unit": "degrees Celsius"
+        }
+      },
+      "texture": {
+        "role": "required",
+        "rule": {
+          "allowed_categories": [
+            "Clay loam",
+            "Silty clay loam",
+            "Sandy clay loam",
+            "Sandy clay",
+            "Silty clay",
+            "Clay",
+            "Heavy clay"
+          ],
+          "crosswalk": {
+            "Clay": "Clay",
+            "Clay loam": "Clay loam",
+            "Heavy clay": null,
+            "Sandy clay": "Sandy clay",
+            "Sandy clay loam": "Sandy clay loam",
+            "Silty clay": "Silty clay",
+            "Silty clay loam": "Silty clay loam"
+          },
+          "kind": "categories",
+          "unit": "categorical code"
+        }
+      }
+    },
+    "robusta": {
+      "elevation": {
+        "role": "required",
+        "rule": {
+          "include_maximum": true,
+          "include_minimum": true,
+          "kind": "range",
+          "maximum": 1200,
+          "minimum": 600,
+          "unit": "metres above sea level"
+        }
+      },
+      "ph": {
+        "role": "required",
+        "rule": {
+          "include_maximum": true,
+          "include_minimum": true,
+          "kind": "range",
+          "maximum": 6.5,
+          "minimum": 5.0,
+          "unit": "pH"
+        }
+      },
+      "rainfall": {
+        "role": "required",
+        "rule": {
+          "include_maximum": true,
+          "include_minimum": true,
+          "kind": "range",
+          "maximum": 3000,
+          "minimum": 1500,
+          "unit": "mm/year"
+        }
+      },
+      "slope": {
+        "role": "required",
+        "rule": {
+          "include_maximum": false,
+          "include_minimum": true,
+          "kind": "range",
+          "maximum": 8,
+          "minimum": 0,
+          "unit": "percent"
+        }
+      },
+      "temperature": {
+        "role": "required",
+        "rule": {
+          "include_maximum": true,
+          "include_minimum": true,
+          "kind": "range",
+          "maximum": 20.5,
+          "minimum": null,
+          "unit": "degrees Celsius"
+        }
+      },
+      "texture": {
+        "role": "required",
+        "rule": {
+          "allowed_categories": [
+            "Clay loam",
+            "Silty clay loam",
+            "Sandy clay loam",
+            "Sandy clay",
+            "Silty clay",
+            "Clay",
+            "Heavy clay"
+          ],
+          "crosswalk": {
+            "Clay": "Clay",
+            "Clay loam": "Clay loam",
+            "Heavy clay": null,
+            "Sandy clay": "Sandy clay",
+            "Sandy clay loam": "Sandy clay loam",
+            "Silty clay": "Silty clay",
+            "Silty clay loam": "Silty clay loam"
+          },
+          "kind": "categories",
+          "unit": "categorical code"
+        }
+      }
+    },
+    "ube": {
+      "elevation": {
+        "role": "required",
+        "rule": {
+          "include_maximum": true,
+          "include_minimum": true,
+          "kind": "range",
+          "maximum": 900,
+          "minimum": 0,
+          "unit": "metres above sea level"
+        }
+      },
+      "ph": {
+        "role": "required",
+        "rule": {
+          "include_maximum": true,
+          "include_minimum": true,
+          "kind": "range",
+          "maximum": 6.5,
+          "minimum": 4.8,
+          "unit": "pH"
+        }
+      },
+      "rainfall": {
+        "role": "required",
+        "rule": {
+          "include_maximum": true,
+          "include_minimum": true,
+          "kind": "range",
+          "maximum": 4000,
+          "minimum": 1200,
+          "unit": "mm/year"
+        }
+      },
+      "slope": {
+        "role": "required",
+        "rule": {
+          "include_maximum": true,
+          "include_minimum": true,
+          "kind": "range",
+          "maximum": 15,
+          "minimum": 0,
+          "unit": "percent"
+        }
+      },
+      "temperature": {
+        "role": "required",
+        "rule": {
+          "include_maximum": true,
+          "include_minimum": true,
+          "kind": "range",
+          "maximum": 30,
+          "minimum": 25,
+          "unit": "degrees Celsius"
+        }
+      },
+      "texture": {
+        "role": "required",
+        "rule": {
+          "allowed_categories": [
+            "Sandy loam",
+            "Silt loam",
+            "Clay loam"
+          ],
+          "crosswalk": {
+            "Clay loam": "Clay loam",
+            "Sandy loam": "Sandy loam",
+            "Silt loam": "Silt loam"
+          },
+          "kind": "categories",
+          "unit": "categorical code"
+        }
+      }
+    }
+  },
+  "expert_reviewed": false,
+  "interpretation": "Six supplied core criteria required for provisional analysis; drainage excluded from the active six-factor scope. Texture uses exact supplied category labels; Heavy clay has no exact current source class and is not mapped to another class.",
+  "review": {
+    "evidence": null,
+    "qualification": null,
+    "reviewed_on": null,
+    "reviewer": null
+  },
+  "source": "User-supplied documented requirements, 2026-12-01; no agricultural validation or published citations supplied",
+  "status": "provisional",
+  "version": "user-provisional-9c2b6be22f6f1e1a"
+}

@@ -1,0 +1,22 @@
+{
+  "block_metres": 5000.0,
+  "buffer_metres_per_side": 1000.0,
+  "excluded_rows": {
+    "geographic_buffer": 4675
+  },
+  "limit": "Spatial/source-cell separation reduces dependence; no field validation or guarantee of independence at every environmental scale",
+  "method": "Fixed seeded block assignment; exclude points within the per-side buffer of another partition, then purge cross-partition native cells without consulting crop labels",
+  "retained_rows": {
+    "test": 1519,
+    "train": 4829,
+    "validation": 1155
+  },
+  "shared_core_native_cells_after_exclusion": {
+    "elevation": 0,
+    "ph": 0,
+    "rainfall": 0,
+    "slope": 0,
+    "temperature": 0,
+    "texture": 0
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "analysis_manifest_sha256": "652810044a9d0fa9cbde32d85cb008a42bef3b06a2199240cc7bf958438b55c0",
+  "bundle_sha256": "3c63f7cb97fc955d2d7eb701c68e99fcc30e8545142c2b87e4a94e45757b050b",
+  "bundle_version": "mati-provisional-001-3c63f7cb97fc955d",
+  "evaluation_sha256": "9d2a7a42d9014e1913bfbb87e1ea46e3176f936921cd52ba78ad18e88dd8bc68",
+  "files": {
+    "README.txt": "b0efd9dfd55220908d5709a64a99c7cf4cd35c4461902f23f617e07ee7b465f2",
+    "cacao_not_evaluable.png": "cf787916f11734d7dc2900a2c710d3ba6d917eaa09a48a94344c94cc9f7408c8",
+    "class_distribution.png": "7df87a1d15af31d8d456d9499e3a04c062d181edc935d79f98563afcd3a1d94e",
+    "evaluation.json": "9d2a7a42d9014e1913bfbb87e1ea46e3176f936921cd52ba78ad18e88dd8bc68",
+    "label_counts.json": "c282dac62470b24bdc74a760ca6cf173d52b3c103ee1b124d7925ba3e7edd97f",
+    "model_comparison.csv": "e62d7d70ba51c427ae07949e53022e40786e047f503c0234534476013ac33214",
+    "model_evaluation.zip": "659c801e34d8d78942da2f8097d240ce1179ee7f6a690a25c9d4e76a5b8f7f02",
+    "report.html": "ee969c76fca2485894abeb08e5ea32f27d0b60cc4e5f12f29f0ff25dcb3cd49c",
+    "report.json": "0898a05e7df587bb1c934ebe68c846b86795e06492188ceeb4e6c22670c38aa4",
+    "robusta_not_evaluable.png": "1c996bfa8c0ef11c3653cbdc7423b3aaf42f93c8fe3a203f87e7754459db2c69",
+    "spatial_validation.json": "9305193a1a88e03d18227b1f7f5469485ae1a5a1a397e358fbb0971b64b28c1c",
+    "ube_accuracy.png": "2218c5962f3b31d7e7dfc20bc0db520b45b1ccb0df28f352679f806654d66b30",
+    "ube_balanced_accuracy.png": "826554be8e7bc8f4ce88e66eb7af6c661b3ea9896aba9a9be555c9bc67f6e6aa",
+    "ube_f1.png": "4fae4f525f3a1e807b88f0b0baa0b9ff0960bf90540a66473551085bf5c58ed8",
+    "ube_gradient_boosting_confusion.png": "7b7173fa3c83079b1100d11f4edcc863aeffa1b1d9e952d527be059eca889465",
+    "ube_precision.png": "97f1dde603e77c39d2d2410c4093d06ec52c2159d3a5174c06c7df829d901a80",
+    "ube_random_forest_confusion.png": "96aedfaa284db11c979f8f26ce6e313cfc3c857f0a68cd509aa2d11fe28cf9cd",
+    "ube_recall.png": "73a533c300bf08a2ef6e7ee29dc68b897f1b6c0ddf0bbf396cbc2263ddb84c27",
+    "ube_svm_confusion.png": "8f14a454152cb0f043f66329f0c3fcad9eb1d29c7de2e674aa5c0252653a1d24"
+  }
+}

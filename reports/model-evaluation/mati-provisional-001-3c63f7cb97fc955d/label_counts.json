@@ -1,0 +1,68 @@
+{
+  "cacao": {
+    "all_samples": {
+      "fails_one_or_more": 10798,
+      "insufficient_data": 1377,
+      "meets_all": 3
+    },
+    "test": {
+      "fails_one_or_more": 1320,
+      "insufficient_data": 199,
+      "meets_all": 0
+    },
+    "train": {
+      "fails_one_or_more": 4274,
+      "insufficient_data": 555,
+      "meets_all": 0
+    },
+    "validation": {
+      "fails_one_or_more": 994,
+      "insufficient_data": 158,
+      "meets_all": 3
+    }
+  },
+  "robusta": {
+    "all_samples": {
+      "fails_one_or_more": 10801,
+      "insufficient_data": 1377,
+      "meets_all": 0
+    },
+    "test": {
+      "fails_one_or_more": 1320,
+      "insufficient_data": 199,
+      "meets_all": 0
+    },
+    "train": {
+      "fails_one_or_more": 4274,
+      "insufficient_data": 555,
+      "meets_all": 0
+    },
+    "validation": {
+      "fails_one_or_more": 997,
+      "insufficient_data": 158,
+      "meets_all": 0
+    }
+  },
+  "ube": {
+    "all_samples": {
+      "fails_one_or_more": 8131,
+      "insufficient_data": 1377,
+      "meets_all": 2670
+    },
+    "test": {
+      "fails_one_or_more": 986,
+      "insufficient_data": 199,
+      "meets_all": 334
+    },
+    "train": {
+      "fails_one_or_more": 3303,
+      "insufficient_data": 555,
+      "meets_all": 971
+    },
+    "validation": {
+      "fails_one_or_more": 709,
+      "insufficient_data": 158,
+      "meets_all": 288
+    }
+  }
+}

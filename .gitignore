@@ -16,7 +16,9 @@ data/boundaries/*.gpkg
 /research/runs/
 /models/mock/generated/
 /models/provisional/*/
+!/models/provisional/mati-render-v1/
 /reports/model-evaluation/*/
+!/reports/model-evaluation/mati-provisional-001-3c63f7cb97fc955d/
 # Reversible local cleanup: keep its guide/inventory, exclude the reviewed payload.
 /review_trash/*
 !/review_trash/README.md

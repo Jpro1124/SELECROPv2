@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-04 — Enable provisional comparison on Render
+
+- Added a pinned deployment copy of the Ube Random Forest and its evaluation report so fresh Render demo instances can serve crop comparisons.
+
 ## 2026-12-04 — Show current crop requirements
 
 - Added sourced draft requirement tables for Cacao, Robusta coffee, and Ube to Criteria & Sources.

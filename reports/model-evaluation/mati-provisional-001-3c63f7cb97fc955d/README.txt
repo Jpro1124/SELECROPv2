@@ -1,0 +1,2 @@
+Open report.html for all figures and formulas. Raw CSV metrics are fractions (0–1); charts/tables display percentages.
+Model percentages and evaluation metrics are different. The selected Random Forest averages the trees' leaf class-probability estimates. Its predict_proba output is uncalibrated and targets provisional rule labels, not crop success. A missing input or absent model has no percentage. Scores here describe held-out rule-label agreement. Selection uses validation balanced accuracy, then F1, then fixed algorithm order; test data never select the winner.

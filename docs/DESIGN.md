@@ -1,5 +1,9 @@
 # Design system 0.3.0
 
+## 2026-12-04 — Shared comparison workflow on Render
+
+The assessment uses the existing API availability field for the Compare crops action on both hosts. The deployed report links and comparison requests use the bundle ID from the assessment profile.
+
 ## 2026-12-04 — Readable crop requirements
 
 Each existing crop anchor leads to a table with one row per factor. Range formatting preserves inclusive and exclusive bounds, and the shared draft badge and source accompany the three tables.

@@ -28,17 +28,23 @@ def create_app(config=None):
             app.logger.warning("Environmental kit unavailable or inconsistent; no mock fallback activated.")
     environment = Environment(registry)
     displays = Displays(registry, environment, app.config["DISPLAY_CACHE"])
+    draft = app.config["ASSESSMENT_MODE"] == "draft"
+    deployment_bundle = app.config["PROVISIONAL_DEPLOYMENT_BUNDLE"] if draft else None
+    recommendations = PracticeAssessment(registry, environment, app.config["MOCK_TRAINED_BUNDLE"],
+                                         deployment_bundle=deployment_bundle)
+    if deployment_bundle:
+        recommendations.provisional_models()
     app.extensions.update(
         registry=registry, environment=environment, displays=displays,
         raster_filters=RasterFilters(registry, displays),
-        recommendations=PracticeAssessment(registry, environment, app.config["MOCK_TRAINED_BUNDLE"]),
+        recommendations=recommendations,
         place_search=PlaceSearch(app.config["PHOTON_ENDPOINT"]),
     )
 
     @app.context_processor
     def common():
         return {"app_version": "0.3.0", "mode": app.config["ASSESSMENT_MODE"],
-                "environment_release": registry.active(), "provisional_enabled": app.config["ASSESSMENT_MODE"] == "draft" and registry.provisional_selection() is not None}
+                "environment_release": registry.active()}
 
     @app.errorhandler(AssessmentError)
     def assessment_error(error):

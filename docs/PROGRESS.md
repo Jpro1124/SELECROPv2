@@ -1,5 +1,9 @@
 # Progress — 2026-10-08
 
+## 2026-12-04 — Render bundle prepared
+
+The workspace includes the deployable provisional bundle, pinned dependencies, evaluation report, and startup wiring. A fresh database using the Render startup path serves the provisional comparison and report. The live release is pending review and publication.
+
 ## 2026-12-04 — Crop values added to Criteria & Sources
 
 Added crop tables for Cacao, Robusta coffee, and Ube. The local page renders all 18 factor rows from the provisional bundle. The same page works with the documented draft in a fresh registry.

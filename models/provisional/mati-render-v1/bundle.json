@@ -1,0 +1,62 @@
+{
+  "artifacts": {
+    "criteria.json": "ad55e8f9c8c2b61ce5be700ccf625f9130f0b27ca67379a9bdccc257b296a196",
+    "evaluation.json": "9d2a7a42d9014e1913bfbb87e1ea46e3176f936921cd52ba78ad18e88dd8bc68",
+    "model_comparison.csv": "dfedf6879a26ac8b6f6db13506caaea1cd57f8c49fff3b0d2152a4f24c1e3b28",
+    "sources.json": "f9b46aba9bd950bcb213873638ce0a1c50cdf8ff2df497b4128af1f62c9c56b0",
+    "spatial_validation.json": "9305193a1a88e03d18227b1f7f5469485ae1a5a1a397e358fbb0971b64b28c1c",
+    "ube.joblib": "dd11c1b53653e7c7c22a7c67f9995e526f3150c81747db1f4891b916c79df384"
+  },
+  "criteria_version": "user-provisional-9c2b6be22f6f1e1a",
+  "expert_reviewed": false,
+  "feature_order": [
+    "rainfall",
+    "temperature",
+    "elevation",
+    "slope",
+    "ph",
+    "texture"
+  ],
+  "kind": "provisional_real_rule_agreement",
+  "production_activation": false,
+  "research_manifest_sha256": "652810044a9d0fa9cbde32d85cb008a42bef3b06a2199240cc7bf958438b55c0",
+  "schema_version": 1,
+  "selected": {
+    "cacao": {
+      "algorithm": null,
+      "file": null,
+      "reason": "Training blocked: cacao/train needs both classes after excluding insufficient_data; counts={'fails_one_or_more': 4274}",
+      "status": "not_evaluable"
+    },
+    "robusta": {
+      "algorithm": null,
+      "file": null,
+      "reason": "Training blocked: robusta/train needs both classes after excluding insufficient_data; counts={'fails_one_or_more': 4274}",
+      "status": "not_evaluable"
+    },
+    "ube": {
+      "algorithm": "random_forest",
+      "file": "ube.joblib",
+      "reason": null,
+      "status": "evaluated"
+    }
+  },
+  "simulated": false,
+  "source_hashes": {
+    "boundary": "3986c7dfb73f0e922c57c8cf0c16a7c98ab10d36de18b402962efad69fc27279",
+    "elevation": "f57fd40e60c59b22411e692ea81ef980f27702651ee0b74f550e2f238a163a13",
+    "ph": "616c87625eb39606fe2cf02c31b9abd28ecfc2fa2f78bd762be72c60b9e64969",
+    "rainfall": "f83cf377ddfdf804b7ba029ed8124c75bf5189a29efee79d8ce8e68eeba697f2",
+    "slope": "b1caacc9b59f30bcff0e858cb042e6f4d8b9b59caf01a6da64e790a11a8fd98e",
+    "temperature": "de4ca4d72fd4208d5246453a5f0f7e853d2353d939fc1d163de47ec83a9332da",
+    "texture": "8808b531a461cb5fc66eab8f13f77ede6fd731df9046ef7dfc18df0d6f674fec"
+  },
+  "training_release": "environment-2311a822f7761b7c",
+  "version": "mati-provisional-001",
+  "versions": {
+    "joblib": "1.5.2",
+    "numpy": "2.5.3",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.1"
+  }
+}

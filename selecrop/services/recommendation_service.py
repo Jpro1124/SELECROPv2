@@ -7,16 +7,21 @@ from .mock_provider import MockProvider
 
 
 class PracticeAssessment:
-    def __init__(self, registry, environment, mock_trained_bundle=None):
+    def __init__(self, registry, environment, mock_trained_bundle=None, *, deployment_bundle=None):
         self.registry, self.environment = registry, environment
         self.mock_trained_bundle = mock_trained_bundle
+        self.deployment_bundle = deployment_bundle
 
     def provisional_models(self, release=None):
-        selected = self.registry.provisional_selection()
-        if not selected:
-            return None
+        if self.deployment_bundle:
+            path, digest = self.deployment_bundle
+        else:
+            selected = self.registry.provisional_selection()
+            if not selected:
+                return None
+            path, digest = selected["path"], selected["sha256"]
         from ..models.provisional import ProvisionalModels
-        return ProvisionalModels(self.registry, self.registry.release(release)["id"], selected["path"], selected["sha256"])
+        return ProvisionalModels(self.registry, self.registry.release(release)["id"], path, digest)
 
     def criteria_reference(self, version=None):
         model = self.provisional_models()

@@ -1,0 +1,324 @@
+{
+  "activation": "disabled; these artifacts cannot activate the web application",
+  "criteria_status": "provisional",
+  "crops": {
+    "cacao": {
+      "candidates": {
+        "gradient_boosting": {
+          "reason": "Training blocked: cacao/train needs both classes after excluding insufficient_data; counts={'fails_one_or_more': 4274}",
+          "status": "not_trained",
+          "test": null,
+          "validation": null
+        },
+        "random_forest": {
+          "reason": "Training blocked: cacao/train needs both classes after excluding insufficient_data; counts={'fails_one_or_more': 4274}",
+          "status": "not_trained",
+          "test": null,
+          "validation": null
+        },
+        "svm": {
+          "reason": "Training blocked: cacao/train needs both classes after excluding insufficient_data; counts={'fails_one_or_more': 4274}",
+          "status": "not_trained",
+          "test": null,
+          "validation": null
+        }
+      },
+      "reason": "Training blocked: cacao/train needs both classes after excluding insufficient_data; counts={'fails_one_or_more': 4274}",
+      "selected": null,
+      "split_counts": {
+        "test": {
+          "fails_one_or_more": 1320,
+          "insufficient_data": 199
+        },
+        "train": {
+          "fails_one_or_more": 4274,
+          "insufficient_data": 555
+        },
+        "validation": {
+          "fails_one_or_more": 994,
+          "insufficient_data": 158,
+          "meets_all": 3
+        }
+      },
+      "status": "not_evaluable"
+    },
+    "robusta": {
+      "candidates": {
+        "gradient_boosting": {
+          "reason": "Training blocked: robusta/train needs both classes after excluding insufficient_data; counts={'fails_one_or_more': 4274}",
+          "status": "not_trained",
+          "test": null,
+          "validation": null
+        },
+        "random_forest": {
+          "reason": "Training blocked: robusta/train needs both classes after excluding insufficient_data; counts={'fails_one_or_more': 4274}",
+          "status": "not_trained",
+          "test": null,
+          "validation": null
+        },
+        "svm": {
+          "reason": "Training blocked: robusta/train needs both classes after excluding insufficient_data; counts={'fails_one_or_more': 4274}",
+          "status": "not_trained",
+          "test": null,
+          "validation": null
+        }
+      },
+      "reason": "Training blocked: robusta/train needs both classes after excluding insufficient_data; counts={'fails_one_or_more': 4274}",
+      "selected": null,
+      "split_counts": {
+        "test": {
+          "fails_one_or_more": 1320,
+          "insufficient_data": 199
+        },
+        "train": {
+          "fails_one_or_more": 4274,
+          "insufficient_data": 555
+        },
+        "validation": {
+          "fails_one_or_more": 997,
+          "insufficient_data": 158
+        }
+      },
+      "status": "not_evaluable"
+    },
+    "ube": {
+      "candidates": {
+        "gradient_boosting": {
+          "parameters": {
+            "ccp_alpha": 0.0,
+            "criterion": "friedman_mse",
+            "init": null,
+            "learning_rate": 0.1,
+            "loss": "log_loss",
+            "max_depth": 3,
+            "max_features": null,
+            "max_leaf_nodes": null,
+            "min_impurity_decrease": 0.0,
+            "min_samples_leaf": 1,
+            "min_samples_split": 2,
+            "min_weight_fraction_leaf": 0.0,
+            "n_estimators": 100,
+            "n_iter_no_change": null,
+            "random_state": 42,
+            "subsample": 1.0,
+            "tol": 0.0001,
+            "validation_fraction": 0.1,
+            "verbose": 0,
+            "warm_start": false
+          },
+          "test": {
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "confusion_matrix": [
+              [
+                986,
+                0
+              ],
+              [
+                0,
+                334
+              ]
+            ],
+            "confusion_order": [
+              "fails_one_or_more",
+              "meets_all"
+            ],
+            "f1": 1.0,
+            "positive_label": "meets_all",
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "validation": {
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "confusion_matrix": [
+              [
+                709,
+                0
+              ],
+              [
+                0,
+                288
+              ]
+            ],
+            "confusion_order": [
+              "fails_one_or_more",
+              "meets_all"
+            ],
+            "f1": 1.0,
+            "positive_label": "meets_all",
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "random_forest": {
+          "parameters": {
+            "bootstrap": true,
+            "ccp_alpha": 0.0,
+            "class_weight": "balanced",
+            "criterion": "gini",
+            "max_depth": null,
+            "max_features": "sqrt",
+            "max_leaf_nodes": null,
+            "max_samples": null,
+            "min_impurity_decrease": 0.0,
+            "min_samples_leaf": 1,
+            "min_samples_split": 2,
+            "min_weight_fraction_leaf": 0.0,
+            "monotonic_cst": null,
+            "n_estimators": 300,
+            "n_jobs": 1,
+            "oob_score": false,
+            "random_state": 42,
+            "verbose": 0,
+            "warm_start": false
+          },
+          "test": {
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "confusion_matrix": [
+              [
+                986,
+                0
+              ],
+              [
+                0,
+                334
+              ]
+            ],
+            "confusion_order": [
+              "fails_one_or_more",
+              "meets_all"
+            ],
+            "f1": 1.0,
+            "positive_label": "meets_all",
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "validation": {
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "confusion_matrix": [
+              [
+                709,
+                0
+              ],
+              [
+                0,
+                288
+              ]
+            ],
+            "confusion_order": [
+              "fails_one_or_more",
+              "meets_all"
+            ],
+            "f1": 1.0,
+            "positive_label": "meets_all",
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "svm": {
+          "parameters": {
+            "C": 1.0,
+            "break_ties": false,
+            "cache_size": 200,
+            "class_weight": "balanced",
+            "coef0": 0.0,
+            "decision_function_shape": "ovr",
+            "degree": 3,
+            "gamma": "scale",
+            "kernel": "rbf",
+            "max_iter": -1,
+            "probability": false,
+            "random_state": 42,
+            "shrinking": true,
+            "tol": 0.001,
+            "verbose": false
+          },
+          "test": {
+            "accuracy": 0.9734848484848485,
+            "balanced_accuracy": 0.9822515212981744,
+            "confusion_matrix": [
+              [
+                951,
+                35
+              ],
+              [
+                0,
+                334
+              ]
+            ],
+            "confusion_order": [
+              "fails_one_or_more",
+              "meets_all"
+            ],
+            "f1": 0.9502133712660028,
+            "positive_label": "meets_all",
+            "precision": 0.9051490514905149,
+            "recall": 1.0
+          },
+          "validation": {
+            "accuracy": 0.958876629889669,
+            "balanced_accuracy": 0.9710860366713681,
+            "confusion_matrix": [
+              [
+                668,
+                41
+              ],
+              [
+                0,
+                288
+              ]
+            ],
+            "confusion_order": [
+              "fails_one_or_more",
+              "meets_all"
+            ],
+            "f1": 0.93354943273906,
+            "positive_label": "meets_all",
+            "precision": 0.8753799392097265,
+            "recall": 1.0
+          }
+        }
+      },
+      "excluded_insufficient": 1377,
+      "features": [
+        "rainfall",
+        "temperature",
+        "elevation",
+        "slope",
+        "ph",
+        "texture"
+      ],
+      "selected": "random_forest",
+      "selected_file": "ube_selected.joblib",
+      "selected_sha256": "dd11c1b53653e7c7c22a7c67f9995e526f3150c81747db1f4891b916c79df384",
+      "split_counts": {
+        "test": {
+          "fails_one_or_more": 986,
+          "meets_all": 334
+        },
+        "train": {
+          "fails_one_or_more": 3303,
+          "meets_all": 971
+        },
+        "validation": {
+          "fails_one_or_more": 709,
+          "meets_all": 288
+        }
+      },
+      "status": "evaluated"
+    }
+  },
+  "expert_reviewed": false,
+  "joblib": "1.5.2",
+  "numpy": "2.5.3",
+  "python": "3.14.3",
+  "seed": 42,
+  "selection": "validation balanced accuracy first; validation F1 tie-break; fixed algorithm order final tie-break",
+  "sklearn": "1.8.0",
+  "status": "provisional_rule_agreement",
+  "target": "Agreement with user-supplied unvalidated rules, not field outcomes",
+  "test_policy": "selection locked before test scoring; no refit or tuning on test data"
+}

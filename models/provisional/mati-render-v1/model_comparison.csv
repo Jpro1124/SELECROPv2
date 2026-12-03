@@ -1,0 +1,19 @@
+crop,algorithm,partition,status,selected,accuracy,balanced_accuracy,precision,recall,f1,tn,fp,fn,tp,reason
+cacao,random_forest,validation,not_evaluable,False,,,,,,,,,,Training blocked: cacao/train needs both classes after excluding insufficient_data; counts={'fails_one_or_more': 4274}
+cacao,random_forest,test,not_evaluable,False,,,,,,,,,,Training blocked: cacao/train needs both classes after excluding insufficient_data; counts={'fails_one_or_more': 4274}
+cacao,svm,validation,not_evaluable,False,,,,,,,,,,Training blocked: cacao/train needs both classes after excluding insufficient_data; counts={'fails_one_or_more': 4274}
+cacao,svm,test,not_evaluable,False,,,,,,,,,,Training blocked: cacao/train needs both classes after excluding insufficient_data; counts={'fails_one_or_more': 4274}
+cacao,gradient_boosting,validation,not_evaluable,False,,,,,,,,,,Training blocked: cacao/train needs both classes after excluding insufficient_data; counts={'fails_one_or_more': 4274}
+cacao,gradient_boosting,test,not_evaluable,False,,,,,,,,,,Training blocked: cacao/train needs both classes after excluding insufficient_data; counts={'fails_one_or_more': 4274}
+robusta,random_forest,validation,not_evaluable,False,,,,,,,,,,Training blocked: robusta/train needs both classes after excluding insufficient_data; counts={'fails_one_or_more': 4274}
+robusta,random_forest,test,not_evaluable,False,,,,,,,,,,Training blocked: robusta/train needs both classes after excluding insufficient_data; counts={'fails_one_or_more': 4274}
+robusta,svm,validation,not_evaluable,False,,,,,,,,,,Training blocked: robusta/train needs both classes after excluding insufficient_data; counts={'fails_one_or_more': 4274}
+robusta,svm,test,not_evaluable,False,,,,,,,,,,Training blocked: robusta/train needs both classes after excluding insufficient_data; counts={'fails_one_or_more': 4274}
+robusta,gradient_boosting,validation,not_evaluable,False,,,,,,,,,,Training blocked: robusta/train needs both classes after excluding insufficient_data; counts={'fails_one_or_more': 4274}
+robusta,gradient_boosting,test,not_evaluable,False,,,,,,,,,,Training blocked: robusta/train needs both classes after excluding insufficient_data; counts={'fails_one_or_more': 4274}
+ube,random_forest,validation,evaluated,True,1.0,1.0,1.0,1.0,1.0,709,0,0,288,
+ube,random_forest,test,evaluated,True,1.0,1.0,1.0,1.0,1.0,986,0,0,334,
+ube,svm,validation,evaluated,False,0.958876629889669,0.9710860366713681,0.8753799392097265,1.0,0.93354943273906,668,41,0,288,
+ube,svm,test,evaluated,False,0.9734848484848485,0.9822515212981744,0.9051490514905149,1.0,0.9502133712660028,951,35,0,334,
+ube,gradient_boosting,validation,evaluated,False,1.0,1.0,1.0,1.0,1.0,709,0,0,288,
+ube,gradient_boosting,test,evaluated,False,1.0,1.0,1.0,1.0,1.0,986,0,0,334,

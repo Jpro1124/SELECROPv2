@@ -1,5 +1,9 @@
 # Verification — app/design 0.3.0
 
+## 2026-12-04 — Render provisional deployment
+
+The backend suite ran 109 cases, with 94 passes and 15 optional historical-kit skips. The Render startup integration test creates a fresh registry, verifies readiness for Compare crops, checks a pinned assessment with the Ube model probability, and opens the matching evaluation page and chart. All 45 frontend tests passed. Preflight verified 110 GIS checksums and 27 provisional deployment files. The live deployment is pending.
+
 ## 2026-12-04 — Crop requirement table checks
 
 All 10 provisional backend tests passed. The page regression verifies all three tables with and without a selected bundle, including the exclusive slope limit and the one-sided Robusta temperature range. A Flask smoke check rendered 18 rows with the actual local configuration and verified the criteria API response. Deployment preflight verified 110 package checksums.

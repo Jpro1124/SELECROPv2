@@ -59,12 +59,42 @@ def verify_index(project, required):
                          "List them with: git ls-files -ci --exclude-standard")
 
 
+def verify_provisional_assets(project):
+    from selecrop.config import RENDER_PROVISIONAL_BUNDLE
+    from selecrop.gis import checksum
+
+    relative, expected_bundle = RENDER_PROVISIONAL_BUNDLE
+    bundle_dir = project / relative
+    bundle_manifest = bundle_dir / "bundle.json"
+    if checksum(bundle_manifest) != expected_bundle:
+        raise ValueError("Render provisional bundle checksum mismatch")
+    bundle = json.loads(bundle_manifest.read_text(encoding="utf-8"))
+    version = bundle["version"] + "-" + expected_bundle[:16]
+    report_dir = project / "reports/model-evaluation" / version
+    report_manifest = report_dir / "manifest.json"
+    report = json.loads(report_manifest.read_text(encoding="utf-8"))
+    evaluation = bundle["artifacts"]["evaluation.json"]
+    if (report["bundle_version"] != version or report["bundle_sha256"] != expected_bundle
+            or report["evaluation_sha256"] != evaluation or report["files"]["evaluation.json"] != evaluation):
+        raise ValueError("Render report does not match the provisional bundle")
+
+    required = {bundle_manifest, report_manifest}
+    for directory, artifacts in ((bundle_dir, bundle["artifacts"]), (report_dir, report["files"])):
+        for name, expected in artifacts.items():
+            path = directory / name
+            if path.resolve().parent != directory or checksum(path) != expected:
+                raise ValueError(f"Provisional deployment asset failed verification: {name}")
+            required.add(path)
+    return required
+
+
 def required_project_files(project):
     """Include nested application packages when checking a deployable checkout."""
     project = Path(project)
     files = {project / name for name in ("app.py", "requirements.txt", "requirements-render.txt", "render.yaml",
                                          ".python-version", ".github/workflows/checks.yml", "scripts/check_deployment.py",
-                                         "selecrop_logo-removebg-preview.png")}
+                                         "selecrop_logo-removebg-preview.png",
+                                         "data/crop_requirements/draft/manuscript_2026-12-01.json")}
     files.update((project / "selecrop").rglob("*.py"))
     files.add(project / "models/mock/crop_models.json")
     for folder in ("static", "templates"):
@@ -80,11 +110,13 @@ def main():
     project = Path(__file__).resolve().parent.parent
     try:
         required, report = verify_bundle(DEFAULT_ENVIRONMENT_MANIFEST)
+        provisional = verify_provisional_assets(project)
+        report["provisional_files"] = len(provisional)
         if args.check_index:
-            verify_index(project, required | required_project_files(project))
+            verify_index(project, required | provisional | required_project_files(project))
             report["git_index"] = "ready"
         print(json.dumps(report, indent=2))
-    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+    except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as error:
         print(f"Deployment preflight failed: {error}", file=sys.stderr)
         return 1
     return 0

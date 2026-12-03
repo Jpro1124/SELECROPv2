@@ -1,5 +1,9 @@
 # Feature register — app/design 0.3.0
 
+## 2026-12-04 — Provisional crop comparison for the Render demo
+
+The draft deployment loads a bundled Ube Random Forest so **Compare crops** can open the three crop checks from land conditions. The matching evaluation report and downloads are included. Cacao and Robusta coffee retain their model-unavailable status.
+
 ## 2026-12-04 — Current crop requirement tables
 
 Criteria & Sources displays the six current requirement values for each crop, including ranges, units, and soil texture categories. The page identifies the source and shows that agricultural review is pending.
