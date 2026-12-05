@@ -121,10 +121,11 @@ test('service errors do not unlock profile and clearing removes browser selectio
   assert.equal(ui.storage.size,0); assert.equal(ui.get('load-profile').disabled,true);
 });
 
-test('mobile drawer hides closed links, manages focus, and restores desktop navigation', () => {
+for (const page of ['home', 'assess']) test(`${page} drawer manages focus and respects the desktop navigation layout`, () => {
   const nodes = new Map(['menu-toggle','menu-icon','sidebar-toggle','sidebar','menu-backdrop','.app-shell'].map(id => [id,new Element()]));
   const links = [new Element(),new Element()]; const events = {};
   const document = {body:new Element(),getElementById:id => nodes.get(id),querySelector:selector => nodes.get(selector),addEventListener:(type,fn) => events[type] = fn,activeElement:null};
+  document.body.dataset.page = page;
   links.forEach(link => link.focus = () => document.activeElement = link);
   nodes.get('menu-toggle').focus = () => document.activeElement = nodes.get('menu-toggle');
   nodes.get('sidebar').querySelector = () => links[0]; nodes.get('sidebar').querySelectorAll = () => links;
@@ -140,10 +141,22 @@ test('mobile drawer hides closed links, manages focus, and restores desktop navi
   document.activeElement=links.at(-1);
   events.keydown({key:'Tab',preventDefault() {}});
   assert.equal(document.activeElement,nodes.get('menu-toggle'));
-  events.keydown({key:'Escape'});
+  events.keydown({key:'Escape',preventDefault() {}});
   assert.equal(nodes.get('sidebar').inert,true); assert.equal(document.activeElement,nodes.get('menu-toggle'));
   assert.equal(nodes.get('.app-shell').inert,false);
-  media.matches = false; media.change(); assert.equal(nodes.get('sidebar').inert,false);
+  media.matches = false; media.change();
+  assert.equal(nodes.get('sidebar').inert,page === 'assess');
+  if (page === 'assess') {
+    nodes.get('menu-toggle').emit('click');
+    assert.equal(nodes.get('menu-toggle').attributes['aria-expanded'],'true');
+    events.keydown({key:'Escape',preventDefault() {}});
+    assert.equal(nodes.get('menu-toggle').attributes['aria-expanded'],'false');
+    assert.equal(document.activeElement,nodes.get('menu-toggle'));
+    nodes.get('menu-toggle').emit('click');
+    nodes.get('menu-backdrop').emit('click');
+    assert.equal(nodes.get('sidebar').inert,true);
+    return;
+  }
   nodes.get('sidebar-toggle').emit('click');
   assert.equal(document.body.classList.contains('sidebar-collapsed'),true);
   assert.equal(nodes.get('sidebar-toggle').attributes['aria-expanded'],'false');
@@ -201,7 +214,7 @@ test('configured factor toggles add and remove overlays with legends; failed til
   const layer={key:'rainfall',label:'Annual rainfall',available:true,version:'test',tile_url:'https://example.org/{z}/{x}/{y}.png',attribution:'Test source',legend:[{color:'#24583c',label:'Test class'}]};
   const ui=workspace(async () => ok({layers:[layer]}),true);ui.select();await ui.get('layers-toggle').emit('click');
   const checkbox=ui.get('layers-list').children[0].children[0];assert.equal(checkbox.disabled,false);
-  checkbox.checked=true;checkbox.emit('change');assert.equal(ui.map.active.size,2);assert.equal(ui.get('map-legend').hidden,false);
+  checkbox.checked=true;checkbox.emit('change');assert.equal(ui.map.active.size,2);assert.equal(ui.get('map-legend').hidden,true);
   const firstOverlay=[...ui.map.active].find(item => item.url===layer.tile_url);
   checkbox.checked=false;checkbox.emit('change');assert.equal(ui.map.active.size,1);assert.equal(ui.get('map-legend').hidden,true);
   checkbox.checked=true;checkbox.emit('change');
@@ -414,16 +427,18 @@ test('real provisional profiles show readable land conditions and enable recomme
   assert.match(results,/model-evaluation\?bundle=provisional-bundle/);
 });
 
-test('legend starts enabled, can be hidden independently, and stays hidden across overlay changes', async () => {
+test('legend starts closed, opens on request, and stays closed across overlay changes', async () => {
   const ui=workspace(async url => ok(url.startsWith('/api/boundary') ? boundaryResponse : realLayers),true,true);
   await settled();
-  assert.equal(ui.get('map-legend').hidden,false);
-  assert.equal(ui.get('legend-toggle').attributes['aria-pressed'],'true');
-  assert.equal(ui.get('legend-toggle').attributes['aria-expanded'],'true');
-  const originalLayers=ui.map.active.size;
-  ui.get('legend-toggle').emit('click');
   assert.equal(ui.get('map-legend').hidden,true);
   assert.equal(ui.get('legend-toggle').attributes['aria-pressed'],'false');
+  assert.equal(ui.get('legend-toggle').attributes['aria-expanded'],'false');
+  const originalLayers=ui.map.active.size;
+  ui.get('legend-toggle').emit('click');
+  assert.equal(ui.get('map-legend').hidden,false);
+  assert.equal(ui.get('legend-toggle').attributes['aria-expanded'],'true');
+  ui.get('legend-toggle').emit('click');
+  assert.equal(ui.get('map-legend').hidden,true);
   assert.equal(ui.map.active.size,originalLayers);
   const texture=ui.get('layers-list').children[1].children[0]; texture.checked=true; texture.emit('change');
   assert.equal(ui.get('map-legend').hidden,true);

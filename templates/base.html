@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1{% if active == 'assess' %}, viewport-fit=cover{% endif %}">
   <meta name="theme-color" content="#24583c"><meta name="referrer" content="strict-origin-when-cross-origin">
   <title>{{ title }} · SELECROP</title>
   <link rel="icon" href="{{ url_for('logo') }}" type="image/png">
@@ -12,7 +12,10 @@
 </head>
 <body data-page="{{ active }}" data-mode="{{ mode }}" data-gis="{{ 'true' if mode == 'draft' else 'false' }}">
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="mobile-bar"><a href="/" class="mobile-brand"><img src="{{ url_for('logo') }}" alt="">SELECROP</a><button id="menu-toggle" class="icon-button" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar"><span id="menu-icon" aria-hidden="true">☰</span><span>Menu</span></button></div>
+  <div class="mobile-bar{% if active == 'assess' %} assess-navigation{% endif %}">
+    {% if active != 'assess' %}<a href="/" class="mobile-brand" aria-label="SELECROP Home"><img src="{{ url_for('logo') }}" alt="">SELECROP</a>{% endif %}
+    <button id="menu-toggle" class="icon-button" type="button" aria-label="Menu, open navigation" aria-expanded="false" aria-controls="sidebar"><span id="menu-icon" aria-hidden="true">☰</span><span>Menu</span></button>
+  </div>
   <button id="menu-backdrop" class="menu-backdrop" tabindex="-1" aria-label="Close navigation" hidden></button>
   <aside id="sidebar" class="sidebar">
     <div class="sidebar-heading"><a class="brand" href="/" aria-label="SELECROP Home"><img src="{{ url_for('logo') }}" alt="SELECROP logo"><span class="brand-text">SELECROP</span></a><button id="sidebar-toggle" class="sidebar-toggle" aria-label="Collapse sidebar" aria-expanded="true" aria-controls="sidebar" title="Collapse sidebar"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#panel"></use></svg></button></div>
@@ -24,7 +27,9 @@
     <div class="sidebar-bottom"><div class="coverage"><svg class="icon" aria-hidden="true"><use href="{{ url_for('static', filename='icons.svg') }}#pin"></use></svg><div><strong>Mati City</strong><small>Davao Oriental, Philippines</small></div></div><div class="build-label"><span class="status-dot"></span> Research prototype <span>v{{ app_version }}</span></div></div>
   </aside>
   <div class="app-shell">
+    {% if active != 'assess' %}
     <header class="topbar"><span>Location-Based Crop Recommendation</span><span class="mode-badge live-clock" title="Current Philippine date and time; environmental values retain their source periods"><span class="status-dot" aria-hidden="true"></span><span>Date &amp; time</span><time id="live-clock" aria-live="off"><span id="clock-date">Philippine date</span> <span id="clock-time">Time</span></time></span></header>
+    {% endif %}
     <main id="main" class="{% if active == 'assess' %}map-main{% endif %}" tabindex="-1">{% block content %}{% endblock %}</main>
     <footer class="app-footer"><span>SELECROP · Environmental insights for informed decisions</span><span>Selected-point screening · No cultivation guarantees</span></footer>
   </div>

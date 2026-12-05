@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-05 — More space on the assessment map
+
+- Placed Filter above Map layers in the upper right and sized both buttons to fit their labels.
+
+- Moved the assessment Menu to the left of search and aligned its navigation panel beneath it.
+
+- Removed the assessment map’s floating logo and moved search beside Menu. Made the selected-location card’s fonts, buttons and spacing scale with the viewport.
+
+## 2026-12-05 — Compact selected-location card
+
+- Reduced the selected-location card’s footprint on narrow and short screens and anchored it just above the bottom controls.
+
+## 2026-12-05 — Floating Menu and closed legend
+
+- Replaced the assessment header with a floating logo chip and Menu, and made the legend closed on first load.
+
 ## 2026-12-04 — Cacao farm hero and assessment labels
 
 - Added responsive WebP versions of the supplied cacao photo and refreshed the homepage hero.

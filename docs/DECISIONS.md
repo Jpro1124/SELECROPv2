@@ -1,5 +1,21 @@
 # Decisions
 
+## 2026-12-05 — Use the assessment top row for search
+
+Place Filter above Map layers and align both buttons to the right. Let each button size to its own content. Use the short Filter label on phones and keep the existing accessible name, Find areas by condition.
+
+The follow-up places Menu to the left of search. The existing navigation and search controls retain their behavior.
+
+Remove the floating brand chip from the assessment canvas and place search beside the Menu. Keep card font and button sizes fluid within readable and tappable bounds.
+
+## 2026-12-05 — Size the selected-location card to the map
+
+Use responsive CSS for the card’s footprint and bottom offset. Keep the full place text and the existing details disclosure.
+
+## 2026-12-05 — Reuse navigation on the assessment map
+
+The assessment opens the existing navigation as a floating panel on desktop and mobile. It reuses the same links and keyboard behavior. Menu state is independent of the legend and map tool state.
+
 ## 2026-12-04 — Label crop actions by result status
 
 Use Recommend Crops for the validated response and Compare Provisional Crops for the existing provisional bundle. Keep the existing availability checks and demo path. The visible Map layers, Find areas by condition, and Use my location controls fit at the checked phone widths.

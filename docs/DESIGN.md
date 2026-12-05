@@ -1,5 +1,21 @@
 # Design system 0.3.0
 
+## 2026-12-05 — Fluid sizing for the selection card
+
+The upper-right controls use separate rounded buttons sized to their labels, with a gap between them and the same safe-area-aware inset as Menu. At phone widths the compact Filter label leaves room for search.
+
+The assessment aligns Menu, the search bar, and their panels using the shared menu width and gap.
+
+The card uses bounded viewport-relative sizes for its footprint, text, padding and controls. The search bar uses the space to the left of Menu, and the assessment navigation panel retains the brand.
+
+## 2026-12-05 — Bottom-anchored selection card
+
+The compact card keeps its summary and primary action side by side. A safe-area-aware offset clears the Legend and location buttons, and expanded details can scroll within the card.
+
+## 2026-12-05 — Floating map controls
+
+The assessment reserves a safe-area-aware top row for the logo chip and Menu. Search sits below, with the tool buttons stacked beneath search on phones. The narrow-screen legend key scrolls within the available space.
+
 ## 2026-12-04 — Responsive photo and crop tables
 
 The homepage pairs warm off-white copy with the cacao photo on desktop and stacks them on phones. The photo frame keeps both foreground pods visible. At narrow widths the profile footer stacks its message and action, and the crop tables use compact column widths and padding.

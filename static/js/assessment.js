@@ -12,7 +12,7 @@
   let selected = null, profile = null, results = null, marker = null, map = null;
   let epoch = 0, controller = null, busy = false, activeModal = null;
   let searchEpoch = 0, searchController = null, selectionIntent = 0;
-  let layerDefinitions = [], layersLoaded = false, legendEnabled = true;
+  let layerDefinitions = [], layersLoaded = false, legendEnabled = false;
   let filterEpoch = 0, filterController = null, filterBusy = false, filterOverlay = null, filterResult = null, filterAnnouncement = null;
   const filterInputs = new Map();
   const overlays = new Map();
@@ -774,7 +774,7 @@
     invalidateFilters('Filters cleared. Set ranges or categories to search again.');
   });
   document.addEventListener('keydown', event => {
-    if (event.key !== 'Escape') return;
+    if (event.defaultPrevented || event.key !== 'Escape') return;
     if (!$('selection-tools').hidden) {
       const open = [...filterInputs.values()].find(controls => controls.menu.open);
       if (open) { open.menu.open = false; open.summary.focus(); event.preventDefault(); return; }

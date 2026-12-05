@@ -1,5 +1,21 @@
 # Progress — 2026-10-08
 
+## 2026-12-05 — Assessment map space and card scaling
+
+Placed Filter above Map layers in the map’s upper-right area and sized both buttons to their labels.
+
+Moved the assessment Menu to the left of the search field.
+
+Removed the floating logo from the assessment map and verified the smaller selected-location card in Chrome at narrow phone widths.
+
+## 2026-12-05 — Selected-location card sizing
+
+Adjusted the card’s position and size for phone and short viewports. Verified the selected Central (Pob.) point on the local assessment page.
+
+## 2026-12-05 — Assessment map navigation and legend
+
+Updated the assessment layout and made the legend closed on first load. Checked the local map in Chrome on desktop and in a 320 px phone viewport.
+
 ## 2026-12-04 — Homepage photo and assessment refresh
 
 Integrated the supplied cacao photo, updated assessment and Help labels, and refined crop table layout. Verified the updated pages in Chrome and confirmed that Start Assessment reaches the map.

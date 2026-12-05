@@ -1,5 +1,21 @@
 # Verification — app/design 0.3.0
 
+## 2026-12-05 — Fluid selection card verification
+
+All 46 frontend tests passed. A Flask smoke check confirmed that Filter precedes Map layers in the page markup and that the stylesheet allows independent button widths. Browser visual verification is pending.
+
+All 46 frontend tests passed after moving Menu to the left of search. The layout change was checked in the stylesheet.
+
+All 46 frontend tests passed. Flask rendered the assessment without the floating logo and served its stylesheet. Chrome verified the top row and card at 320 and 390 px and opened View Land Conditions at 320 px.
+
+## 2026-12-05 — Compact card verification
+
+All 46 frontend tests passed. Chrome verified that a selected Mati City point stays above the bottom controls at 320 × 463 px, with its coordinates and primary action visible. The desktop card remained bottom-centered when the viewport widened.
+
+## 2026-12-05 — Assessment navigation and legend
+
+All 46 frontend tests and 15 targeted backend tests passed. Verified the desktop and 320 px layout in Chrome, including the boundary, attribution, Legend toggle, Enter to open the menu, and the focus ring after Escape.
+
 ## 2026-12-04 — Cacao hero and responsive layout
 
 Chrome loaded the cacao hero and kept both foreground pods visible on desktop and at 390 px. Start Assessment opened the map, and a real inside-city profile displayed Compare Provisional Crops below Climate, Terrain, and Soil. Measured zero horizontal page overflow on Home, Assess, Criteria & Sources, and Help at 320, 390, and 1440 px. The crop tables fit at all three widths. All 45 frontend tests and 10 targeted backend tests passed. The validated and unavailable actions were covered by frontend fixtures.

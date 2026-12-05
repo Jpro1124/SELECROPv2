@@ -1,5 +1,21 @@
 # Feature register — app/design 0.3.0
 
+## 2026-12-05 — Assessment map space
+
+Filter sits above Map layers in the upper-right area of the assessment map. Both buttons fit their labels. Menu uses the same white and green colors.
+
+Menu sits to the left of the search bar and opens the navigation panel beneath it.
+
+The assessment map shows search and Menu along its top edge. The selected-location card scales its text, actions, width and padding with the viewport and stays above the bottom controls on phones.
+
+## 2026-12-05 — Compact selected-location card
+
+The map’s selected-location card uses a compact layout on narrow or short screens and stays above the bottom map controls.
+
+## 2026-12-05 — Floating assessment navigation
+
+On /assess, the logo chip and Menu float above the map, with search below. The Menu opens the existing site links. The Legend button starts closed and opens its key on request.
+
 ## 2026-12-04 — Cacao farm homepage and assessment actions
 
 Home uses the supplied cacao farm photo in a responsive WebP hero. View Land Conditions opens the selected point’s profile. The footer shows Recommend Crops for validated results, Compare Provisional Crops for the draft comparison, or a short availability message. Help uses the same labels.
