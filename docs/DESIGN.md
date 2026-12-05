@@ -1,5 +1,9 @@
 # Design system 0.3.0
 
+## 2026-12-05 — Shared mobile Menu and page spacing
+
+The shared mobile Menu uses a 13 px label, a 44 px tap target, and the assessment palette. Phone layouts use tighter side spacing and card padding.
+
 ## 2026-12-05 — Fluid sizing for the selection card
 
 The upper-right controls use separate rounded buttons sized to their labels, with a gap between them and the same safe-area-aware inset as Menu. At phone widths the compact Filter label leaves room for search.

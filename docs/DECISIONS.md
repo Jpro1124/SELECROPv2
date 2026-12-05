@@ -1,5 +1,9 @@
 # Decisions
 
+## 2026-12-05 — Shared mobile Menu and page spacing
+
+Use one stylesheet for Menu typography, colors and tap size. Keep focus within the open navigation by disabling the background and the mobile brand link while the Menu is open.
+
 ## 2026-12-05 — Use the assessment top row for search
 
 Place Filter above Map layers and align both buttons to the right. Let each button size to its own content. Use the short Filter label on phones and keep the existing accessible name, Find areas by condition.

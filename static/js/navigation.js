@@ -4,6 +4,7 @@
   const sidebar = document.getElementById('sidebar');
   const backdrop = document.getElementById('menu-backdrop');
   const shell = document.querySelector('.app-shell');
+  const brand = document.querySelector('.mobile-brand');
   const mapNavigation = document.body.dataset.page === 'assess';
   const media = window.matchMedia('(max-width: 650px)');
   let collapsed = false;
@@ -21,6 +22,7 @@
     sidebar.classList.toggle('open', open);
     sidebar.inert = (mapNavigation || media.matches) && !open;
     shell.inert = open;
+    if (brand) brand.inert = open;
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Menu, close navigation' : 'Menu, open navigation');
     document.getElementById('menu-icon').textContent = open ? '×' : '☰';

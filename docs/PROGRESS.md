@@ -1,5 +1,9 @@
 # Progress — 2026-10-08
 
+## 2026-12-05 — Shared mobile Menu and page spacing
+
+Matched the mobile Menu across the public pages and tightened Home, Criteria & Sources, and Help for phone widths.
+
 ## 2026-12-05 — Assessment map space and card scaling
 
 Placed Filter above Map layers in the map’s upper-right area and sized both buttons to their labels.

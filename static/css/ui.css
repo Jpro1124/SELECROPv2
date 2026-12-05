@@ -36,7 +36,26 @@ main:not(.map-main){animation:page-arrive .45s var(--ease) both}.page-heading h1
 .sidebar nav { margin-top: 24px; }
 .sidebar .nav-link { min-height: 44px; color: var(--ink); }
 .sidebar .nav-link.active { color: var(--green-dark); }
-.mobile-bar .icon-button { width: auto; min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; gap: 8px; padding-inline: 12px; }
+.mobile-bar .icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  min-height: 44px;
+  gap: 8px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: #fff;
+  box-shadow: var(--shadow);
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+}
+.mobile-bar #menu-icon { width: 18px; font-size: 17px; text-align: center; }
+.mobile-bar .icon-button:hover, .mobile-bar .icon-button[aria-expanded="true"] { background: #edf3e7; }
+.mobile-bar .icon-button:focus-visible { box-shadow: 0 0 0 2px #fff, var(--shadow); }
 
 body[data-page="home"] .hero {
   grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
@@ -74,9 +93,29 @@ body[data-page="home"] .hero-copy { align-self: center; padding: clamp(24px, 4vw
 .source-unavailable { font-weight: 700; }
 
 @media (max-width: 650px) {
+  .mobile-bar { padding: 4px 14px; }
+  .mobile-bar .icon-button { width: 76px; gap: 5px; padding-inline: 8px; }
+  .mobile-brand { min-height: 44px; }
   .sidebar.open { overflow-y: auto; overscroll-behavior: contain; }
+  body:is([data-page="home"], [data-page="criteria"], [data-page="help"]) #main {
+    padding: 20px 14px;
+  }
+  body:is([data-page="criteria"], [data-page="help"]) .page-heading {
+    margin-bottom: 14px;
+    padding-bottom: 0;
+  }
+  body:is([data-page="home"], [data-page="criteria"], [data-page="help"]) .content-panel {
+    padding: 16px;
+    margin: 14px 0;
+  }
+  body:is([data-page="home"], [data-page="criteria"], [data-page="help"]) main .btn {
+    min-height: 44px;
+  }
   body[data-page="home"] .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  body[data-page="home"] .hero-copy { padding: 20px; }
   .hero-media { aspect-ratio: 4 / 3; }
+  body[data-page="criteria"] .section-links { gap: 8px 12px; margin-bottom: 14px; }
+  body[data-page="help"] .help-list { gap: 8px; margin: 14px 0 0; }
   .crop-requirements .table th, .crop-requirements .table td { padding: 8px; }
   .crop-requirements .table td:nth-child(3) { min-width: 8ch; overflow-wrap: normal; }
   .crop-requirements .table-responsive { outline-offset: 1px; }

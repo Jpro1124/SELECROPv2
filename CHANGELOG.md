@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-05 — Shared mobile Menu and page spacing
+
+- Matched the mobile Menu to the assessment styling and tightened spacing on Home, Criteria & Sources, and Help.
+
 ## 2026-12-05 — More space on the assessment map
 
 - Placed Filter above Map layers in the upper right and sized both buttons to fit their labels.

@@ -13,8 +13,8 @@
 <body data-page="{{ active }}" data-mode="{{ mode }}" data-gis="{{ 'true' if mode == 'draft' else 'false' }}">
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="mobile-bar{% if active == 'assess' %} assess-navigation{% endif %}">
-    {% if active != 'assess' %}<a href="/" class="mobile-brand" aria-label="SELECROP Home"><img src="{{ url_for('logo') }}" alt="">SELECROP</a>{% endif %}
     <button id="menu-toggle" class="icon-button" type="button" aria-label="Menu, open navigation" aria-expanded="false" aria-controls="sidebar"><span id="menu-icon" aria-hidden="true">☰</span><span>Menu</span></button>
+    {% if active != 'assess' %}<a href="/" class="mobile-brand" aria-label="SELECROP Home"><img src="{{ url_for('logo') }}" alt="">SELECROP</a>{% endif %}
   </div>
   <button id="menu-backdrop" class="menu-backdrop" tabindex="-1" aria-label="Close navigation" hidden></button>
   <aside id="sidebar" class="sidebar">

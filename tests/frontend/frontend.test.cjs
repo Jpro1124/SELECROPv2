@@ -123,6 +123,7 @@ test('service errors do not unlock profile and clearing removes browser selectio
 
 for (const page of ['home', 'assess']) test(`${page} drawer manages focus and respects the desktop navigation layout`, () => {
   const nodes = new Map(['menu-toggle','menu-icon','sidebar-toggle','sidebar','menu-backdrop','.app-shell'].map(id => [id,new Element()]));
+  if (page === 'home') nodes.set('.mobile-brand', new Element());
   const links = [new Element(),new Element()]; const events = {};
   const document = {body:new Element(),getElementById:id => nodes.get(id),querySelector:selector => nodes.get(selector),addEventListener:(type,fn) => events[type] = fn,activeElement:null};
   document.body.dataset.page = page;
@@ -136,6 +137,7 @@ for (const page of ['home', 'assess']) test(`${page} drawer manages focus and re
   nodes.get('menu-toggle').emit('click');
   assert.equal(nodes.get('sidebar').inert,false);
   assert.equal(nodes.get('.app-shell').inert,true);
+  if (page === 'home') assert.equal(nodes.get('.mobile-brand').inert,true);
   assert.equal(nodes.get('menu-toggle').attributes['aria-expanded'],'true');
   assert.equal(document.activeElement,links[0]);
   document.activeElement=links.at(-1);
@@ -144,6 +146,7 @@ for (const page of ['home', 'assess']) test(`${page} drawer manages focus and re
   events.keydown({key:'Escape',preventDefault() {}});
   assert.equal(nodes.get('sidebar').inert,true); assert.equal(document.activeElement,nodes.get('menu-toggle'));
   assert.equal(nodes.get('.app-shell').inert,false);
+  if (page === 'home') assert.equal(nodes.get('.mobile-brand').inert,false);
   media.matches = false; media.change();
   assert.equal(nodes.get('sidebar').inert,page === 'assess');
   if (page === 'assess') {

@@ -27,18 +27,7 @@ body[data-page="assess"] .map-main { height: 100dvh; }
 }
 .assess-navigation .icon-button {
   width: var(--map-menu-width);
-  justify-content: center;
-  border: 1px solid var(--line);
-  border-radius: 11px;
-  background: #fff;
-  box-shadow: var(--shadow);
-  color: var(--green);
-  font-size: 13px;
-  font-weight: 700;
 }
-.assess-navigation #menu-icon { width: 18px; text-align: center; font-size: 17px; }
-.assess-navigation .icon-button:hover { background: #edf3e7; }
-.assess-navigation .icon-button:focus-visible { box-shadow: 0 0 0 2px #fff, var(--shadow); }
 body[data-page="assess"] .sidebar {
   inset: var(--map-tools-top) auto auto var(--map-left);
   width: min(254px, calc(100% - var(--map-left) - var(--map-right)));
@@ -408,7 +397,6 @@ body[data-page="assess"] .leaflet-right { right: env(safe-area-inset-right); }
 
 @media (max-width: 650px) {
   body[data-page="assess"] { --map-menu-width: 76px; --map-tool-space: 96px; --map-tool-height: 38px; --map-tool-gap: 6px; }
-  .assess-navigation .icon-button { gap: 5px; padding-inline: 8px; }
   .map-left-dock { width: auto; max-width: none; right: var(--map-right); }
   .map-left-dock .search-form { width: calc(100% - var(--map-menu-space) - var(--map-tool-space) - 8px); }
   .map-left-dock .search-results { position: absolute; top: var(--map-tool-stack-height); width: 100%; margin-left: 0; }

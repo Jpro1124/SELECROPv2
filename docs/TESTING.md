@@ -1,5 +1,9 @@
 # Verification — app/design 0.3.0
 
+## 2026-12-05 — Shared mobile Menu and page spacing
+
+All 46 frontend and 15 targeted backend tests passed. Chrome verified the shared Menu at 320 px on all four public pages, including opening it from Home and following the Criteria & Sources link.
+
 ## 2026-12-05 — Fluid selection card verification
 
 All 46 frontend tests passed. A Flask smoke check confirmed that Filter precedes Map layers in the page markup and that the stylesheet allows independent button widths. Browser visual verification is pending.

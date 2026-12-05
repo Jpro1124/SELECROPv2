@@ -1,5 +1,9 @@
 # Feature register — app/design 0.3.0
 
+## 2026-12-05 — Shared mobile Menu and page spacing
+
+Home, Criteria & Sources, Help, and Assess a Location share a compact mobile Menu on the left. The reading pages keep the SELECROP brand on the right.
+
 ## 2026-12-05 — Assessment map space
 
 Filter sits above Map layers in the upper-right area of the assessment map. Both buttons fit their labels. Menu uses the same white and green colors.
